@@ -18,14 +18,14 @@
   "fallback_reason": null,
   "n_results": 10,
   "n_review": 0,
-  "confidence": 0.7452834844589233
+  "confidence": 0.7623406648635864
  },
  "unusual": {
   "mode_used": "hybrid",
   "fallback_reason": null,
-  "n_results": 0,
+  "n_results": 8,
   "n_review": 5,
-  "confidence": 0.46796005964279175
+  "confidence": 0.593643307685852
  },
  "non_english": {
   "mode_used": "hybrid",

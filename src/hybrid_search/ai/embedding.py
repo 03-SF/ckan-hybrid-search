@@ -15,7 +15,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-PREPROCESSING_VERSION = "lower-alnum-stopfree-meanpool-v1"
+PREPROCESSING_VERSION = "lower-alnum-stopfree-pluralfold-meanpool-v2"
 _TOKEN = re.compile(r"[a-z0-9][a-z0-9.\-]*")
 
 
@@ -34,7 +34,18 @@ class SpacyVectorEncoder:
         self.model_id = f"{meta['lang']}_{meta['name']}-{meta['version']}"
 
     def tokens(self, text: str) -> list[str]:
-        return [t.strip(".-") for t in _TOKEN.findall(text.lower()) if t.strip(".-")]
+        return [self._fold(t.strip(".-")) for t in _TOKEN.findall(text.lower()) if t.strip(".-")]
+
+    def _fold(self, tok: str) -> str:
+        """Map simple plurals to an in-vocabulary singular (fix for defect D-03)."""
+        if len(tok) > 3 and tok.endswith("ies") and self._has(tok[:-3] + "y"):
+            return tok[:-3] + "y"
+        if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss") and self._has(tok[:-1]):
+            return tok[:-1]
+        return tok
+
+    def _has(self, tok: str) -> bool:
+        return self._vocab.has_vector(tok)
 
     def encode(self, text: str) -> np.ndarray:
         vecs = []
