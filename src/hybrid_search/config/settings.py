@@ -34,7 +34,7 @@ class Settings:
     remote_url: str = ""
     remote_api_key: str = field(default="", repr=False)
     semantic_deadline_s: float = 1.0       # R6
-    confidence_threshold: float = 0.60     # tuned on development queries only
+    confidence_threshold: float = 0.55     # tuned on development queries only
     rrf_k: int = 60
     candidate_depth: int = 50
     page_size: int = 10
@@ -59,7 +59,7 @@ class Settings:
             remote_url=get("REMOTE_URL", ""),
             remote_api_key=get("REMOTE_API_KEY", ""),
             semantic_deadline_s=float(get("SEMANTIC_DEADLINE_S", 1.0)),
-            confidence_threshold=float(get("CONFIDENCE_THRESHOLD", 0.60)),
+            confidence_threshold=float(get("CONFIDENCE_THRESHOLD", 0.55)),
             rrf_k=int(get("RRF_K", 60)),
             candidate_depth=int(get("CANDIDATE_DEPTH", 50)),
             page_size=int(get("PAGE_SIZE", 10)),

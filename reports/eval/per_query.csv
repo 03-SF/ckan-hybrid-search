@@ -1,0 +1,377 @@
+qid,group,split,query,method,ndcg10,p5,mrr10,recall10,n_returned,ranked
+q004,paraphrase,test,dirty air pollution in the city,conventional,0.0,0.0,0.0,0.0,0,
+q004,paraphrase,test,dirty air pollution in the city,synonym,0.5637884576902256,0.8,1.0,0.4,4,ds-0002 ds-0014 ds-0011 ds-0005
+q004,paraphrase,test,dirty air pollution in the city,embedding,0.06281471737590513,0.2,0.3333333333333333,0.2,10,ds-0040 ds-0037 ds-0112 ds-0032 ds-0080 ds-0100 ds-0038 ds-0036 ds-0041 ds-0030
+q004,paraphrase,test,dirty air pollution in the city,hybrid,0.06281471737590513,0.2,0.3333333333333333,0.2,10,ds-0040 ds-0037 ds-0112 ds-0032 ds-0080 ds-0100 ds-0038 ds-0036 ds-0041 ds-0030
+q005,paraphrase,test,how clean is the air outside,conventional,0.0,0.0,0.0,0.0,0,
+q005,paraphrase,test,how clean is the air outside,synonym,0.0,0.0,0.0,0.0,0,
+q005,paraphrase,test,how clean is the air outside,embedding,0.314880130667631,0.4,1.0,0.2,10,ds-0008 ds-0252 ds-0249 ds-0014 ds-0240 ds-0071 ds-0181 ds-0074 ds-0169 ds-0080
+q005,paraphrase,test,how clean is the air outside,hybrid,0.314880130667631,0.4,1.0,0.2,10,ds-0008 ds-0252 ds-0249 ds-0014 ds-0240 ds-0071 ds-0181 ds-0074 ds-0169 ds-0080
+q006,exact,test,enterococci recreational water,conventional,1.0,1.0,1.0,1.0,10,ds-0015 ds-0018 ds-0021 ds-0027 ds-0024 ds-0017 ds-0020 ds-0026 ds-0022 ds-0025
+q006,exact,test,enterococci recreational water,synonym,1.0,1.0,1.0,1.0,10,ds-0015 ds-0018 ds-0021 ds-0027 ds-0024 ds-0017 ds-0020 ds-0026 ds-0022 ds-0025
+q006,exact,test,enterococci recreational water,embedding,0.44409732781325567,0.6,1.0,0.3,10,ds-0018 ds-0015 ds-0183 ds-0186 ds-0024 ds-0189 ds-0194 ds-0191 ds-0190 ds-0188
+q006,exact,test,enterococci recreational water,hybrid,1.0,1.0,1.0,1.0,10,ds-0015 ds-0018 ds-0024 ds-0021 ds-0022 ds-0027 ds-0020 ds-0025 ds-0019 ds-0016
+q008,paraphrase,test,is it safe to swim at the beach,conventional,0.0,0.0,0.0,0.0,0,
+q008,paraphrase,test,is it safe to swim at the beach,synonym,0.0,0.0,0.0,0.0,0,
+q008,paraphrase,test,is it safe to swim at the beach,embedding,0.4932162989129127,0.6,0.3333333333333333,0.6,10,ds-0129 ds-0031 ds-0024 ds-0017 ds-0023 ds-0109 ds-0016 ds-0212 ds-0019 ds-0028
+q008,paraphrase,test,is it safe to swim at the beach,hybrid,0.4932162989129127,0.6,0.3333333333333333,0.6,10,ds-0129 ds-0031 ds-0024 ds-0017 ds-0023 ds-0109 ds-0016 ds-0212 ds-0019 ds-0028
+q009,paraphrase,test,germs in sea water,conventional,0.0,0.0,0.0,0.0,0,
+q009,paraphrase,test,germs in sea water,synonym,0.0,0.0,0.0,0.0,0,
+q009,paraphrase,test,germs in sea water,embedding,0.866947989864271,1.0,1.0,0.8,10,ds-0019 ds-0022 ds-0025 ds-0024 ds-0021 ds-0020 ds-0028 ds-0267 ds-0016 ds-0269
+q009,paraphrase,test,germs in sea water,hybrid,0.866947989864271,1.0,1.0,0.8,10,ds-0019 ds-0022 ds-0025 ds-0024 ds-0021 ds-0020 ds-0028 ds-0267 ds-0016 ds-0269
+q010,paraphrase,test,beach swimming health warning,conventional,0.0,0.0,0.0,0.0,0,
+q010,paraphrase,test,beach swimming health warning,synonym,0.0,0.0,0.0,0.0,0,
+q010,paraphrase,test,beach swimming health warning,embedding,0.0,0.0,0.0,0.0,10,ds-0110 ds-0109 ds-0101 ds-0291 ds-0292 ds-0129 ds-0105 ds-0108 ds-0103 ds-0100
+q010,paraphrase,test,beach swimming health warning,hybrid,0.0,0.0,0.0,0.0,10,ds-0110 ds-0109 ds-0101 ds-0291 ds-0292 ds-0129 ds-0105 ds-0108 ds-0103 ds-0100
+q011,exact,test,observation bore groundwater level,conventional,1.0,1.0,1.0,1.0,10,ds-0029 ds-0035 ds-0038 ds-0041 ds-0032 ds-0040 ds-0037 ds-0031 ds-0033 ds-0036
+q011,exact,test,observation bore groundwater level,synonym,1.0,1.0,1.0,1.0,10,ds-0029 ds-0035 ds-0038 ds-0041 ds-0032 ds-0040 ds-0037 ds-0031 ds-0033 ds-0036
+q011,exact,test,observation bore groundwater level,embedding,1.0,1.0,1.0,1.0,10,ds-0032 ds-0038 ds-0041 ds-0039 ds-0040 ds-0035 ds-0029 ds-0036 ds-0037 ds-0030
+q011,exact,test,observation bore groundwater level,hybrid,1.0,1.0,1.0,1.0,10,ds-0038 ds-0032 ds-0041 ds-0029 ds-0035 ds-0040 ds-0039 ds-0037 ds-0036 ds-0033
+q012,exact,test,aquifer piezometric head,conventional,1.0,1.0,1.0,1.0,10,ds-0030 ds-0036 ds-0039 ds-0042 ds-0033 ds-0040 ds-0037 ds-0032 ds-0038 ds-0041
+q012,exact,test,aquifer piezometric head,synonym,1.0,1.0,1.0,1.0,10,ds-0030 ds-0036 ds-0039 ds-0042 ds-0033 ds-0040 ds-0037 ds-0032 ds-0038 ds-0041
+q012,exact,test,aquifer piezometric head,embedding,0.2528410271851774,0.2,0.3333333333333333,0.3,10,ds-0091 ds-0094 ds-0042 ds-0090 ds-0096 ds-0097 ds-0039 ds-0030 ds-0093 ds-0095
+q012,exact,test,aquifer piezometric head,hybrid,1.0,1.0,1.0,1.0,10,ds-0042 ds-0030 ds-0039 ds-0036 ds-0040 ds-0037 ds-0041 ds-0033 ds-0032 ds-0038
+q013,paraphrase,test,water level in underground wells,conventional,0.3589542101716347,0.4,1.0,0.2,2,ds-0041 ds-0039
+q013,paraphrase,test,water level in underground wells,synonym,0.3589542101716347,0.4,1.0,0.2,2,ds-0041 ds-0039
+q013,paraphrase,test,water level in underground wells,embedding,0.6994739030813919,0.8,1.0,0.6,10,ds-0041 ds-0039 ds-0035 ds-0029 ds-0093 ds-0090 ds-0095 ds-0033 ds-0038 ds-0096
+q013,paraphrase,test,water level in underground wells,hybrid,0.6994739030813919,0.8,1.0,0.6,10,ds-0041 ds-0039 ds-0035 ds-0029 ds-0093 ds-0090 ds-0095 ds-0033 ds-0038 ds-0096
+q014,paraphrase,test,how deep is water under the ground,conventional,0.0,0.0,0.0,0.0,0,
+q014,paraphrase,test,how deep is water under the ground,synonym,0.0,0.0,0.0,0.0,0,
+q014,paraphrase,test,how deep is water under the ground,embedding,0.8603818544462509,1.0,1.0,0.8,10,ds-0041 ds-0039 ds-0037 ds-0040 ds-0032 ds-0038 ds-0025 ds-0030 ds-0016 ds-0036
+q014,paraphrase,test,how deep is water under the ground,hybrid,0.8603818544462509,1.0,1.0,0.8,10,ds-0041 ds-0039 ds-0037 ds-0040 ds-0032 ds-0038 ds-0025 ds-0030 ds-0016 ds-0036
+q015,paraphrase,test,well water depth,conventional,0.7273298443105218,1.0,1.0,0.6,6,ds-0041 ds-0029 ds-0035 ds-0038 ds-0032 ds-0039
+q015,paraphrase,test,well water depth,synonym,0.7273298443105218,1.0,1.0,0.6,6,ds-0041 ds-0029 ds-0035 ds-0038 ds-0032 ds-0039
+q015,paraphrase,test,well water depth,embedding,0.7935840677649109,1.0,1.0,0.7,10,ds-0041 ds-0035 ds-0038 ds-0029 ds-0032 ds-0039 ds-0025 ds-0018 ds-0033 ds-0015
+q015,paraphrase,test,well water depth,hybrid,0.7935840677649109,1.0,1.0,0.7,10,ds-0041 ds-0035 ds-0029 ds-0038 ds-0032 ds-0039 ds-0025 ds-0018 ds-0033 ds-0015
+q016,exact,test,streamflow discharge gauging station,conventional,1.0,1.0,1.0,1.0,10,ds-0043 ds-0046 ds-0052 ds-0049 ds-0050 ds-0054 ds-0053 ds-0044 ds-0047 ds-0048
+q016,exact,test,streamflow discharge gauging station,synonym,1.0,1.0,1.0,1.0,10,ds-0043 ds-0046 ds-0052 ds-0049 ds-0050 ds-0054 ds-0053 ds-0044 ds-0047 ds-0048
+q016,exact,test,streamflow discharge gauging station,embedding,1.0,1.0,1.0,1.0,10,ds-0049 ds-0052 ds-0043 ds-0046 ds-0054 ds-0050 ds-0048 ds-0047 ds-0044 ds-0053
+q016,exact,test,streamflow discharge gauging station,hybrid,1.0,1.0,1.0,1.0,10,ds-0043 ds-0049 ds-0052 ds-0046 ds-0050 ds-0054 ds-0048 ds-0053 ds-0044 ds-0047
+q017,exact,test,gauged stage height,conventional,0.9363792118010482,1.0,1.0,0.9,9,ds-0044 ds-0050 ds-0053 ds-0056 ds-0047 ds-0046 ds-0043 ds-0048 ds-0054
+q017,exact,test,gauged stage height,synonym,0.9363792118010482,1.0,1.0,0.9,9,ds-0044 ds-0050 ds-0053 ds-0056 ds-0047 ds-0046 ds-0043 ds-0048 ds-0054
+q017,exact,test,gauged stage height,embedding,0.6489315753318465,1.0,1.0,0.5,10,ds-0056 ds-0053 ds-0047 ds-0050 ds-0044 ds-0107 ds-0110 ds-0104 ds-0103 ds-0174
+q017,exact,test,gauged stage height,hybrid,0.866947989864271,1.0,1.0,0.8,10,ds-0056 ds-0053 ds-0044 ds-0050 ds-0047 ds-0046 ds-0048 ds-0107 ds-0043 ds-0110
+q020,paraphrase,test,creek flow after storms,conventional,0.0,0.0,0.0,0.0,0,
+q020,paraphrase,test,creek flow after storms,synonym,0.0,0.0,0.0,0.0,0,
+q020,paraphrase,test,creek flow after storms,embedding,0.06625422345438904,0.0,0.1111111111111111,0.1,10,ds-0283 ds-0284 ds-0017 ds-0255 ds-0266 ds-0109 ds-0152 ds-0261 ds-0056 ds-0253
+q020,paraphrase,test,creek flow after storms,hybrid,0.06625422345438904,0.0,0.1111111111111111,0.1,10,ds-0283 ds-0284 ds-0017 ds-0255 ds-0266 ds-0109 ds-0152 ds-0261 ds-0056 ds-0253
+q021,exact,test,LAeq noise monitoring,conventional,1.0,1.0,1.0,1.0,10,ds-0057 ds-0066 ds-0060 ds-0065 ds-0062 ds-0070 ds-0061 ds-0059 ds-0067 ds-0058
+q021,exact,test,LAeq noise monitoring,synonym,1.0,1.0,1.0,1.0,10,ds-0057 ds-0066 ds-0060 ds-0065 ds-0067 ds-0062 ds-0058 ds-0070 ds-0061 ds-0059
+q021,exact,test,LAeq noise monitoring,embedding,1.0,1.0,1.0,1.0,10,ds-0066 ds-0057 ds-0064 ds-0061 ds-0067 ds-0058 ds-0070 ds-0065 ds-0060 ds-0059
+q021,exact,test,LAeq noise monitoring,hybrid,1.0,1.0,1.0,1.0,10,ds-0057 ds-0066 ds-0061 ds-0060 ds-0065 ds-0070 ds-0064 ds-0067 ds-0062 ds-0058
+q022,exact,test,acoustic sound pressure level,conventional,1.0,1.0,1.0,1.0,10,ds-0065 ds-0059 ds-0062 ds-0067 ds-0058 ds-0070 ds-0061 ds-0064 ds-0060 ds-0057
+q022,exact,test,acoustic sound pressure level,synonym,1.0,1.0,1.0,1.0,10,ds-0065 ds-0059 ds-0062 ds-0067 ds-0058 ds-0070 ds-0061 ds-0064 ds-0060 ds-0057
+q022,exact,test,acoustic sound pressure level,embedding,1.0,1.0,1.0,1.0,10,ds-0065 ds-0059 ds-0064 ds-0058 ds-0062 ds-0070 ds-0061 ds-0066 ds-0067 ds-0060
+q022,exact,test,acoustic sound pressure level,hybrid,1.0,1.0,1.0,1.0,10,ds-0065 ds-0059 ds-0062 ds-0058 ds-0064 ds-0070 ds-0067 ds-0061 ds-0060 ds-0057
+q024,paraphrase,test,how noisy is my street,conventional,0.0,0.0,0.0,0.0,0,
+q024,paraphrase,test,how noisy is my street,synonym,0.0,0.0,0.0,0.0,0,
+q024,paraphrase,test,how noisy is my street,embedding,0.0,0.0,0.0,0.0,10,ds-0111 ds-0108 ds-0099 ds-0105 ds-0102 ds-0100 ds-0112 ds-0101 ds-0109 ds-0107
+q024,paraphrase,test,how noisy is my street,hybrid,0.0,0.0,0.0,0.0,0,
+q026,exact,test,municipal solid waste kerbside tonnages,conventional,0.9363792118010482,1.0,1.0,0.9,9,ds-0077 ds-0083 ds-0074 ds-0072 ds-0084 ds-0081 ds-0080 ds-0073 ds-0079
+q026,exact,test,municipal solid waste kerbside tonnages,synonym,0.9363792118010482,1.0,1.0,0.9,9,ds-0077 ds-0083 ds-0074 ds-0072 ds-0084 ds-0081 ds-0080 ds-0073 ds-0079
+q026,exact,test,municipal solid waste kerbside tonnages,embedding,1.0,1.0,1.0,1.0,10,ds-0072 ds-0084 ds-0078 ds-0083 ds-0073 ds-0077 ds-0074 ds-0080 ds-0081 ds-0076
+q026,exact,test,municipal solid waste kerbside tonnages,hybrid,1.0,1.0,1.0,1.0,10,ds-0072 ds-0083 ds-0077 ds-0084 ds-0074 ds-0073 ds-0081 ds-0080 ds-0079 ds-0078
+q030,paraphrase,test,recycling bin collection amounts,conventional,0.46900009332067477,0.6,1.0,0.3,3,ds-0081 ds-0077 ds-0074
+q030,paraphrase,test,recycling bin collection amounts,synonym,0.46900009332067477,0.6,1.0,0.3,3,ds-0081 ds-0077 ds-0074
+q030,paraphrase,test,recycling bin collection amounts,embedding,0.0,0.0,0.0,0.0,10,ds-0245 ds-0246 ds-0243 ds-0241 ds-0248 ds-0240 ds-0247 ds-0239 ds-0242 ds-0244
+q030,paraphrase,test,recycling bin collection amounts,hybrid,0.46900009332067477,0.6,1.0,0.3,10,ds-0081 ds-0074 ds-0077 ds-0245 ds-0246 ds-0243 ds-0241 ds-0248 ds-0240 ds-0247
+q033,paraphrase,test,carbon pollution from factories,conventional,0.0,0.0,0.0,0.0,0,
+q033,paraphrase,test,carbon pollution from factories,synonym,0.0,0.0,0.0,0.0,0,
+q033,paraphrase,test,carbon pollution from factories,embedding,1.0,1.0,1.0,1.0,10,ds-0090 ds-0097 ds-0093 ds-0091 ds-0089 ds-0096 ds-0095 ds-0094 ds-0098 ds-0092
+q033,paraphrase,test,carbon pollution from factories,hybrid,1.0,1.0,1.0,1.0,10,ds-0090 ds-0097 ds-0093 ds-0091 ds-0089 ds-0096 ds-0095 ds-0094 ds-0098 ds-0092
+q034,paraphrase,test,climate change gases released,conventional,0.0,0.0,0.0,0.0,0,
+q034,paraphrase,test,climate change gases released,synonym,0.0,0.0,0.0,0.0,0,
+q034,paraphrase,test,climate change gases released,embedding,0.933745776545611,1.0,1.0,0.9,10,ds-0093 ds-0098 ds-0095 ds-0096 ds-0090 ds-0089 ds-0092 ds-0097 ds-0166 ds-0091
+q034,paraphrase,test,climate change gases released,hybrid,0.933745776545611,1.0,1.0,0.9,10,ds-0093 ds-0098 ds-0095 ds-0096 ds-0090 ds-0089 ds-0092 ds-0097 ds-0166 ds-0091
+q035,paraphrase,test,how much carbon do we emit,conventional,0.0,0.0,0.0,0.0,0,
+q035,paraphrase,test,how much carbon do we emit,synonym,0.0,0.0,0.0,0.0,0,
+q035,paraphrase,test,how much carbon do we emit,embedding,1.0,1.0,1.0,1.0,10,ds-0091 ds-0094 ds-0090 ds-0097 ds-0093 ds-0096 ds-0095 ds-0089 ds-0087 ds-0092
+q035,paraphrase,test,how much carbon do we emit,hybrid,1.0,1.0,1.0,1.0,10,ds-0091 ds-0094 ds-0090 ds-0097 ds-0093 ds-0096 ds-0095 ds-0089 ds-0087 ds-0092
+q036,exact,test,fire history burnt area,conventional,1.0,1.0,1.0,1.0,10,ds-0099 ds-0102 ds-0108 ds-0111 ds-0105 ds-0110 ds-0107 ds-0104 ds-0101 ds-0103
+q036,exact,test,fire history burnt area,synonym,1.0,1.0,1.0,1.0,10,ds-0099 ds-0102 ds-0108 ds-0111 ds-0105 ds-0110 ds-0107 ds-0104 ds-0101 ds-0103
+q036,exact,test,fire history burnt area,embedding,1.0,1.0,1.0,1.0,10,ds-0111 ds-0099 ds-0108 ds-0105 ds-0103 ds-0101 ds-0110 ds-0102 ds-0109 ds-0100
+q036,exact,test,fire history burnt area,hybrid,1.0,1.0,1.0,1.0,10,ds-0099 ds-0111 ds-0108 ds-0105 ds-0102 ds-0110 ds-0103 ds-0101 ds-0107 ds-0104
+q037,exact,test,fire severity dNBR,conventional,1.0,1.0,1.0,1.0,10,ds-0107 ds-0104 ds-0110 ds-0101 ds-0108 ds-0102 ds-0099 ds-0111 ds-0105 ds-0103
+q037,exact,test,fire severity dNBR,synonym,1.0,1.0,1.0,1.0,10,ds-0107 ds-0104 ds-0110 ds-0101 ds-0108 ds-0102 ds-0099 ds-0111 ds-0105 ds-0103
+q037,exact,test,fire severity dNBR,embedding,1.0,1.0,1.0,1.0,10,ds-0103 ds-0107 ds-0108 ds-0101 ds-0104 ds-0102 ds-0112 ds-0110 ds-0099 ds-0111
+q037,exact,test,fire severity dNBR,hybrid,1.0,1.0,1.0,1.0,10,ds-0107 ds-0104 ds-0108 ds-0101 ds-0103 ds-0110 ds-0102 ds-0099 ds-0112 ds-0111
+q040,paraphrase,test,bush fire damage map,conventional,0.0,0.0,0.0,0.0,0,
+q040,paraphrase,test,bush fire damage map,synonym,0.0,0.0,0.0,0.0,0,
+q040,paraphrase,test,bush fire damage map,embedding,1.0,1.0,1.0,1.0,10,ds-0101 ds-0099 ds-0109 ds-0111 ds-0108 ds-0105 ds-0110 ds-0100 ds-0103 ds-0102
+q040,paraphrase,test,bush fire damage map,hybrid,1.0,1.0,1.0,1.0,10,ds-0101 ds-0099 ds-0109 ds-0111 ds-0108 ds-0105 ds-0110 ds-0100 ds-0103 ds-0102
+q041,exact,test,ecological vegetation classes EVC,conventional,1.0,1.0,1.0,1.0,10,ds-0125 ds-0116 ds-0122 ds-0113 ds-0119 ds-0126 ds-0123 ds-0120 ds-0124 ds-0115
+q041,exact,test,ecological vegetation classes EVC,synonym,1.0,1.0,1.0,1.0,10,ds-0125 ds-0116 ds-0122 ds-0113 ds-0119 ds-0126 ds-0123 ds-0120 ds-0124 ds-0115
+q041,exact,test,ecological vegetation classes EVC,embedding,1.0,1.0,1.0,1.0,10,ds-0120 ds-0122 ds-0113 ds-0126 ds-0125 ds-0116 ds-0123 ds-0124 ds-0119 ds-0118
+q041,exact,test,ecological vegetation classes EVC,hybrid,1.0,1.0,1.0,1.0,10,ds-0122 ds-0125 ds-0113 ds-0116 ds-0120 ds-0126 ds-0119 ds-0123 ds-0124 ds-0115
+q043,paraphrase,test,where natural bushland still exists,conventional,0.0,0.0,0.0,0.0,0,
+q043,paraphrase,test,where natural bushland still exists,synonym,0.0,0.0,0.0,0.0,0,
+q043,paraphrase,test,where natural bushland still exists,embedding,0.07492042106512337,0.2,0.2,0.3,10,ds-0048 ds-0050 ds-0047 ds-0148 ds-0130 ds-0046 ds-0131 ds-0053 ds-0140 ds-0073
+q043,paraphrase,test,where natural bushland still exists,hybrid,0.07492042106512337,0.2,0.2,0.3,10,ds-0048 ds-0050 ds-0047 ds-0148 ds-0130 ds-0046 ds-0131 ds-0053 ds-0140 ds-0073
+q044,paraphrase,test,map of native plants and forest,conventional,0.46900009332067477,0.6,1.0,0.3,3,ds-0123 ds-0120 ds-0126
+q044,paraphrase,test,map of native plants and forest,synonym,0.46900009332067477,0.6,1.0,0.3,3,ds-0123 ds-0120 ds-0126
+q044,paraphrase,test,map of native plants and forest,embedding,1.0,1.0,1.0,1.0,10,ds-0122 ds-0120 ds-0123 ds-0116 ds-0119 ds-0118 ds-0125 ds-0114 ds-0115 ds-0113
+q044,paraphrase,test,map of native plants and forest,hybrid,1.0,1.0,1.0,1.0,10,ds-0123 ds-0120 ds-0126 ds-0122 ds-0116 ds-0119 ds-0118 ds-0125 ds-0114 ds-0115
+q045,paraphrase,test,remaining wild plant cover,conventional,0.0,0.0,0.0,0.0,0,
+q045,paraphrase,test,remaining wild plant cover,synonym,0.0,0.0,0.0,0.0,0,
+q045,paraphrase,test,remaining wild plant cover,embedding,0.14279514403613733,0.0,0.14285714285714285,0.2,10,ds-0266 ds-0256 ds-0253 ds-0261 ds-0259 ds-0255 ds-0124 ds-0115 ds-0148 ds-0081
+q045,paraphrase,test,remaining wild plant cover,hybrid,0.14279514403613733,0.0,0.14285714285714285,0.2,10,ds-0266 ds-0256 ds-0253 ds-0261 ds-0259 ds-0255 ds-0124 ds-0115 ds-0148 ds-0081
+q047,exact,test,biodiversity atlas species observations,conventional,1.0,1.0,1.0,1.0,10,ds-0131 ds-0137 ds-0134 ds-0140 ds-0128 ds-0130 ds-0127 ds-0133 ds-0132 ds-0135
+q047,exact,test,biodiversity atlas species observations,synonym,1.0,1.0,1.0,1.0,10,ds-0131 ds-0137 ds-0134 ds-0140 ds-0128 ds-0130 ds-0127 ds-0133 ds-0132 ds-0135
+q047,exact,test,biodiversity atlas species observations,embedding,0.7183627972686238,1.0,1.0,0.6,10,ds-0128 ds-0137 ds-0140 ds-0134 ds-0131 ds-0154 ds-0146 ds-0130 ds-0145 ds-0144
+q047,exact,test,biodiversity atlas species observations,hybrid,1.0,1.0,1.0,1.0,10,ds-0137 ds-0128 ds-0131 ds-0134 ds-0140 ds-0130 ds-0127 ds-0132 ds-0138 ds-0133
+q048,paraphrase,test,endangered animals seen in the wild,conventional,0.0,0.0,0.0,0.0,0,
+q048,paraphrase,test,endangered animals seen in the wild,synonym,0.0,0.0,0.0,0.0,0,
+q048,paraphrase,test,endangered animals seen in the wild,embedding,0.7510916729774053,0.6,1.0,0.8,10,ds-0137 ds-0296 ds-0295 ds-0138 ds-0135 ds-0133 ds-0134 ds-0127 ds-0139 ds-0132
+q048,paraphrase,test,endangered animals seen in the wild,hybrid,0.7510916729774053,0.6,1.0,0.8,10,ds-0137 ds-0296 ds-0295 ds-0138 ds-0135 ds-0133 ds-0134 ds-0127 ds-0139 ds-0132
+q049,paraphrase,test,rare wildlife sightings,conventional,0.0,0.0,0.0,0.0,0,
+q049,paraphrase,test,rare wildlife sightings,synonym,0.0,0.0,0.0,0.0,0,
+q049,paraphrase,test,rare wildlife sightings,embedding,0.8364586133797036,0.8,1.0,0.8,10,ds-0138 ds-0135 ds-0137 ds-0132 ds-0295 ds-0296 ds-0139 ds-0133 ds-0127 ds-0134
+q049,paraphrase,test,rare wildlife sightings,hybrid,0.8364586133797036,0.8,1.0,0.8,10,ds-0138 ds-0135 ds-0137 ds-0132 ds-0295 ds-0296 ds-0139 ds-0133 ds-0127 ds-0134
+q050,paraphrase,test,where are threatened birds and mammals,conventional,0.0,0.0,0.0,0.0,0,
+q050,paraphrase,test,where are threatened birds and mammals,synonym,0.0,0.0,0.0,0.0,0,
+q050,paraphrase,test,where are threatened birds and mammals,embedding,0.8603818544462509,1.0,1.0,0.8,10,ds-0138 ds-0137 ds-0135 ds-0133 ds-0127 ds-0134 ds-0296 ds-0132 ds-0295 ds-0139
+q050,paraphrase,test,where are threatened birds and mammals,hybrid,0.8603818544462509,1.0,1.0,0.8,10,ds-0138 ds-0137 ds-0135 ds-0133 ds-0127 ds-0134 ds-0296 ds-0132 ds-0295 ds-0139
+q051,exact,test,dryland salinity electrical conductivity,conventional,1.0,1.0,1.0,1.0,10,ds-0141 ds-0144 ds-0147 ds-0153 ds-0150 ds-0143 ds-0146 ds-0149 ds-0148 ds-0151
+q051,exact,test,dryland salinity electrical conductivity,synonym,1.0,1.0,1.0,1.0,10,ds-0141 ds-0144 ds-0147 ds-0153 ds-0150 ds-0143 ds-0146 ds-0149 ds-0148 ds-0151
+q051,exact,test,dryland salinity electrical conductivity,embedding,1.0,1.0,1.0,1.0,10,ds-0153 ds-0147 ds-0149 ds-0150 ds-0144 ds-0146 ds-0145 ds-0143 ds-0151 ds-0141
+q051,exact,test,dryland salinity electrical conductivity,hybrid,1.0,1.0,1.0,1.0,10,ds-0153 ds-0147 ds-0144 ds-0150 ds-0141 ds-0149 ds-0146 ds-0143 ds-0145 ds-0151
+q052,exact,test,soil EC survey,conventional,1.0,1.0,1.0,1.0,10,ds-0145 ds-0151 ds-0148 ds-0142 ds-0154 ds-0144 ds-0147 ds-0149 ds-0141 ds-0143
+q052,exact,test,soil EC survey,synonym,1.0,1.0,1.0,1.0,10,ds-0145 ds-0151 ds-0148 ds-0142 ds-0154 ds-0144 ds-0147 ds-0149 ds-0141 ds-0143
+q052,exact,test,soil EC survey,embedding,1.0,1.0,1.0,1.0,10,ds-0148 ds-0151 ds-0143 ds-0142 ds-0154 ds-0144 ds-0145 ds-0141 ds-0149 ds-0147
+q052,exact,test,soil EC survey,hybrid,1.0,1.0,1.0,1.0,10,ds-0148 ds-0151 ds-0145 ds-0142 ds-0154 ds-0144 ds-0143 ds-0147 ds-0141 ds-0149
+q054,paraphrase,test,salt damaging farmland,conventional,0.0,0.0,0.0,0.0,0,
+q054,paraphrase,test,salt damaging farmland,synonym,0.0,0.0,0.0,0.0,0,
+q054,paraphrase,test,salt damaging farmland,embedding,0.0,0.0,0.0,0.0,10,ds-0118 ds-0119 ds-0122 ds-0115 ds-0116 ds-0120 ds-0123 ds-0125 ds-0124 ds-0113
+q054,paraphrase,test,salt damaging farmland,hybrid,0.0,0.0,0.0,0.0,10,ds-0118 ds-0119 ds-0122 ds-0115 ds-0116 ds-0120 ds-0123 ds-0125 ds-0124 ds-0113
+q055,paraphrase,test,too much salt in the ground,conventional,0.0,0.0,0.0,0.0,0,
+q055,paraphrase,test,too much salt in the ground,synonym,0.0,0.0,0.0,0.0,0,
+q055,paraphrase,test,too much salt in the ground,embedding,0.0,0.0,0.0,0.0,10,ds-0266 ds-0267 ds-0269 ds-0261 ds-0256 ds-0259 ds-0253 ds-0255 ds-0268 ds-0258
+q055,paraphrase,test,too much salt in the ground,hybrid,0.0,0.0,0.0,0.0,0,
+q057,exact,test,gridded rainfall totals,conventional,0.9363792118010482,1.0,1.0,0.9,9,ds-0156 ds-0159 ds-0165 ds-0168 ds-0155 ds-0161 ds-0157 ds-0167 ds-0158
+q057,exact,test,gridded rainfall totals,synonym,0.9363792118010482,1.0,1.0,0.9,9,ds-0156 ds-0159 ds-0165 ds-0168 ds-0155 ds-0161 ds-0157 ds-0167 ds-0158
+q057,exact,test,gridded rainfall totals,embedding,1.0,1.0,1.0,1.0,10,ds-0165 ds-0159 ds-0156 ds-0168 ds-0157 ds-0167 ds-0155 ds-0161 ds-0166 ds-0158
+q057,exact,test,gridded rainfall totals,hybrid,1.0,1.0,1.0,1.0,10,ds-0156 ds-0165 ds-0159 ds-0168 ds-0155 ds-0157 ds-0161 ds-0167 ds-0158 ds-0166
+q058,paraphrase,test,how much did it rain,conventional,0.0,0.0,0.0,0.0,0,
+q058,paraphrase,test,how much did it rain,synonym,0.0,0.0,0.0,0.0,0,
+q058,paraphrase,test,how much did it rain,embedding,1.0,1.0,1.0,1.0,10,ds-0159 ds-0166 ds-0168 ds-0156 ds-0157 ds-0165 ds-0167 ds-0155 ds-0161 ds-0158
+q058,paraphrase,test,how much did it rain,hybrid,1.0,1.0,1.0,1.0,10,ds-0159 ds-0166 ds-0168 ds-0156 ds-0157 ds-0165 ds-0167 ds-0155 ds-0161 ds-0158
+q059,paraphrase,test,wet weather records,conventional,0.0,0.0,0.0,0.0,0,
+q059,paraphrase,test,wet weather records,synonym,0.0,0.0,0.0,0.0,0,
+q059,paraphrase,test,wet weather records,embedding,1.0,1.0,1.0,1.0,10,ds-0166 ds-0157 ds-0159 ds-0168 ds-0156 ds-0155 ds-0161 ds-0167 ds-0158 ds-0165
+q059,paraphrase,test,wet weather records,hybrid,1.0,1.0,1.0,1.0,10,ds-0166 ds-0157 ds-0159 ds-0168 ds-0156 ds-0155 ds-0161 ds-0167 ds-0158 ds-0165
+q062,exact,test,heat vulnerability index,conventional,1.0,1.0,1.0,1.0,10,ds-0180 ds-0174 ds-0178 ds-0169 ds-0172 ds-0175 ds-0181 ds-0182 ds-0170 ds-0179
+q062,exact,test,heat vulnerability index,synonym,1.0,1.0,1.0,1.0,10,ds-0180 ds-0174 ds-0178 ds-0169 ds-0172 ds-0175 ds-0181 ds-0182 ds-0170 ds-0179
+q062,exact,test,heat vulnerability index,embedding,1.0,1.0,1.0,1.0,10,ds-0174 ds-0180 ds-0170 ds-0182 ds-0178 ds-0179 ds-0172 ds-0173 ds-0169 ds-0181
+q062,exact,test,heat vulnerability index,hybrid,1.0,1.0,1.0,1.0,10,ds-0174 ds-0180 ds-0178 ds-0170 ds-0182 ds-0172 ds-0169 ds-0179 ds-0175 ds-0181
+q063,paraphrase,test,hottest suburbs on summer days,conventional,0.0,0.0,0.0,0.0,0,
+q063,paraphrase,test,hottest suburbs on summer days,synonym,0.0,0.0,0.0,0.0,0,
+q063,paraphrase,test,hottest suburbs on summer days,embedding,0.31124859218187034,1.0,1.0,0.9,10,ds-0266 ds-0259 ds-0253 ds-0255 ds-0261 ds-0254 ds-0256 ds-0260 ds-0124 ds-0265
+q063,paraphrase,test,hottest suburbs on summer days,hybrid,0.31124859218187034,1.0,1.0,0.9,10,ds-0266 ds-0259 ds-0253 ds-0255 ds-0261 ds-0254 ds-0256 ds-0260 ds-0124 ds-0265
+q064,paraphrase,test,city hot spots during heatwaves,conventional,0.3589542101716347,0.4,1.0,0.2,2,ds-0169 ds-0181
+q064,paraphrase,test,city hot spots during heatwaves,synonym,0.3589542101716347,0.4,1.0,0.2,2,ds-0169 ds-0181
+q064,paraphrase,test,city hot spots during heatwaves,embedding,0.03668196104968003,0.2,0.3333333333333333,0.1,10,ds-0112 ds-0100 ds-0266 ds-0099 ds-0109 ds-0111 ds-0105 ds-0102 ds-0168 ds-0108
+q064,paraphrase,test,city hot spots during heatwaves,hybrid,0.38733524938550834,0.6,1.0,0.3,10,ds-0181 ds-0169 ds-0112 ds-0100 ds-0266 ds-0099 ds-0109 ds-0111 ds-0105 ds-0102
+q066,exact,test,shoreline change coastal erosion,conventional,1.0,1.0,1.0,1.0,10,ds-0183 ds-0186 ds-0189 ds-0192 ds-0184 ds-0187 ds-0190 ds-0191 ds-0194 ds-0185
+q066,exact,test,shoreline change coastal erosion,synonym,1.0,1.0,1.0,1.0,10,ds-0183 ds-0186 ds-0189 ds-0192 ds-0184 ds-0187 ds-0190 ds-0191 ds-0194 ds-0185
+q066,exact,test,shoreline change coastal erosion,embedding,1.0,1.0,1.0,1.0,10,ds-0192 ds-0183 ds-0186 ds-0189 ds-0191 ds-0194 ds-0184 ds-0187 ds-0190 ds-0185
+q066,exact,test,shoreline change coastal erosion,hybrid,1.0,1.0,1.0,1.0,10,ds-0183 ds-0192 ds-0186 ds-0189 ds-0184 ds-0191 ds-0187 ds-0194 ds-0190 ds-0185
+q067,exact,test,beach profile transects,conventional,0.5637884576902256,0.8,1.0,0.4,4,ds-0185 ds-0188 ds-0191 ds-0194
+q067,exact,test,beach profile transects,synonym,0.5637884576902256,0.8,1.0,0.4,4,ds-0185 ds-0188 ds-0191 ds-0194
+q067,exact,test,beach profile transects,embedding,0.0,0.0,0.0,0.0,10,ds-0031 ds-0291 ds-0292 ds-0129 ds-0110 ds-0297 ds-0008 ds-0152 ds-0237 ds-0232
+q067,exact,test,beach profile transects,hybrid,0.40348266660099286,0.6,0.5,0.4,8,ds-0031 ds-0185 ds-0188 ds-0291 ds-0191 ds-0292 ds-0129 ds-0194
+q068,paraphrase,test,beaches washing away,conventional,0.0,0.0,0.0,0.0,0,
+q068,paraphrase,test,beaches washing away,synonym,0.0,0.0,0.0,0.0,0,
+q068,paraphrase,test,beaches washing away,embedding,0.0,0.0,0.0,0.0,10,ds-0017 ds-0104 ds-0112 ds-0111 ds-0047 ds-0099 ds-0207 ds-0102 ds-0100 ds-0009
+q068,paraphrase,test,beaches washing away,hybrid,0.0,0.0,0.0,0.0,8,ds-0017 ds-0104 ds-0112 ds-0111 ds-0047 ds-0099 ds-0207 ds-0102
+q069,paraphrase,test,sea eating the coastline,conventional,0.0,0.0,0.0,0.0,0,
+q069,paraphrase,test,sea eating the coastline,synonym,0.0,0.0,0.0,0.0,0,
+q069,paraphrase,test,sea eating the coastline,embedding,0.2719144540092835,0.2,0.5,0.3,10,ds-0017 ds-0193 ds-0019 ds-0020 ds-0024 ds-0025 ds-0022 ds-0194 ds-0047 ds-0189
+q069,paraphrase,test,sea eating the coastline,hybrid,0.2719144540092835,0.2,0.5,0.3,10,ds-0017 ds-0193 ds-0019 ds-0020 ds-0024 ds-0025 ds-0022 ds-0194 ds-0047 ds-0189
+q070,paraphrase,test,sand loss along the shore,conventional,0.0,0.0,0.0,0.0,0,
+q070,paraphrase,test,sand loss along the shore,synonym,0.0,0.0,0.0,0.0,0,
+q070,paraphrase,test,sand loss along the shore,embedding,0.761961618899397,1.0,1.0,1.0,10,ds-0189 ds-0213 ds-0191 ds-0194 ds-0219 ds-0185 ds-0186 ds-0224 ds-0190 ds-0222
+q070,paraphrase,test,sand loss along the shore,hybrid,0.761961618899397,1.0,1.0,1.0,10,ds-0189 ds-0213 ds-0191 ds-0194 ds-0219 ds-0185 ds-0186 ds-0224 ds-0190 ds-0222
+q071,exact,test,cyanobacteria blue-green algae alerts,conventional,1.0,1.0,1.0,1.0,10,ds-0200 ds-0206 ds-0209 ds-0203 ds-0210 ds-0205 ds-0202 ds-0201 ds-0198 ds-0199
+q071,exact,test,cyanobacteria blue-green algae alerts,synonym,1.0,1.0,1.0,1.0,10,ds-0200 ds-0206 ds-0209 ds-0203 ds-0210 ds-0205 ds-0202 ds-0201 ds-0198 ds-0199
+q071,exact,test,cyanobacteria blue-green algae alerts,embedding,1.0,1.0,1.0,1.0,10,ds-0206 ds-0203 ds-0209 ds-0200 ds-0205 ds-0202 ds-0201 ds-0198 ds-0210 ds-0199
+q071,exact,test,cyanobacteria blue-green algae alerts,hybrid,1.0,1.0,1.0,1.0,10,ds-0206 ds-0200 ds-0203 ds-0209 ds-0205 ds-0202 ds-0210 ds-0201 ds-0198 ds-0199
+q073,paraphrase,test,toxic green scum on lakes,conventional,0.3589542101716347,0.4,1.0,0.2,2,ds-0209 ds-0201
+q073,paraphrase,test,toxic green scum on lakes,synonym,0.3589542101716347,0.4,1.0,0.2,2,ds-0209 ds-0201
+q073,paraphrase,test,toxic green scum on lakes,embedding,0.2725805587694911,0.4,0.3333333333333333,0.5,10,ds-0273 ds-0078 ds-0201 ds-0209 ds-0267 ds-0274 ds-0019 ds-0269 ds-0020 ds-0022
+q073,paraphrase,test,toxic green scum on lakes,hybrid,0.426700521422535,0.4,1.0,0.5,10,ds-0209 ds-0201 ds-0273 ds-0078 ds-0267 ds-0274 ds-0019 ds-0269 ds-0020 ds-0022
+q075,paraphrase,test,poisonous pond algae warning,conventional,0.0,0.0,0.0,0.0,0,
+q075,paraphrase,test,poisonous pond algae warning,synonym,0.0,0.0,0.0,0.0,0,
+q075,paraphrase,test,poisonous pond algae warning,embedding,0.6410457898283652,0.6,0.3333333333333333,0.8,10,ds-0273 ds-0274 ds-0210 ds-0201 ds-0202 ds-0198 ds-0200 ds-0209 ds-0207 ds-0199
+q075,paraphrase,test,poisonous pond algae warning,hybrid,0.6410457898283652,0.6,0.3333333333333333,0.8,10,ds-0273 ds-0274 ds-0210 ds-0201 ds-0202 ds-0198 ds-0200 ds-0209 ds-0207 ds-0199
+q076,exact,test,wetland inventory Ramsar,conventional,1.0,1.0,1.0,1.0,10,ds-0211 ds-0217 ds-0220 ds-0214 ds-0222 ds-0219 ds-0213 ds-0216 ds-0215 ds-0221
+q076,exact,test,wetland inventory Ramsar,synonym,1.0,1.0,1.0,1.0,10,ds-0211 ds-0217 ds-0220 ds-0214 ds-0222 ds-0219 ds-0213 ds-0216 ds-0215 ds-0221
+q076,exact,test,wetland inventory Ramsar,embedding,0.9477344873475498,1.0,1.0,1.0,10,ds-0222 ds-0213 ds-0217 ds-0219 ds-0211 ds-0188 ds-0220 ds-0216 ds-0214 ds-0218
+q076,exact,test,wetland inventory Ramsar,hybrid,1.0,1.0,1.0,1.0,10,ds-0217 ds-0211 ds-0222 ds-0213 ds-0220 ds-0219 ds-0214 ds-0216 ds-0215 ds-0218
+q077,exact,test,wetland hydroperiod classification,conventional,1.0,1.0,1.0,1.0,10,ds-0215 ds-0221 ds-0224 ds-0212 ds-0218 ds-0219 ds-0211 ds-0220 ds-0222 ds-0214
+q077,exact,test,wetland hydroperiod classification,synonym,1.0,1.0,1.0,1.0,10,ds-0215 ds-0221 ds-0224 ds-0212 ds-0218 ds-0219 ds-0211 ds-0220 ds-0222 ds-0214
+q077,exact,test,wetland hydroperiod classification,embedding,0.8056273000821934,1.0,1.0,1.0,10,ds-0212 ds-0224 ds-0215 ds-0219 ds-0183 ds-0221 ds-0192 ds-0186 ds-0222 ds-0191
+q077,exact,test,wetland hydroperiod classification,hybrid,1.0,1.0,1.0,1.0,10,ds-0215 ds-0212 ds-0224 ds-0221 ds-0219 ds-0222 ds-0213 ds-0218 ds-0220 ds-0211
+q078,paraphrase,test,swamps and marshes map,conventional,0.5637884576902256,0.8,1.0,0.4,4,ds-0216 ds-0221 ds-0224 ds-0220
+q078,paraphrase,test,swamps and marshes map,synonym,0.5637884576902256,0.8,1.0,0.4,4,ds-0216 ds-0221 ds-0224 ds-0220
+q078,paraphrase,test,swamps and marshes map,embedding,0.0636207881989517,0.0,0.1,0.1,10,ds-0114 ds-0120 ds-0123 ds-0116 ds-0126 ds-0119 ds-0122 ds-0125 ds-0118 ds-0216
+q078,paraphrase,test,swamps and marshes map,hybrid,0.5637884576902256,0.8,1.0,0.4,4,ds-0216 ds-0221 ds-0224 ds-0220
+q080,paraphrase,test,marshland areas,conventional,0.0,0.0,0.0,0.0,0,
+q080,paraphrase,test,marshland areas,synonym,0.0,0.0,0.0,0.0,0,
+q080,paraphrase,test,marshland areas,embedding,0.31212640393368274,1.0,1.0,0.9,10,ds-0189 ds-0191 ds-0186 ds-0192 ds-0184 ds-0194 ds-0187 ds-0183 ds-0185 ds-0052
+q080,paraphrase,test,marshland areas,hybrid,0.31212640393368274,1.0,1.0,0.9,10,ds-0189 ds-0191 ds-0186 ds-0192 ds-0184 ds-0194 ds-0187 ds-0183 ds-0185 ds-0052
+q081,exact,test,contaminated land environmental audit,conventional,1.0,1.0,1.0,1.0,10,ds-0238 ds-0226 ds-0229 ds-0232 ds-0228 ds-0231 ds-0237 ds-0227 ds-0230 ds-0225
+q081,exact,test,contaminated land environmental audit,synonym,1.0,1.0,1.0,1.0,10,ds-0238 ds-0226 ds-0229 ds-0232 ds-0228 ds-0231 ds-0237 ds-0227 ds-0230 ds-0225
+q081,exact,test,contaminated land environmental audit,embedding,1.0,1.0,1.0,1.0,10,ds-0227 ds-0232 ds-0226 ds-0230 ds-0229 ds-0238 ds-0236 ds-0225 ds-0237 ds-0233
+q081,exact,test,contaminated land environmental audit,hybrid,1.0,1.0,1.0,1.0,10,ds-0226 ds-0232 ds-0238 ds-0229 ds-0227 ds-0230 ds-0228 ds-0237 ds-0231 ds-0236
+q082,exact,test,priority sites register,conventional,1.0,1.0,1.0,1.0,10,ds-0225 ds-0228 ds-0231 ds-0237 ds-0236 ds-0233 ds-0227 ds-0230 ds-0238 ds-0229
+q082,exact,test,priority sites register,synonym,1.0,1.0,1.0,1.0,10,ds-0225 ds-0228 ds-0231 ds-0237 ds-0236 ds-0233 ds-0227 ds-0230 ds-0238 ds-0229
+q082,exact,test,priority sites register,embedding,1.0,1.0,1.0,1.0,10,ds-0231 ds-0228 ds-0237 ds-0225 ds-0233 ds-0238 ds-0236 ds-0229 ds-0230 ds-0226
+q082,exact,test,priority sites register,hybrid,1.0,1.0,1.0,1.0,10,ds-0231 ds-0228 ds-0225 ds-0237 ds-0233 ds-0236 ds-0238 ds-0230 ds-0229 ds-0227
+q083,paraphrase,test,polluted old factory sites,conventional,0.0,0.0,0.0,0.0,0,
+q083,paraphrase,test,polluted old factory sites,synonym,0.0,0.0,0.0,0.0,0,
+q083,paraphrase,test,polluted old factory sites,embedding,0.3764255671009269,0.2,0.25,0.5,10,ds-0023 ds-0028 ds-0026 ds-0237 ds-0016 ds-0230 ds-0226 ds-0019 ds-0236 ds-0233
+q083,paraphrase,test,polluted old factory sites,hybrid,0.3764255671009269,0.2,0.25,0.5,10,ds-0023 ds-0028 ds-0026 ds-0237 ds-0016 ds-0230 ds-0226 ds-0019 ds-0236 ds-0233
+q085,paraphrase,test,dirty land unsafe for housing,conventional,0.0,0.0,0.0,0.0,0,
+q085,paraphrase,test,dirty land unsafe for housing,synonym,0.0,0.0,0.0,0.0,0,
+q085,paraphrase,test,dirty land unsafe for housing,embedding,0.0,0.0,0.0,0.0,10,ds-0071 ds-0081 ds-0077 ds-0074 ds-0283 ds-0284 ds-0112 ds-0100 ds-0076 ds-0080
+q085,paraphrase,test,dirty land unsafe for housing,hybrid,0.0,0.0,0.0,0.0,10,ds-0071 ds-0081 ds-0077 ds-0074 ds-0283 ds-0284 ds-0112 ds-0100 ds-0076 ds-0080
+q086,exact,test,electricity consumption by sector,conventional,1.0,1.0,1.0,1.0,10,ds-0239 ds-0242 ds-0245 ds-0248 ds-0241 ds-0244 ds-0247 ds-0243 ds-0240 ds-0249
+q086,exact,test,electricity consumption by sector,synonym,1.0,1.0,1.0,1.0,10,ds-0239 ds-0242 ds-0245 ds-0248 ds-0241 ds-0244 ds-0247 ds-0243 ds-0240 ds-0249
+q086,exact,test,electricity consumption by sector,embedding,1.0,1.0,1.0,1.0,10,ds-0242 ds-0245 ds-0239 ds-0248 ds-0243 ds-0240 ds-0241 ds-0247 ds-0249 ds-0246
+q086,exact,test,electricity consumption by sector,hybrid,1.0,1.0,1.0,1.0,10,ds-0242 ds-0239 ds-0245 ds-0248 ds-0241 ds-0243 ds-0240 ds-0247 ds-0244 ds-0249
+q087,exact,test,building energy use intensity,conventional,1.0,1.0,1.0,1.0,10,ds-0240 ds-0249 ds-0252 ds-0243 ds-0246 ds-0242 ds-0239 ds-0245 ds-0248 ds-0244
+q087,exact,test,building energy use intensity,synonym,1.0,1.0,1.0,1.0,10,ds-0240 ds-0249 ds-0252 ds-0243 ds-0246 ds-0242 ds-0239 ds-0245 ds-0248 ds-0244
+q087,exact,test,building energy use intensity,embedding,1.0,1.0,1.0,1.0,10,ds-0240 ds-0246 ds-0252 ds-0249 ds-0243 ds-0242 ds-0245 ds-0239 ds-0244 ds-0247
+q087,exact,test,building energy use intensity,hybrid,1.0,1.0,1.0,1.0,10,ds-0240 ds-0249 ds-0252 ds-0246 ds-0243 ds-0242 ds-0239 ds-0245 ds-0244 ds-0248
+q088,paraphrase,test,power used by houses and offices,conventional,0.8731869688880144,1.0,1.0,0.9,9,ds-0240 ds-0249 ds-0252 ds-0098 ds-0245 ds-0248 ds-0244 ds-0247 ds-0241
+q088,paraphrase,test,power used by houses and offices,synonym,0.8731869688880144,1.0,1.0,0.9,9,ds-0240 ds-0249 ds-0252 ds-0098 ds-0245 ds-0248 ds-0244 ds-0247 ds-0241
+q088,paraphrase,test,power used by houses and offices,embedding,0.27267015568947806,0.0,0.14285714285714285,0.4,10,ds-0079 ds-0071 ds-0074 ds-0081 ds-0077 ds-0300 ds-0248 ds-0247 ds-0249 ds-0244
+q088,paraphrase,test,power used by houses and offices,hybrid,0.8922097294981223,1.0,1.0,0.9,10,ds-0249 ds-0248 ds-0240 ds-0252 ds-0245 ds-0247 ds-0244 ds-0241 ds-0098 ds-0079
+q089,paraphrase,test,how much electricity do buildings use,conventional,0.0,0.0,0.0,0.0,0,
+q089,paraphrase,test,how much electricity do buildings use,synonym,0.0,0.0,0.0,0.0,0,
+q089,paraphrase,test,how much electricity do buildings use,embedding,1.0,1.0,1.0,1.0,10,ds-0249 ds-0252 ds-0240 ds-0246 ds-0239 ds-0244 ds-0247 ds-0242 ds-0245 ds-0248
+q089,paraphrase,test,how much electricity do buildings use,hybrid,1.0,1.0,1.0,1.0,10,ds-0249 ds-0252 ds-0240 ds-0246 ds-0239 ds-0244 ds-0247 ds-0242 ds-0245 ds-0248
+q091,exact,test,urban forest tree canopy cover,conventional,1.0,1.0,1.0,1.0,10,ds-0256 ds-0259 ds-0265 ds-0253 ds-0261 ds-0254 ds-0260 ds-0255 ds-0258 ds-0266
+q091,exact,test,urban forest tree canopy cover,synonym,1.0,1.0,1.0,1.0,10,ds-0256 ds-0259 ds-0265 ds-0253 ds-0261 ds-0254 ds-0260 ds-0255 ds-0258 ds-0266
+q091,exact,test,urban forest tree canopy cover,embedding,1.0,1.0,1.0,1.0,10,ds-0265 ds-0260 ds-0254 ds-0259 ds-0256 ds-0258 ds-0255 ds-0253 ds-0261 ds-0266
+q091,exact,test,urban forest tree canopy cover,hybrid,1.0,1.0,1.0,1.0,10,ds-0265 ds-0256 ds-0259 ds-0260 ds-0254 ds-0253 ds-0261 ds-0258 ds-0255 ds-0266
+q092,exact,test,street tree inventory,conventional,1.0,1.0,1.0,1.0,10,ds-0254 ds-0257 ds-0260 ds-0266 ds-0256 ds-0259 ds-0253 ds-0258 ds-0265 ds-0261
+q092,exact,test,street tree inventory,synonym,1.0,1.0,1.0,1.0,10,ds-0254 ds-0257 ds-0260 ds-0266 ds-0256 ds-0259 ds-0253 ds-0258 ds-0265 ds-0261
+q092,exact,test,street tree inventory,embedding,0.933745776545611,1.0,1.0,0.9,10,ds-0257 ds-0266 ds-0255 ds-0253 ds-0254 ds-0260 ds-0256 ds-0258 ds-0109 ds-0261
+q092,exact,test,street tree inventory,hybrid,1.0,1.0,1.0,1.0,10,ds-0257 ds-0254 ds-0266 ds-0260 ds-0253 ds-0256 ds-0255 ds-0258 ds-0259 ds-0261
+q093,paraphrase,test,shade from trees in streets,conventional,0.3589542101716347,0.4,1.0,0.2,2,ds-0259 ds-0261
+q093,paraphrase,test,shade from trees in streets,synonym,0.3589542101716347,0.4,1.0,0.2,2,ds-0259 ds-0261
+q093,paraphrase,test,shade from trees in streets,embedding,1.0,1.0,1.0,1.0,10,ds-0259 ds-0265 ds-0261 ds-0254 ds-0260 ds-0266 ds-0256 ds-0253 ds-0255 ds-0258
+q093,paraphrase,test,shade from trees in streets,hybrid,1.0,1.0,1.0,1.0,10,ds-0259 ds-0261 ds-0265 ds-0254 ds-0260 ds-0266 ds-0256 ds-0253 ds-0255 ds-0258
+q095,paraphrase,test,number of trees in the city,conventional,0.42723229267783164,0.8,1.0,0.4,4,ds-0261 ds-0259 ds-0169 ds-0181
+q095,paraphrase,test,number of trees in the city,synonym,0.42723229267783164,0.8,1.0,0.4,4,ds-0261 ds-0259 ds-0169 ds-0181
+q095,paraphrase,test,number of trees in the city,embedding,0.0,0.0,0.0,0.0,10,ds-0115 ds-0113 ds-0124 ds-0118 ds-0125 ds-0119 ds-0116 ds-0122 ds-0123 ds-0126
+q095,paraphrase,test,number of trees in the city,hybrid,0.4082307071434522,0.4,1.0,0.4,10,ds-0259 ds-0261 ds-0115 ds-0113 ds-0124 ds-0169 ds-0118 ds-0181 ds-0125 ds-0119
+q096,rare,test,hay fever season pollen levels,conventional,0.0,0.0,0.0,0.0,0,
+q096,rare,test,hay fever season pollen levels,synonym,0.0,0.0,0.0,0.0,0,
+q096,rare,test,hay fever season pollen levels,embedding,0.7260062664908333,0.6,1.0,0.3,10,ds-0269 ds-0268 ds-0267 ds-0039 ds-0041 ds-0032 ds-0040 ds-0036 ds-0266 ds-0259
+q096,rare,test,hay fever season pollen levels,hybrid,0.7260062664908333,0.6,1.0,0.3,10,ds-0269 ds-0268 ds-0267 ds-0039 ds-0041 ds-0032 ds-0040 ds-0036 ds-0266 ds-0259
+q098,rare,test,sneezing allergy pollen in spring,conventional,0.0,0.0,0.0,0.0,0,
+q098,rare,test,sneezing allergy pollen in spring,synonym,0.0,0.0,0.0,0.0,0,
+q098,rare,test,sneezing allergy pollen in spring,embedding,0.7260062664908333,0.6,1.0,0.3,10,ds-0268 ds-0269 ds-0267 ds-0259 ds-0261 ds-0266 ds-0256 ds-0253 ds-0255 ds-0265
+q098,rare,test,sneezing allergy pollen in spring,hybrid,0.7260062664908333,0.6,1.0,0.3,10,ds-0268 ds-0269 ds-0267 ds-0259 ds-0261 ds-0266 ds-0256 ds-0253 ds-0255 ds-0265
+q099,rare,test,bad smells from factories,conventional,0.0,0.0,0.0,0.0,0,
+q099,rare,test,bad smells from factories,synonym,0.0,0.0,0.0,0.0,0,
+q099,rare,test,bad smells from factories,embedding,0.0,0.0,0.0,0.0,10,ds-0100 ds-0112 ds-0099 ds-0111 ds-0108 ds-0102 ds-0101 ds-0109 ds-0105 ds-0107
+q099,rare,test,bad smells from factories,hybrid,0.0,0.0,0.0,0.0,10,ds-0100 ds-0112 ds-0099 ds-0111 ds-0108 ds-0102 ds-0101 ds-0109 ds-0105 ds-0107
+q101,rare,test,stinky air near industry,conventional,0.0,0.0,0.0,0.0,0,
+q101,rare,test,stinky air near industry,synonym,0.0,0.0,0.0,0.0,0,
+q101,rare,test,stinky air near industry,embedding,0.0,0.0,0.0,0.0,10,ds-0008 ds-0112 ds-0283 ds-0284 ds-0040 ds-0037 ds-0107 ds-0100 ds-0102 ds-0104
+q101,rare,test,stinky air near industry,hybrid,0.0,0.0,0.0,0.0,10,ds-0008 ds-0112 ds-0283 ds-0284 ds-0040 ds-0037 ds-0107 ds-0100 ds-0102 ds-0104
+q102,rare,test,tiny plastic bits in rivers,conventional,0.0,0.0,0.0,0.0,0,
+q102,rare,test,tiny plastic bits in rivers,synonym,0.0,0.0,0.0,0.0,0,
+q102,rare,test,tiny plastic bits in rivers,embedding,0.14868624537844896,0.2,0.2,0.1,10,ds-0022 ds-0019 ds-0246 ds-0020 ds-0274 ds-0240 ds-0245 ds-0027 ds-0241 ds-0024
+q102,rare,test,tiny plastic bits in rivers,hybrid,0.0,0.0,0.0,0.0,0,
+q104,rare,test,rubbish washed into drains,conventional,0.0,0.0,0.0,0.0,0,
+q104,rare,test,rubbish washed into drains,synonym,0.0,0.0,0.0,0.0,0,
+q104,rare,test,rubbish washed into drains,embedding,0.0,0.0,0.0,0.0,10,ds-0041 ds-0039 ds-0032 ds-0036 ds-0040 ds-0038 ds-0037 ds-0030 ds-0035 ds-0029
+q104,rare,test,rubbish washed into drains,hybrid,0.0,0.0,0.0,0.0,8,ds-0041 ds-0039 ds-0032 ds-0036 ds-0040 ds-0038 ds-0037 ds-0030
+q107,filtered,test,household rubbish thrown away,conventional,0.0,0.0,0.0,0.0,0,
+q107,filtered,test,household rubbish thrown away,synonym,0.0,0.0,0.0,0.0,0,
+q107,filtered,test,household rubbish thrown away,embedding,0.19092086617893467,0.2,0.5,0.16666666666666666,6,ds-0266 ds-0074 ds-0254 ds-0287 ds-0181 ds-0169
+q107,filtered,test,household rubbish thrown away,hybrid,0.0,0.0,0.0,0.0,1,ds-0266
+q108,filtered,test,power used by houses and offices,conventional,0.8731869688880144,1.0,1.0,0.9,9,ds-0240 ds-0249 ds-0252 ds-0098 ds-0245 ds-0248 ds-0244 ds-0247 ds-0241
+q108,filtered,test,power used by houses and offices,synonym,0.8731869688880144,1.0,1.0,0.9,9,ds-0240 ds-0249 ds-0252 ds-0098 ds-0245 ds-0248 ds-0244 ds-0247 ds-0241
+q108,filtered,test,power used by houses and offices,embedding,0.3510684246681534,0.0,0.16666666666666666,0.5,10,ds-0079 ds-0071 ds-0074 ds-0081 ds-0077 ds-0248 ds-0247 ds-0249 ds-0244 ds-0245
+q108,filtered,test,power used by houses and offices,hybrid,0.8900917305098635,1.0,1.0,0.9,10,ds-0249 ds-0248 ds-0240 ds-0252 ds-0245 ds-0247 ds-0244 ds-0098 ds-0241 ds-0079
+q109,filtered,test,where natural bushland still exists,conventional,0.0,0.0,0.0,0.0,0,
+q109,filtered,test,where natural bushland still exists,synonym,0.0,0.0,0.0,0.0,0,
+q109,filtered,test,where natural bushland still exists,embedding,0.20934587024502263,0.2,0.5,0.4,10,ds-0261 ds-0126 ds-0256 ds-0259 ds-0253 ds-0112 ds-0266 ds-0104 ds-0255 ds-0100
+q109,filtered,test,where natural bushland still exists,hybrid,0.20934587024502263,0.2,0.5,0.4,10,ds-0261 ds-0126 ds-0256 ds-0259 ds-0253 ds-0112 ds-0266 ds-0104 ds-0255 ds-0100
+q110,filtered,test,salty soil on farms,conventional,0.3589542101716347,0.4,1.0,0.2,2,ds-0148 ds-0141
+q110,filtered,test,salty soil on farms,synonym,0.3589542101716347,0.4,1.0,0.2,2,ds-0148 ds-0141
+q110,filtered,test,salty soil on farms,embedding,0.9363792118010482,1.0,1.0,0.9,9,ds-0148 ds-0141 ds-0151 ds-0147 ds-0149 ds-0146 ds-0142 ds-0145 ds-0154
+q110,filtered,test,salty soil on farms,hybrid,0.8701249883466592,1.0,1.0,0.8,8,ds-0148 ds-0141 ds-0151 ds-0147 ds-0149 ds-0146 ds-0142 ds-0145
+q111,filtered,test,toxic green scum on lakes,conventional,0.4935232796777482,0.4,1.0,0.3333333333333333,2,ds-0209 ds-0201
+q111,filtered,test,toxic green scum on lakes,synonym,0.4935232796777482,0.4,1.0,0.3333333333333333,2,ds-0209 ds-0201
+q111,filtered,test,toxic green scum on lakes,embedding,0.5670738205908159,0.6,0.5,0.6666666666666666,6,ds-0273 ds-0201 ds-0209 ds-0274 ds-0202 ds-0200
+q111,filtered,test,toxic green scum on lakes,hybrid,0.6105858728157117,0.6,1.0,0.5,5,ds-0209 ds-0201 ds-0273 ds-0274 ds-0202
+q113,filtered,test,carbon pollution from factories,conventional,0.0,0.0,0.0,0.0,0,
+q113,filtered,test,carbon pollution from factories,synonym,0.0,0.0,0.0,0.0,0,
+q113,filtered,test,carbon pollution from factories,embedding,0.9363792118010482,1.0,1.0,0.9,10,ds-0090 ds-0097 ds-0093 ds-0091 ds-0089 ds-0096 ds-0095 ds-0098 ds-0092 ds-0073
+q113,filtered,test,carbon pollution from factories,hybrid,0.9363792118010482,1.0,1.0,0.9,10,ds-0090 ds-0097 ds-0093 ds-0091 ds-0089 ds-0096 ds-0095 ds-0098 ds-0092 ds-0073
+q114,filtered,test,swamps and marshes map,conventional,0.0,0.0,0.0,0.0,0,
+q114,filtered,test,swamps and marshes map,synonym,0.0,0.0,0.0,0.0,0,
+q114,filtered,test,swamps and marshes map,embedding,0.0,0.0,0.0,0.0,10,ds-0114 ds-0120 ds-0123 ds-0116 ds-0126 ds-0119 ds-0122 ds-0125 ds-0118 ds-0124
+q114,filtered,test,swamps and marshes map,hybrid,0.0,0.0,0.0,0.0,0,
+q115,identifier,test,SEA-CON-0238,conventional,1.0,0.2,1.0,1.0,1,ds-0238
+q115,identifier,test,SEA-CON-0238,synonym,1.0,0.2,1.0,1.0,1,ds-0238
+q115,identifier,test,SEA-CON-0238,embedding,0.0,0.0,0.0,0.0,0,
+q115,identifier,test,SEA-CON-0238,hybrid,1.0,0.2,1.0,1.0,1,ds-0238
+q116,identifier,test,WRO-GRO-0033,conventional,1.0,0.2,1.0,1.0,1,ds-0033
+q116,identifier,test,WRO-GRO-0033,synonym,1.0,0.2,1.0,1.0,1,ds-0033
+q116,identifier,test,WRO-GRO-0033,embedding,0.0,0.0,0.0,0.0,0,
+q116,identifier,test,WRO-GRO-0033,hybrid,1.0,0.2,1.0,1.0,1,ds-0033
+q117,identifier,test,WRO-GRO-0030,conventional,1.0,0.2,1.0,1.0,1,ds-0030
+q117,identifier,test,WRO-GRO-0030,synonym,1.0,0.2,1.0,1.0,1,ds-0030
+q117,identifier,test,WRO-GRO-0030,embedding,0.0,0.0,0.0,0.0,0,
+q117,identifier,test,WRO-GRO-0030,hybrid,1.0,0.2,1.0,1.0,1,ds-0030
+q119,identifier,test,MWU-ALG-0200,conventional,1.0,0.2,1.0,1.0,1,ds-0200
+q119,identifier,test,MWU-ALG-0200,synonym,1.0,0.2,1.0,1.0,1,ds-0200
+q119,identifier,test,MWU-ALG-0200,embedding,0.0,0.0,0.0,0.0,0,
+q119,identifier,test,MWU-ALG-0200,hybrid,1.0,0.2,1.0,1.0,1,ds-0200
+q120,identifier,test,LBD-COA-0190,conventional,1.0,0.2,1.0,1.0,1,ds-0190
+q120,identifier,test,LBD-COA-0190,synonym,1.0,0.2,1.0,1.0,1,ds-0190
+q120,identifier,test,LBD-COA-0190,embedding,0.0,0.0,0.0,0.0,0,
+q120,identifier,test,LBD-COA-0190,hybrid,1.0,0.2,1.0,1.0,1,ds-0190
+q121,identifier,test,SEA-AIR-0011,conventional,1.0,0.2,1.0,1.0,1,ds-0011
+q121,identifier,test,SEA-AIR-0011,synonym,1.0,0.2,1.0,1.0,1,ds-0011
+q121,identifier,test,SEA-AIR-0011,embedding,0.0,0.0,0.0,0.0,0,
+q121,identifier,test,SEA-AIR-0011,hybrid,1.0,0.2,1.0,1.0,1,ds-0011
+q123,identifier,test,SEA-ALG-0198,conventional,1.0,0.2,1.0,1.0,1,ds-0198
+q123,identifier,test,SEA-ALG-0198,synonym,1.0,0.2,1.0,1.0,1,ds-0198
+q123,identifier,test,SEA-ALG-0198,embedding,0.0,0.0,0.0,0.0,0,
+q123,identifier,test,SEA-ALG-0198,hybrid,1.0,0.2,1.0,1.0,1,ds-0198
+q126,no_answer,test,stock market prices,conventional,0.0,0.0,0.0,0.0,0,
+q126,no_answer,test,stock market prices,synonym,0.0,0.0,0.0,0.0,0,
+q126,no_answer,test,stock market prices,embedding,0.0,0.0,0.0,0.0,10,ds-0242 ds-0248 ds-0239 ds-0245 ds-0243 ds-0246 ds-0252 ds-0241 ds-0249 ds-0240
+q126,no_answer,test,stock market prices,hybrid,0.0,0.0,0.0,0.0,10,ds-0242 ds-0248 ds-0239 ds-0245 ds-0243 ds-0246 ds-0252 ds-0241 ds-0249 ds-0240
+q127,no_answer,test,football fixtures,conventional,0.0,0.0,0.0,0.0,0,
+q127,no_answer,test,football fixtures,synonym,0.0,0.0,0.0,0.0,0,
+q127,no_answer,test,football fixtures,embedding,0.0,0.0,0.0,0.0,10,ds-0291 ds-0292 ds-0017 ds-0266 ds-0257 ds-0253 ds-0255 ds-0109 ds-0256 ds-0258
+q127,no_answer,test,football fixtures,hybrid,0.0,0.0,0.0,0.0,2,ds-0291 ds-0292
+q129,no_answer,test,smartphone battery reviews,conventional,0.0,0.0,0.0,0.0,0,
+q129,no_answer,test,smartphone battery reviews,synonym,0.0,0.0,0.0,0.0,0,
+q129,no_answer,test,smartphone battery reviews,embedding,0.0,0.0,0.0,0.0,10,ds-0294 ds-0008 ds-0293 ds-0299 ds-0300 ds-0005 ds-0014 ds-0011 ds-0013 ds-0004
+q129,no_answer,test,smartphone battery reviews,hybrid,0.0,0.0,0.0,0.0,3,ds-0294 ds-0008 ds-0293
+q130,no_answer,test,volcano eruptions in iceland,conventional,0.0,0.0,0.0,0.0,0,
+q130,no_answer,test,volcano eruptions in iceland,synonym,0.0,0.0,0.0,0.0,0,
+q130,no_answer,test,volcano eruptions in iceland,embedding,0.0,0.0,0.0,0.0,10,ds-0193 ds-0017 ds-0128 ds-0194 ds-0207 ds-0047 ds-0278 ds-0189 ds-0277 ds-0016
+q130,no_answer,test,volcano eruptions in iceland,hybrid,0.0,0.0,0.0,0.0,0,
+q131,no_answer,test,cooking pasta recipes,conventional,0.0,0.0,0.0,0.0,0,
+q131,no_answer,test,cooking pasta recipes,synonym,0.0,0.0,0.0,0.0,0,
+q131,no_answer,test,cooking pasta recipes,embedding,0.0,0.0,0.0,0.0,10,ds-0266 ds-0256 ds-0253 ds-0257 ds-0261 ds-0289 ds-0259 ds-0118 ds-0122 ds-0124
+q131,no_answer,test,cooking pasta recipes,hybrid,0.0,0.0,0.0,0.0,0,
+q133,no_answer,test,jazz concert tickets,conventional,0.0,0.0,0.0,0.0,0,
+q133,no_answer,test,jazz concert tickets,synonym,0.0,0.0,0.0,0.0,0,
+q133,no_answer,test,jazz concert tickets,embedding,0.0,0.0,0.0,0.0,10,ds-0291 ds-0292 ds-0031 ds-0257 ds-0276 ds-0275 ds-0299 ds-0008 ds-0286 ds-0218
+q133,no_answer,test,jazz concert tickets,hybrid,0.0,0.0,0.0,0.0,0,
+q134,no_answer,test,space station orbit,conventional,0.0,0.0,0.0,0.0,0,
+q134,no_answer,test,space station orbit,synonym,0.0,0.0,0.0,0.0,0,
+q134,no_answer,test,space station orbit,embedding,0.0,0.0,0.0,0.0,10,ds-0043 ds-0008 ds-0049 ds-0052 ds-0002 ds-0046 ds-0005 ds-0054 ds-0011 ds-0014
+q134,no_answer,test,space station orbit,hybrid,0.0,0.0,0.0,0.0,4,ds-0043 ds-0008 ds-0049 ds-0052
