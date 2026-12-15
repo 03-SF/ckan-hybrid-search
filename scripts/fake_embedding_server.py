@@ -38,6 +38,8 @@ def make_handler(encoder, api_key: str, delay_s: float = 0.0, mode: str = "ok"):
                 time.sleep(delay_s)
             if mode == "malformed":
                 return self._send(200, b"[not valid json")
+            if mode == "json_list":
+                return self._send(200, b"[0.1, 0.2]")
             vec = encoder.encode(text).tolist()
             body = {"vector": vec, "model_id": encoder.model_id}
             return self._send(200, json.dumps(body).encode())

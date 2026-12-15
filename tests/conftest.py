@@ -61,7 +61,7 @@ def store():
 def make_coord(repo, settings, store):
     def _make(retriever=None, settings_override=None, repository=None):
         s = settings_override or settings
-        r = repository or repo
+        r = repository if repository is not None else repo
         name = f"test-{id(s)}-{id(retriever)}"
         logger = get_logger(s.log_path, name=name)
         return HybridSearchCoordinator(s, r, BM25Index(r.all()), retriever, store, logger)

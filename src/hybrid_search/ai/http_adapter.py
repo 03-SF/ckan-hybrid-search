@@ -65,9 +65,11 @@ class HttpEmbeddingRetriever:
     def retrieve(self, query: str, depth: int) -> SemanticResult:
         start = time.perf_counter()
         data = self._post(query)
-        vec = data.get("vector") if isinstance(data, dict) else None
-        if data.get("model_id") != self._index.manifest.model_id if isinstance(data, dict) else True:
+        if not isinstance(data, dict):
+            raise SemanticError("malformed_response", "response is not a JSON object")
+        if data.get("model_id") != self._index.manifest.model_id:
             raise SemanticError("incompatible_index", "remote model differs from index")
+        vec = data.get("vector")
         if not isinstance(vec, list) or len(vec) != self._index.manifest.dimension:
             raise SemanticError("malformed_response", "vector missing or wrong dimension")
         qv = np.asarray(vec, dtype=np.float32)

@@ -73,8 +73,9 @@ def test_tc11_malformed_model_response_handled(make_coord, bad):
 
 
 @pytest.mark.slow
-def test_tc11_http_invalid_json_handled(small_index, settings, make_coord, fake_server):
-    url = fake_server("good-key", mode="malformed")
+@pytest.mark.parametrize("mode", ["malformed", "json_list"])
+def test_tc11_http_invalid_json_handled(small_index, settings, make_coord, fake_server, mode):
+    url = fake_server("good-key", mode=mode)
     s = replace(settings, provider="http", remote_url=url, remote_api_key="good-key")
     resp = make_coord(build_retriever(s, small_index), s).search({"q": "enterococci"})
     assert resp.fallback and resp.fallback_reason == "malformed_response"

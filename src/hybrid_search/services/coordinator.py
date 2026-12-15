@@ -107,7 +107,10 @@ class HybridSearchCoordinator:
         else:
             sims = {}
             ordered = lex_ids
-        if fallback:
+        if fallback and reason == "no_vector":
+            notice = ("Related-meaning matching was not used because the query has no recognised words; "
+                      "showing keyword results.")
+        elif fallback:
             notice = "Related-meaning search is unavailable; showing standard keyword results."
         elif use_ai and not ordered:
             notice = "No eligible datasets found. Try broader words or remove filters."
