@@ -1,0 +1,14 @@
+digraph A {
+rankdir=TB; fontname=Helvetica; node [shape=box, style="rounded,filled", fontname=Helvetica, fontsize=10, fillcolor="#ffffff"]; edge [fontname=Helvetica, fontsize=8, color="#555555"];
+ui [label="Flask UI (web/app.py)\nCLI (cli.py)", fillcolor="#eeeeee"];
+coord [label="HybridSearchCoordinator\n(services/coordinator.py)\ntimeout 1.0 s, fallback, logging", fillcolor="#f3e3f3"];
+subgraph cluster_r { label="Deterministic business rules (rules/)"; style=filled; color="#E3F3EE";
+  qv [label="query_validator"]; pv [label="privacy (mask PII)"]; ov [label="output_validator"]; gate [label="candidate_gate"]; rp [label="review_policy\n(threshold 0.55)"]; rrf [label="rank_fusion (RRF k=60)"]; }
+subgraph cluster_d { label="Data access (data_access/)"; style=filled; color="#e8eef5";
+  bm [label="BM25 dismax\n(CKAN defaults)"]; repo [label="CatalogueRepository\n(package_show)"]; fs [label="FeedbackStore (SQLite)\nsearch_event / review_queue /\nsearch_feedback"]; }
+subgraph cluster_a { label="AI component (ai/)"; style=filled; color="#FFF1D6";
+  iface [label="SemanticRetriever interface\nSemanticResult"]; loc [label="LocalEmbeddingRetriever\n(spaCy en_core_web_md)"]; http [label="HttpEmbeddingRetriever\n(provider B)"]; mock [label="MockRetriever"]; idx [label="VectorIndex + manifest"]; }
+cfg [label="Settings (env vars)\n.env ignored by git", fillcolor="#ffffff"]; log [label="JSON log (redacted)", fillcolor="#ffffff"];
+ui -> coord; coord -> qv [label="1"]; coord -> pv [label="2"]; coord -> iface [label="3 (thread)"]; coord -> bm [label="3"]; coord -> ov [label="4"]; coord -> gate [label="5"]; coord -> rp [label="6"]; coord -> rrf [label="7"]; coord -> fs [label="8"]; coord -> log;
+gate -> repo; iface -> loc [style=dashed]; iface -> http [style=dashed]; iface -> mock [style=dashed]; loc -> idx; http -> idx; cfg -> coord [style=dotted];
+}
