@@ -46,8 +46,9 @@ def main() -> None:
     out = {"threshold_sensitivity_test": []}
     for th in (0.45, 0.50, 0.55, 0.60, 0.65, 0.70):
         nd, fp, n = hybrid_scores(h, test, th)
-        out["threshold_sensitivity_test"].append({"threshold": th, "ndcg10": nd, "no_answer_with_results": fp,
-                                                  "no_answer_queries": n})
+        out["threshold_sensitivity_test"].append(
+            {"threshold": th, "ndcg10": nd, "no_answer_with_results": fp, "no_answer_queries": n}
+        )
     base_nd, base_fp, n = hybrid_scores(h, dev, h.s.confidence_threshold)
     texts = {}
     for r in h.repo.all():
@@ -56,9 +57,13 @@ def main() -> None:
             texts[r["id"]] = build_embedding_text(r)
     h.retriever = LocalEmbeddingRetriever(h.encoder, VectorIndex.build(texts, h.encoder))
     nd, fp, _ = hybrid_scores(h, dev, h.s.confidence_threshold)
-    out["dev_region_suffix_removed"] = {"baseline_dev_ndcg10": base_nd, "baseline_dev_no_answer_fp": base_fp,
-                                        "variant_dev_ndcg10": nd, "variant_dev_no_answer_fp": fp,
-                                        "dev_no_answer_queries": n}
+    out["dev_region_suffix_removed"] = {
+        "baseline_dev_ndcg10": base_nd,
+        "baseline_dev_no_answer_fp": base_fp,
+        "variant_dev_ndcg10": nd,
+        "variant_dev_no_answer_fp": fp,
+        "dev_no_answer_queries": n,
+    }
     dest = ROOT / "reports" / "eval" / "supplementary.json"
     dest.write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

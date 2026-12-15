@@ -41,10 +41,16 @@ def start(app):
 def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
-    base = replace(Settings.from_env({}), log_path=str(OUT / "run_log.jsonl"),
-                   feedback_db=str(OUT / "feedback.sqlite3"), hmac_secret="evidence-run-secret")
+    base = replace(
+        Settings.from_env({}),
+        log_path=str(OUT / "run_log.jsonl"),
+        feedback_db=str(OUT / "feedback.sqlite3"),
+        hmac_secret="evidence-run-secret",
+    )
     srv1, url1 = start(create_app(build_coordinator(base)))
-    broken = replace(base, provider="http", remote_url=f"http://127.0.0.1:{closed_port()}", remote_api_key="x")
+    broken = replace(
+        base, provider="http", remote_url=f"http://127.0.0.1:{closed_port()}", remote_api_key="x"
+    )
     srv2, url2 = start(create_app(build_coordinator(broken)))
     from playwright.sync_api import sync_playwright
 
@@ -53,7 +59,10 @@ def main() -> None:
         pg = b.new_page(viewport={"width": 1100, "height": 1250})
         shots = [
             ("01_hybrid_results", f"{url1}/search?q=is+it+safe+to+swim+at+the+beach&mode=hybrid"),
-            ("02_conventional_same_query", f"{url1}/search?q=is+it+safe+to+swim+at+the+beach&mode=conventional"),
+            (
+                "02_conventional_same_query",
+                f"{url1}/search?q=is+it+safe+to+swim+at+the+beach&mode=conventional",
+            ),
             ("03_low_confidence_review", f"{url1}/search?q=how+noisy+is+my+street&mode=hybrid"),
             ("04_validation_error", f"{url1}/search?q=%3Cscript%3Ealert(1)%3C/script%3E"),
             ("05_fallback_provider_down", f"{url2}/search?q=recreational+water+enterococci&mode=hybrid"),
@@ -63,7 +72,9 @@ def main() -> None:
             pg.screenshot(path=str(OUT / f"{name}.png"), full_page=False)
         pg.goto(f"{url1}/review")
         pg.screenshot(path=str(OUT / "06_review_denied_public.png"))
-        rp = b.new_page(viewport={"width": 1100, "height": 900}, extra_http_headers={"X-Demo-Role": "reviewer"})
+        rp = b.new_page(
+            viewport={"width": 1100, "height": 900}, extra_http_headers={"X-Demo-Role": "reviewer"}
+        )
         rp.goto(f"{url1}/review")
         rp.screenshot(path=str(OUT / "07_review_queue_reviewer.png"))
         b.close()
