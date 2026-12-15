@@ -1,0 +1,365 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+rootdir: /home/claude/ckan-hybrid-search
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 83 items
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc26_consistency_across_repeated_runs PASSED [  1%]
+tests/ai/test_group_f_ai_behaviour.py::test_tc27_sensitivity_to_small_changes PASSED [  2%]
+tests/ai/test_group_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs PASSED [  3%]
+tests/ai/test_group_f_ai_behaviour.py::test_tc29_confidence_exactly_at_threshold PASSED [  4%]
+tests/ai/test_group_f_ai_behaviour.py::test_tc30_not_enough_data PASSED  [  6%]
+tests/failure/test_group_e_failure_injection.py::test_tc20_model_api_unavailable PASSED [  7%]
+tests/failure/test_group_e_failure_injection.py::test_tc21_latency_exceeds_limit PASSED [  8%]
+tests/failure/test_group_e_failure_injection.py::test_tc22_partial_input_bypassing_form_rejected[partial0] PASSED [  9%]
+tests/failure/test_group_e_failure_injection.py::test_tc22_partial_input_bypassing_form_rejected[partial1] PASSED [ 10%]
+tests/failure/test_group_e_failure_injection.py::test_tc22_partial_input_bypassing_form_rejected[partial2] PASSED [ 12%]
+tests/failure/test_group_e_failure_injection.py::test_tc22_partial_input_bypassing_form_rejected[partial3] PASSED [ 13%]
+tests/failure/test_group_e_failure_injection.py::test_tc23_output_violates_business_rule[cands0-rejected:similarity_out_of_range] PASSED [ 14%]
+tests/failure/test_group_e_failure_injection.py::test_tc23_output_violates_business_rule[cands1-rejected:duplicate_dataset_id] PASSED [ 15%]
+tests/failure/test_group_e_failure_injection.py::test_tc23_output_violates_business_rule[cands2-rejected:unknown_dataset_id] PASSED [ 16%]
+tests/failure/test_group_e_failure_injection.py::test_tc23_wrong_model_version_blocked PASSED [ 18%]
+tests/failure/test_group_e_failure_injection.py::test_tc24_sensitive_data_masked_before_ai_call PASSED [ 19%]
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded PASSED [ 20%]
+tests/failure/test_group_e_failure_injection.py::test_tc25_invalid_api_credentials PASSED [ 21%]
+tests/integration/test_group_c_adapter.py::test_tc09_adapter_returns_standard_result PASSED [ 22%]
+tests/integration/test_group_c_adapter.py::test_tc10_provider_swapped_by_configuration_only PASSED [ 24%]
+tests/integration/test_group_c_adapter.py::test_tc11_malformed_model_response_handled[0] PASSED [ 25%]
+tests/integration/test_group_c_adapter.py::test_tc11_malformed_model_response_handled[not a result] PASSED [ 26%]
+tests/integration/test_group_c_adapter.py::test_tc11_malformed_model_response_handled[bad2] PASSED [ 27%]
+tests/integration/test_group_c_adapter.py::test_tc11_malformed_model_response_handled[bad3] PASSED [ 28%]
+tests/integration/test_group_c_adapter.py::test_tc11_http_invalid_json_handled[malformed] PASSED [ 30%]
+tests/integration/test_group_c_adapter.py::test_tc11_http_invalid_json_handled[json_list] PASSED [ 31%]
+tests/integration/test_group_c_adapter.py::test_tc12_high_confidence_semantic_only_accepted PASSED [ 32%]
+tests/integration/test_group_c_adapter.py::test_tc13_low_confidence_goes_to_review PASSED [ 33%]
+tests/integration/test_group_c_adapter.py::test_tc14_timeout_triggers_fallback PASSED [ 34%]
+tests/integration/test_group_c_adapter.py::test_incompatible_index_detected PASSED [ 36%]
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata PASSED [ 37%]
+tests/integration/test_group_d_integration.py::test_tc17_logging_complete_and_safe PASSED [ 38%]
+tests/integration/test_group_d_integration.py::test_tc18_review_decisions_saved_as_feedback PASSED [ 39%]
+tests/integration/test_group_d_integration.py::test_tc19_existing_records_unchanged PASSED [ 40%]
+tests/integration/test_group_i_evaluation.py::test_tc38_and_tc39_baseline_and_ai_same_test_set_reproducible PASSED [ 42%]
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc31_response_time_target PASSED [ 43%]
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc32_concurrent_users PASSED [ 44%]
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc33_no_secrets_in_repository PASSED [ 45%]
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc34_access_control PASSED [ 46%]
+tests/system/test_cli_system.py::test_cli_hybrid_end_to_end PASSED       [ 48%]
+tests/system/test_cli_system.py::test_cli_ai_disabled_and_invalid_input PASSED [ 49%]
+tests/system/test_cli_system.py::test_cli_mock_provider_by_configuration PASSED [ 50%]
+tests/system/test_ui_system.py::test_tc15_complete_operation_through_ui PASSED [ 51%]
+tests/system/test_ui_system.py::test_tc35_ai_and_rule_results_labelled PASSED [ 53%]
+tests/system/test_ui_system.py::test_tc36_fallback_state_shown PASSED    [ 54%]
+tests/system/test_ui_system.py::test_tc37_accept_edit_reject_regenerate PASSED [ 55%]
+tests/system/test_ui_system.py::test_invalid_input_shows_message PASSED  [ 56%]
+tests/system/test_ui_system.py::test_total_outage_shows_unavailable PASSED [ 57%]
+tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[1-1] PASSED [ 59%]
+tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[2-2] PASSED [ 60%]
+tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[3-2] PASSED [ 61%]
+tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[5-4] PASSED [ 62%]
+tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[6-4] PASSED [ 63%]
+tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[10-8] PASSED [ 65%]
+tests/unit/test_data_access_and_config.py::test_bm25_stemming_title_boost_and_mm PASSED [ 66%]
+tests/unit/test_data_access_and_config.py::test_synonym_expansion_matches_like_solr_synonym_filter PASSED [ 67%]
+tests/unit/test_data_access_and_config.py::test_identifier_query_matches_name_field PASSED [ 68%]
+tests/unit/test_data_access_and_config.py::test_settings_from_env_and_secret_not_in_repr PASSED [ 69%]
+tests/unit/test_data_access_and_config.py::test_repository_returns_copies PASSED [ 71%]
+tests/unit/test_group_a_validation.py::test_tc01_valid_input_accepted PASSED [ 72%]
+tests/unit/test_group_a_validation.py::test_tc02_missing_required_field_rejected_and_ai_not_called PASSED [ 73%]
+tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad0] PASSED [ 74%]
+tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad1] PASSED [ 75%]
+tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad2] PASSED [ 77%]
+tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad3] PASSED [ 78%]
+tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad4] PASSED [ 79%]
+tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[0-False] PASSED [ 80%]
+tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[1-True] PASSED [ 81%]
+tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[50-True] PASSED [ 83%]
+tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[51-False] PASSED [ 84%]
+tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[-3-False] PASSED [ 85%]
+tests/unit/test_group_a_validation.py::test_tc04_query_length_boundary PASSED [ 86%]
+tests/unit/test_group_a_validation.py::test_tc05_unsafe_input_rejected[<script>alert(1)</script>] PASSED [ 87%]
+tests/unit/test_group_a_validation.py::test_tc05_unsafe_input_rejected[water javascript:alert(1)] PASSED [ 89%]
+tests/unit/test_group_a_validation.py::test_tc05_unsafe_input_rejected[<img src=x onerror=alert(1)>] PASSED [ 90%]
+tests/unit/test_group_a_validation.py::test_tc05_markup_and_control_chars_cleaned PASSED [ 91%]
+tests/unit/test_group_a_validation.py::test_blank_hybrid_query_rejected_but_conventional_browse_allowed PASSED [ 92%]
+tests/unit/test_group_a_validation.py::test_unknown_mode_and_filter_rejected PASSED [ 93%]
+tests/unit/test_group_b_rules.py::test_tc06_rules_same_output_for_same_input PASSED [ 95%]
+tests/unit/test_group_b_rules.py::test_rrf_tie_break_by_id PASSED        [ 96%]
+tests/unit/test_group_b_rules.py::test_gate_drops_private_deleted_missing_and_filtered PASSED [ 97%]
+tests/unit/test_group_b_rules.py::test_tc07_ai_output_breaking_business_rule_is_blocked PASSED [ 98%]
+tests/unit/test_group_b_rules.py::test_tc08_core_workflow_runs_with_ai_flag_off PASSED [100%]/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6cd97b0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6cd98a0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/ast.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6cd9990>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d3b010>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f1bb50>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d3a5c0>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6cd8b80>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/collections/__init__.py:450: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6cd8400>
+  @classmethod
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+
+=============================== warnings summary ===============================
+tests/ai/test_group_f_ai_behaviour.py::test_tc26_consistency_across_repeated_runs
+  /usr/local/lib/python3.13/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+    from click.parser import split_arg_string
+
+tests/ai/test_group_f_ai_behaviour.py::test_tc30_not_enough_data
+  /home/claude/ckan-hybrid-search/src/hybrid_search/data_access/lexical_search.py:50: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f19a80>
+    res = " ".join(f"{r.get('name', '')} {r.get('description', '')}" for r in record.get("resources", []))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6de3e20>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f18d60>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f186d0>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f19f30>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f1aa70>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d385e0>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d38220>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d388b0>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d38b80>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d38d60>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d396c0>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d397b0>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d387c0>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d398a0>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+  /usr/local/lib/python3.13/copy.py:220: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d39990>
+    memo[id(x)] = y
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f19d50>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbc1f7b970>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbc229a3e0>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbc229a4d0>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbc229a6b0>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbc229a2f0>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbc229ae30>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d393f0>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d3a6b0>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d3a890>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+  /usr/local/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d3a980>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc31_response_time_target
+  /usr/local/lib/python3.13/site-packages/nltk/stem/snowball.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f1a4d0>
+    for i in range(1, len(word)):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc31_response_time_target
+  /usr/local/lib/python3.13/site-packages/nltk/stem/snowball.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f1b6a0>
+    for i in range(1, len(word)):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/nonfunctional/test_group_g_nonfunctional.py::test_tc31_response_time_target
+  /usr/local/lib/python3.13/site-packages/nltk/stem/snowball.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6f1b880>
+    for i in range(1, len(word)):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/system/test_ui_system.py::test_tc15_complete_operation_through_ui
+  /usr/local/lib/python3.13/site-packages/werkzeug/routing/rules.py:615: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6d3ad40>
+    match = _part_re.match(rule, pos)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[51-False]
+  /usr/local/lib/python3.13/inspect.py:3110: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6cd89a0>
+    params = OrderedDict((param.name, param) for param in parameters)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[51-False]
+  /usr/local/lib/python3.13/inspect.py:3110: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6cd8e50>
+    params = OrderedDict((param.name, param) for param in parameters)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[51-False]
+  /usr/local/lib/python3.13/inspect.py:3110: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffbb6cd8d60>
+    params = OrderedDict((param.name, param) for param in parameters)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/claude/ckan-hybrid-search/reports/test_runs/junit.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                              Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------
+src/hybrid_search/__init__.py                         1      0      0      0   100%
+src/hybrid_search/ai/__init__.py                      0      0      0      0   100%
+src/hybrid_search/ai/embedding.py                    70      2     16      2    95%   84, 104
+src/hybrid_search/ai/factory.py                      13      1      6      1    89%   23
+src/hybrid_search/ai/http_adapter.py                 63     12     16      7    76%   25, 36-40, 56, 61, 74, 77, 80, 82
+src/hybrid_search/ai/interface.py                    21      0      0      0   100%
+src/hybrid_search/ai/local_adapter.py                21      1      4      0    96%   21
+src/hybrid_search/ai/mock_adapter.py                 23      1      6      0    97%   27
+src/hybrid_search/bootstrap.py                       32     16      4      0    44%   20-22, 31-43
+src/hybrid_search/cli.py                             40     40     10      0     0%   7-57
+src/hybrid_search/config/__init__.py                  2      0      0      0   100%
+src/hybrid_search/config/settings.py                 39      0      6      0   100%
+src/hybrid_search/data_access/__init__.py             0      0      0      0   100%
+src/hybrid_search/data_access/feedback_store.py      43      2      4      2    91%   67, 71
+src/hybrid_search/data_access/lexical_search.py      86      0     34      1    99%   123->121
+src/hybrid_search/data_access/repository.py          19      0      0      0   100%
+src/hybrid_search/logging_setup.py                   35      1      8      1    95%   35
+src/hybrid_search/rules/__init__.py                   0      0      0      0   100%
+src/hybrid_search/rules/candidate_gate.py            23      0     12      0   100%
+src/hybrid_search/rules/output_validator.py          24      1     14      1    95%   22
+src/hybrid_search/rules/privacy.py                   15      0      0      0   100%
+src/hybrid_search/rules/query_validator.py           81      2     46      2    97%   51, 82
+src/hybrid_search/rules/rank_fusion.py                9      1      6      1    87%   8
+src/hybrid_search/rules/review_policy.py              7      0      2      0   100%
+src/hybrid_search/services/__init__.py                0      0      0      0   100%
+src/hybrid_search/services/coordinator.py           129      3     24      3    96%   100, 122-123, 178->196, 215->exit
+src/hybrid_search/web/__init__.py                     0      0      0      0   100%
+src/hybrid_search/web/app.py                         60      6      6      2    88%   33, 60-61, 63, 87, 100
+---------------------------------------------------------------------------------------------
+TOTAL                                               856     89    224     23    88%
+Coverage HTML written to dir reports/coverage_html
+Coverage JSON written to file reports/test_runs/coverage.json
+======================= 83 passed, 35 warnings in 24.32s =======================
