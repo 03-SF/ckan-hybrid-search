@@ -1,1 +1,2 @@
-"""Deterministic business rules. No module here imports the AI package."""
+"""Deterministic business rules. No rules module imports an AI provider;
+output_validator imports only the provider-neutral contract (ai.interface)."""

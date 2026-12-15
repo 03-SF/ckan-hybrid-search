@@ -1,0 +1,101 @@
+{
+ "fan_out": {
+  "hybrid_search.ai.factory": [
+   "hybrid_search.ai.http_adapter",
+   "hybrid_search.ai.interface",
+   "hybrid_search.ai.local_adapter",
+   "hybrid_search.ai.mock_adapter"
+  ],
+  "hybrid_search.ai.http_adapter": [
+   "hybrid_search.ai.interface"
+  ],
+  "hybrid_search.ai.local_adapter": [
+   "hybrid_search.ai.interface"
+  ],
+  "hybrid_search.ai.mock_adapter": [
+   "hybrid_search.ai.interface"
+  ],
+  "hybrid_search.bootstrap": [
+   "hybrid_search.ai.embedding",
+   "hybrid_search.ai.factory",
+   "hybrid_search.ai.interface",
+   "hybrid_search.data_access.feedback_store",
+   "hybrid_search.data_access.lexical_search",
+   "hybrid_search.data_access.repository",
+   "hybrid_search.logging_setup",
+   "hybrid_search.rules.candidate_gate",
+   "hybrid_search.rules.privacy",
+   "hybrid_search.services.coordinator"
+  ],
+  "hybrid_search.cli": [
+   "hybrid_search.bootstrap",
+   "hybrid_search.config.settings",
+   "hybrid_search.rules.query_validator",
+   "hybrid_search.services.coordinator"
+  ],
+  "hybrid_search.config": [
+   "hybrid_search.config.settings"
+  ],
+  "hybrid_search.rules.output_validator": [
+   "hybrid_search.ai.interface"
+  ],
+  "hybrid_search.services.coordinator": [
+   "hybrid_search.ai.interface",
+   "hybrid_search.logging_setup",
+   "hybrid_search.rules",
+   "hybrid_search.rules.output_validator",
+   "hybrid_search.rules.privacy",
+   "hybrid_search.rules.query_validator",
+   "hybrid_search.rules.rank_fusion"
+  ],
+  "hybrid_search.web.app": [
+   "hybrid_search.bootstrap",
+   "hybrid_search.config.settings",
+   "hybrid_search.rules.query_validator",
+   "hybrid_search.services.coordinator"
+  ]
+ },
+ "fan_in_count": {
+  "hybrid_search.ai.embedding": 1,
+  "hybrid_search.ai.factory": 1,
+  "hybrid_search.ai.http_adapter": 1,
+  "hybrid_search.ai.interface": 7,
+  "hybrid_search.ai.local_adapter": 1,
+  "hybrid_search.ai.mock_adapter": 1,
+  "hybrid_search.bootstrap": 2,
+  "hybrid_search.config.settings": 3,
+  "hybrid_search.data_access.feedback_store": 1,
+  "hybrid_search.data_access.lexical_search": 1,
+  "hybrid_search.data_access.repository": 1,
+  "hybrid_search.logging_setup": 2,
+  "hybrid_search.rules": 1,
+  "hybrid_search.rules.candidate_gate": 1,
+  "hybrid_search.rules.output_validator": 1,
+  "hybrid_search.rules.privacy": 2,
+  "hybrid_search.rules.query_validator": 3,
+  "hybrid_search.rules.rank_fusion": 1,
+  "hybrid_search.services.coordinator": 3
+ },
+ "layer_dependencies": [
+  "bootstrap -> ai",
+  "bootstrap -> data_access",
+  "bootstrap -> logging_setup",
+  "bootstrap -> rules",
+  "bootstrap -> services",
+  "cli -> bootstrap",
+  "cli -> config",
+  "cli -> rules",
+  "cli -> services",
+  "rules -> ai",
+  "services -> ai",
+  "services -> logging_setup",
+  "services -> rules",
+  "web -> bootstrap",
+  "web -> config",
+  "web -> rules",
+  "web -> services"
+ ],
+ "rules_import_ai": [
+  "hybrid_search.rules.output_validator"
+ ]
+}

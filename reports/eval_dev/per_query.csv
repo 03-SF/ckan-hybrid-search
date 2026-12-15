@@ -1,0 +1,161 @@
+qid,group,split,query,method,ndcg10,p5,mrr10,recall10,n_returned,ranked
+q001,exact,dev,PM2.5 particulate concentrations,conventional,1.0,1.0,1.0,1.0,10,ds-0001 ds-0013 ds-0010 ds-0004 ds-0002 ds-0014 ds-0005 ds-0011 ds-0006 ds-0012
+q001,exact,dev,PM2.5 particulate concentrations,synonym,1.0,1.0,1.0,1.0,10,ds-0001 ds-0013 ds-0010 ds-0004 ds-0002 ds-0014 ds-0005 ds-0011 ds-0006 ds-0012
+q001,exact,dev,PM2.5 particulate concentrations,embedding,0.8572048559638626,1.0,1.0,0.8,10,ds-0006 ds-0012 ds-0009 ds-0005 ds-0004 ds-0014 ds-0035 ds-0029 ds-0002 ds-0011
+q001,exact,dev,PM2.5 particulate concentrations,hybrid,1.0,1.0,1.0,1.0,10,ds-0004 ds-0006 ds-0005 ds-0012 ds-0014 ds-0002 ds-0013 ds-0010 ds-0001 ds-0011
+q002,exact,dev,ambient ozone NO2 monitoring,conventional,1.0,1.0,1.0,1.0,10,ds-0012 ds-0003 ds-0001 ds-0013 ds-0006 ds-0004 ds-0011 ds-0010 ds-0005 ds-0002
+q002,exact,dev,ambient ozone NO2 monitoring,synonym,1.0,1.0,1.0,1.0,10,ds-0012 ds-0003 ds-0001 ds-0013 ds-0006 ds-0004 ds-0011 ds-0010 ds-0005 ds-0002
+q002,exact,dev,ambient ozone NO2 monitoring,embedding,1.0,1.0,1.0,1.0,10,ds-0012 ds-0003 ds-0013 ds-0011 ds-0010 ds-0001 ds-0006 ds-0002 ds-0004 ds-0005
+q002,exact,dev,ambient ozone NO2 monitoring,hybrid,1.0,1.0,1.0,1.0,10,ds-0012 ds-0003 ds-0013 ds-0001 ds-0011 ds-0006 ds-0010 ds-0004 ds-0002 ds-0005
+q003,paraphrase,dev,smoky hazy air we breathe,conventional,0.0,0.0,0.0,0.0,0,
+q003,paraphrase,dev,smoky hazy air we breathe,synonym,0.0,0.0,0.0,0.0,0,
+q003,paraphrase,dev,smoky hazy air we breathe,embedding,0.11135048155473855,0.6,0.5,0.3,10,ds-0040 ds-0112 ds-0100 ds-0266 ds-0109 ds-0032 ds-0036 ds-0037 ds-0041 ds-0039
+q003,paraphrase,dev,smoky hazy air we breathe,hybrid,0.0,0.0,0.0,0.0,0,
+q007,exact,dev,bathing site microbial results,conventional,0.9363792118010482,1.0,1.0,0.9,9,ds-0016 ds-0019 ds-0022 ds-0025 ds-0028 ds-0023 ds-0021 ds-0027 ds-0024
+q007,exact,dev,bathing site microbial results,synonym,0.9363792118010482,1.0,1.0,0.9,9,ds-0016 ds-0019 ds-0022 ds-0025 ds-0028 ds-0023 ds-0021 ds-0027 ds-0024
+q007,exact,dev,bathing site microbial results,embedding,0.7273298443105218,1.0,1.0,0.6,10,ds-0028 ds-0019 ds-0016 ds-0025 ds-0023 ds-0022 ds-0139 ds-0226 ds-0267 ds-0230
+q007,exact,dev,bathing site microbial results,hybrid,0.9363792118010482,1.0,1.0,0.9,10,ds-0016 ds-0019 ds-0028 ds-0025 ds-0022 ds-0023 ds-0021 ds-0027 ds-0024 ds-0139
+q018,paraphrase,dev,how fast is the river flowing,conventional,0.0,0.0,0.0,0.0,0,
+q018,paraphrase,dev,how fast is the river flowing,synonym,0.0,0.0,0.0,0.0,0,
+q018,paraphrase,dev,how fast is the river flowing,embedding,0.0,0.0,0.0,0.0,10,ds-0071 ds-0252 ds-0249 ds-0074 ds-0080 ds-0240 ds-0081 ds-0077 ds-0079 ds-0246
+q018,paraphrase,dev,how fast is the river flowing,hybrid,0.0,0.0,0.0,0.0,10,ds-0071 ds-0252 ds-0249 ds-0074 ds-0080 ds-0240 ds-0081 ds-0077 ds-0079 ds-0246
+q019,paraphrase,dev,river water levels,conventional,0.07839826897867534,0.0,0.16666666666666666,0.1,10,ds-0029 ds-0035 ds-0038 ds-0041 ds-0032 ds-0052 ds-0279 ds-0033 ds-0036 ds-0040
+q019,paraphrase,dev,river water levels,synonym,0.3510684246681534,0.0,0.16666666666666666,0.5,10,ds-0029 ds-0035 ds-0038 ds-0041 ds-0032 ds-0046 ds-0052 ds-0044 ds-0050 ds-0053
+q019,paraphrase,dev,river water levels,embedding,0.0,0.0,0.0,0.0,10,ds-0033 ds-0023 ds-0035 ds-0026 ds-0029 ds-0037 ds-0041 ds-0016 ds-0025 ds-0038
+q019,paraphrase,dev,river water levels,hybrid,0.0,0.0,0.0,0.0,10,ds-0035 ds-0029 ds-0033 ds-0041 ds-0038 ds-0037 ds-0032 ds-0030 ds-0040 ds-0039
+q023,paraphrase,dev,loud traffic sounds near homes,conventional,0.0,0.0,0.0,0.0,0,
+q023,paraphrase,dev,loud traffic sounds near homes,synonym,0.0,0.0,0.0,0.0,0,
+q023,paraphrase,dev,loud traffic sounds near homes,embedding,1.0,1.0,1.0,1.0,10,ds-0064 ds-0070 ds-0067 ds-0058 ds-0061 ds-0065 ds-0060 ds-0062 ds-0059 ds-0066
+q023,paraphrase,dev,loud traffic sounds near homes,hybrid,1.0,1.0,1.0,1.0,10,ds-0064 ds-0070 ds-0067 ds-0058 ds-0061 ds-0065 ds-0060 ds-0062 ds-0059 ds-0066
+q025,paraphrase,dev,annoying loud noise levels,conventional,0.46900009332067477,0.6,1.0,0.3,3,ds-0060 ds-0064 ds-0070
+q025,paraphrase,dev,annoying loud noise levels,synonym,1.0,1.0,1.0,1.0,10,ds-0057 ds-0066 ds-0060 ds-0058 ds-0061 ds-0064 ds-0067 ds-0070 ds-0065 ds-0059
+q025,paraphrase,dev,annoying loud noise levels,embedding,1.0,1.0,1.0,1.0,10,ds-0064 ds-0060 ds-0070 ds-0059 ds-0065 ds-0058 ds-0061 ds-0066 ds-0062 ds-0067
+q025,paraphrase,dev,annoying loud noise levels,hybrid,1.0,1.0,1.0,1.0,10,ds-0060 ds-0064 ds-0070 ds-0059 ds-0065 ds-0058 ds-0061 ds-0066 ds-0062 ds-0067
+q027,exact,dev,landfill resource recovery statistics,conventional,0.8701249883466592,1.0,1.0,0.8,8,ds-0073 ds-0076 ds-0079 ds-0074 ds-0080 ds-0081 ds-0083 ds-0084
+q027,exact,dev,landfill resource recovery statistics,synonym,0.8701249883466592,1.0,1.0,0.8,8,ds-0073 ds-0076 ds-0079 ds-0074 ds-0080 ds-0081 ds-0083 ds-0084
+q027,exact,dev,landfill resource recovery statistics,embedding,0.12987501165334076,0.0,0.1111111111111111,0.2,10,ds-0093 ds-0089 ds-0095 ds-0090 ds-0097 ds-0096 ds-0098 ds-0092 ds-0079 ds-0076
+q027,exact,dev,landfill resource recovery statistics,hybrid,0.8701249883466592,1.0,1.0,0.8,10,ds-0076 ds-0079 ds-0073 ds-0081 ds-0074 ds-0080 ds-0083 ds-0084 ds-0093 ds-0089
+q028,paraphrase,dev,household rubbish thrown away,conventional,0.0,0.0,0.0,0.0,0,
+q028,paraphrase,dev,household rubbish thrown away,synonym,0.0,0.0,0.0,0.0,0,
+q028,paraphrase,dev,household rubbish thrown away,embedding,0.0,0.0,0.0,0.0,10,ds-0100 ds-0111 ds-0099 ds-0102 ds-0112 ds-0105 ds-0108 ds-0109 ds-0103 ds-0104
+q028,paraphrase,dev,household rubbish thrown away,hybrid,0.0,0.0,0.0,0.0,10,ds-0100 ds-0111 ds-0099 ds-0102 ds-0112 ds-0105 ds-0108 ds-0109 ds-0103 ds-0104
+q029,paraphrase,dev,how much garbage do people make,conventional,0.0,0.0,0.0,0.0,0,
+q029,paraphrase,dev,how much garbage do people make,synonym,0.0,0.0,0.0,0.0,0,
+q029,paraphrase,dev,how much garbage do people make,embedding,0.0,0.0,0.0,0.0,10,ds-0111 ds-0099 ds-0100 ds-0109 ds-0101 ds-0105 ds-0108 ds-0102 ds-0112 ds-0138
+q029,paraphrase,dev,how much garbage do people make,hybrid,0.0,0.0,0.0,0.0,3,ds-0111 ds-0099 ds-0100
+q031,exact,dev,greenhouse gas emissions inventory CO2-e,conventional,1.0,1.0,1.0,1.0,10,ds-0091 ds-0094 ds-0097 ds-0096 ds-0093 ds-0090 ds-0092 ds-0098 ds-0089 ds-0095
+q031,exact,dev,greenhouse gas emissions inventory CO2-e,synonym,1.0,1.0,1.0,1.0,10,ds-0091 ds-0094 ds-0097 ds-0096 ds-0093 ds-0090 ds-0092 ds-0098 ds-0089 ds-0095
+q031,exact,dev,greenhouse gas emissions inventory CO2-e,embedding,1.0,1.0,1.0,1.0,10,ds-0091 ds-0096 ds-0094 ds-0097 ds-0090 ds-0093 ds-0095 ds-0089 ds-0092 ds-0098
+q031,exact,dev,greenhouse gas emissions inventory CO2-e,hybrid,1.0,1.0,1.0,1.0,10,ds-0091 ds-0094 ds-0096 ds-0097 ds-0090 ds-0093 ds-0092 ds-0095 ds-0089 ds-0098
+q032,exact,dev,scope 1 emissions by sector,conventional,0.5637884576902256,0.8,1.0,0.4,4,ds-0089 ds-0092 ds-0098 ds-0095
+q032,exact,dev,scope 1 emissions by sector,synonym,0.5637884576902256,0.8,1.0,0.4,4,ds-0089 ds-0092 ds-0098 ds-0095
+q032,exact,dev,scope 1 emissions by sector,embedding,0.6183022532303244,1.0,1.0,0.6,10,ds-0092 ds-0098 ds-0089 ds-0095 ds-0252 ds-0249 ds-0230 ds-0002 ds-0236 ds-0174
+q032,exact,dev,scope 1 emissions by sector,hybrid,0.6183022532303244,1.0,1.0,0.6,10,ds-0092 ds-0089 ds-0098 ds-0095 ds-0252 ds-0249 ds-0230 ds-0002 ds-0236 ds-0174
+q038,paraphrase,dev,areas destroyed by wildfires,conventional,0.0,0.0,0.0,0.0,0,
+q038,paraphrase,dev,areas destroyed by wildfires,synonym,0.0,0.0,0.0,0.0,0,
+q038,paraphrase,dev,areas destroyed by wildfires,embedding,0.06625422345438904,0.0,0.1111111111111111,0.1,10,ds-0168 ds-0166 ds-0159 ds-0157 ds-0155 ds-0161 ds-0158 ds-0156 ds-0112 ds-0167
+q038,paraphrase,dev,areas destroyed by wildfires,hybrid,0.06625422345438904,0.0,0.1111111111111111,0.1,10,ds-0168 ds-0166 ds-0159 ds-0157 ds-0155 ds-0161 ds-0158 ds-0156 ds-0112 ds-0167
+q039,paraphrase,dev,where did the forest fires burn,conventional,0.0,0.0,0.0,0.0,0,
+q039,paraphrase,dev,where did the forest fires burn,synonym,0.0,0.0,0.0,0.0,0,
+q039,paraphrase,dev,where did the forest fires burn,embedding,1.0,1.0,1.0,1.0,10,ds-0100 ds-0103 ds-0112 ds-0108 ds-0109 ds-0104 ds-0102 ds-0099 ds-0107 ds-0101
+q039,paraphrase,dev,where did the forest fires burn,hybrid,1.0,1.0,1.0,1.0,10,ds-0100 ds-0103 ds-0112 ds-0108 ds-0109 ds-0104 ds-0102 ds-0099 ds-0107 ds-0101
+q042,exact,dev,remnant native vegetation extent,conventional,1.0,1.0,1.0,1.0,10,ds-0125 ds-0116 ds-0122 ds-0113 ds-0119 ds-0123 ds-0114 ds-0120 ds-0126 ds-0118
+q042,exact,dev,remnant native vegetation extent,synonym,1.0,1.0,1.0,1.0,10,ds-0125 ds-0116 ds-0122 ds-0113 ds-0119 ds-0123 ds-0114 ds-0120 ds-0126 ds-0118
+q042,exact,dev,remnant native vegetation extent,embedding,1.0,1.0,1.0,1.0,10,ds-0115 ds-0118 ds-0125 ds-0123 ds-0119 ds-0116 ds-0122 ds-0120 ds-0113 ds-0124
+q042,exact,dev,remnant native vegetation extent,hybrid,1.0,1.0,1.0,1.0,10,ds-0125 ds-0116 ds-0122 ds-0123 ds-0119 ds-0115 ds-0118 ds-0113 ds-0120 ds-0114
+q046,exact,dev,threatened fauna occurrence records,conventional,1.0,1.0,1.0,1.0,10,ds-0127 ds-0130 ds-0139 ds-0133 ds-0135 ds-0138 ds-0132 ds-0131 ds-0134 ds-0137
+q046,exact,dev,threatened fauna occurrence records,synonym,1.0,1.0,1.0,1.0,10,ds-0127 ds-0130 ds-0139 ds-0133 ds-0135 ds-0138 ds-0132 ds-0131 ds-0134 ds-0137
+q046,exact,dev,threatened fauna occurrence records,embedding,1.0,1.0,1.0,1.0,10,ds-0137 ds-0134 ds-0138 ds-0127 ds-0133 ds-0135 ds-0139 ds-0140 ds-0131 ds-0132
+q046,exact,dev,threatened fauna occurrence records,hybrid,1.0,1.0,1.0,1.0,10,ds-0127 ds-0138 ds-0133 ds-0139 ds-0137 ds-0134 ds-0135 ds-0130 ds-0132 ds-0131
+q053,paraphrase,dev,salty soil on farms,conventional,0.46900009332067477,0.6,1.0,0.3,3,ds-0143 ds-0148 ds-0141
+q053,paraphrase,dev,salty soil on farms,synonym,0.46900009332067477,0.6,1.0,0.3,3,ds-0143 ds-0148 ds-0141
+q053,paraphrase,dev,salty soil on farms,embedding,0.0,0.0,0.0,0.0,10,ds-0122 ds-0116 ds-0115 ds-0118 ds-0119 ds-0125 ds-0123 ds-0120 ds-0113 ds-0124
+q053,paraphrase,dev,salty soil on farms,hybrid,0.46900009332067477,0.6,1.0,0.3,10,ds-0148 ds-0143 ds-0141 ds-0122 ds-0116 ds-0115 ds-0118 ds-0119 ds-0125 ds-0123
+q056,exact,dev,daily precipitation rain gauge,conventional,0.9363792118010482,1.0,1.0,0.9,9,ds-0155 ds-0158 ds-0161 ds-0167 ds-0166 ds-0157 ds-0156 ds-0159 ds-0168
+q056,exact,dev,daily precipitation rain gauge,synonym,0.9363792118010482,1.0,1.0,0.9,9,ds-0155 ds-0158 ds-0161 ds-0167 ds-0166 ds-0157 ds-0156 ds-0159 ds-0168
+q056,exact,dev,daily precipitation rain gauge,embedding,1.0,1.0,1.0,1.0,10,ds-0166 ds-0156 ds-0167 ds-0157 ds-0155 ds-0161 ds-0159 ds-0158 ds-0168 ds-0165
+q056,exact,dev,daily precipitation rain gauge,hybrid,1.0,1.0,1.0,1.0,10,ds-0155 ds-0166 ds-0167 ds-0156 ds-0161 ds-0158 ds-0157 ds-0159 ds-0168 ds-0165
+q060,paraphrase,dev,rain amounts each day,conventional,0.3589542101716347,0.4,1.0,0.2,2,ds-0159 ds-0168
+q060,paraphrase,dev,rain amounts each day,synonym,0.3589542101716347,0.4,1.0,0.2,2,ds-0159 ds-0168
+q060,paraphrase,dev,rain amounts each day,embedding,1.0,1.0,1.0,1.0,10,ds-0159 ds-0168 ds-0166 ds-0157 ds-0156 ds-0155 ds-0161 ds-0165 ds-0167 ds-0158
+q060,paraphrase,dev,rain amounts each day,hybrid,1.0,1.0,1.0,1.0,10,ds-0159 ds-0168 ds-0166 ds-0157 ds-0156 ds-0155 ds-0161 ds-0165 ds-0167 ds-0158
+q061,exact,dev,land surface temperature urban heat island,conventional,1.0,1.0,1.0,1.0,10,ds-0169 ds-0178 ds-0172 ds-0175 ds-0181 ds-0176 ds-0170 ds-0179 ds-0182 ds-0173
+q061,exact,dev,land surface temperature urban heat island,synonym,1.0,1.0,1.0,1.0,10,ds-0169 ds-0178 ds-0172 ds-0175 ds-0181 ds-0176 ds-0170 ds-0179 ds-0182 ds-0173
+q061,exact,dev,land surface temperature urban heat island,embedding,1.0,1.0,1.0,1.0,10,ds-0176 ds-0175 ds-0181 ds-0172 ds-0179 ds-0178 ds-0170 ds-0173 ds-0169 ds-0182
+q061,exact,dev,land surface temperature urban heat island,hybrid,1.0,1.0,1.0,1.0,10,ds-0175 ds-0176 ds-0172 ds-0178 ds-0181 ds-0169 ds-0179 ds-0170 ds-0173 ds-0182
+q065,paraphrase,dev,places that get too hot,conventional,0.0,0.0,0.0,0.0,0,
+q065,paraphrase,dev,places that get too hot,synonym,0.0,0.0,0.0,0.0,0,
+q065,paraphrase,dev,places that get too hot,embedding,0.09781856279914673,0.2,1.0,0.2,10,ds-0266 ds-0291 ds-0292 ds-0109 ds-0031 ds-0105 ds-0257 ds-0100 ds-0099 ds-0112
+q065,paraphrase,dev,places that get too hot,hybrid,0.0,0.0,0.0,0.0,0,
+q072,exact,dev,harmful algal bloom,conventional,0.8006937664098819,1.0,1.0,0.7,7,ds-0210 ds-0198 ds-0201 ds-0207 ds-0199 ds-0205 ds-0202
+q072,exact,dev,harmful algal bloom,synonym,0.8006937664098819,1.0,1.0,0.7,7,ds-0210 ds-0198 ds-0201 ds-0207 ds-0199 ds-0205 ds-0202
+q072,exact,dev,harmful algal bloom,embedding,1.0,1.0,1.0,1.0,10,ds-0207 ds-0201 ds-0198 ds-0209 ds-0203 ds-0210 ds-0202 ds-0205 ds-0200 ds-0206
+q072,exact,dev,harmful algal bloom,hybrid,1.0,1.0,1.0,1.0,10,ds-0207 ds-0198 ds-0201 ds-0210 ds-0205 ds-0202 ds-0199 ds-0209 ds-0203 ds-0200
+q074,paraphrase,dev,slimy green water in reservoirs,conventional,0.3589542101716347,0.4,1.0,0.2,2,ds-0205 ds-0202
+q074,paraphrase,dev,slimy green water in reservoirs,synonym,0.8006937664098819,1.0,1.0,0.7,7,ds-0208 ds-0205 ds-0202 ds-0199 ds-0209 ds-0200 ds-0203
+q074,paraphrase,dev,slimy green water in reservoirs,embedding,0.31124859218187034,1.0,1.0,0.9,10,ds-0019 ds-0020 ds-0022 ds-0025 ds-0016 ds-0026 ds-0024 ds-0018 ds-0041 ds-0028
+q074,paraphrase,dev,slimy green water in reservoirs,hybrid,0.48910053882873683,1.0,1.0,1.0,10,ds-0019 ds-0205 ds-0020 ds-0202 ds-0022 ds-0025 ds-0016 ds-0026 ds-0024 ds-0018
+q079,paraphrase,dev,boggy land with water birds,conventional,0.0,0.0,0.0,0.0,0,
+q079,paraphrase,dev,boggy land with water birds,synonym,0.0,0.0,0.0,0.0,0,
+q079,paraphrase,dev,boggy land with water birds,embedding,0.0,0.0,0.0,0.0,10,ds-0120 ds-0119 ds-0122 ds-0123 ds-0118 ds-0116 ds-0113 ds-0125 ds-0124 ds-0115
+q079,paraphrase,dev,boggy land with water birds,hybrid,0.0,0.0,0.0,0.0,10,ds-0120 ds-0119 ds-0122 ds-0123 ds-0118 ds-0116 ds-0113 ds-0125 ds-0124 ds-0115
+q084,paraphrase,dev,toxic ground at former industry,conventional,0.0,0.0,0.0,0.0,0,
+q084,paraphrase,dev,toxic ground at former industry,synonym,0.0,0.0,0.0,0.0,0,
+q084,paraphrase,dev,toxic ground at former industry,embedding,0.0,0.0,0.0,0.0,10,ds-0039 ds-0041 ds-0073 ds-0038 ds-0037 ds-0084 ds-0040 ds-0030 ds-0036 ds-0033
+q084,paraphrase,dev,toxic ground at former industry,hybrid,0.0,0.0,0.0,0.0,10,ds-0039 ds-0041 ds-0073 ds-0038 ds-0037 ds-0084 ds-0040 ds-0030 ds-0036 ds-0033
+q090,paraphrase,dev,energy bills usage,conventional,0.0,0.0,0.0,0.0,0,
+q090,paraphrase,dev,energy bills usage,synonym,1.0,1.0,1.0,1.0,10,ds-0240 ds-0249 ds-0252 ds-0243 ds-0239 ds-0242 ds-0246 ds-0245 ds-0248 ds-0241
+q090,paraphrase,dev,energy bills usage,embedding,1.0,1.0,1.0,1.0,10,ds-0245 ds-0242 ds-0239 ds-0248 ds-0247 ds-0241 ds-0244 ds-0249 ds-0246 ds-0240
+q090,paraphrase,dev,energy bills usage,hybrid,1.0,1.0,1.0,1.0,10,ds-0245 ds-0242 ds-0239 ds-0248 ds-0247 ds-0241 ds-0244 ds-0249 ds-0246 ds-0240
+q094,paraphrase,dev,how leafy are suburbs,conventional,0.0,0.0,0.0,0.0,0,
+q094,paraphrase,dev,how leafy are suburbs,synonym,0.0,0.0,0.0,0.0,0,
+q094,paraphrase,dev,how leafy are suburbs,embedding,0.0,0.0,0.0,0.0,10,ds-0118 ds-0115 ds-0122 ds-0119 ds-0116 ds-0113 ds-0125 ds-0123 ds-0120 ds-0124
+q094,paraphrase,dev,how leafy are suburbs,hybrid,0.0,0.0,0.0,0.0,10,ds-0118 ds-0115 ds-0122 ds-0119 ds-0116 ds-0113 ds-0125 ds-0123 ds-0120 ds-0124
+q097,rare,dev,grass pollen counts,conventional,0.7260062664908333,0.6,1.0,0.3,3,ds-0268 ds-0269 ds-0267
+q097,rare,dev,grass pollen counts,synonym,0.7260062664908333,0.6,1.0,0.3,3,ds-0268 ds-0269 ds-0267
+q097,rare,dev,grass pollen counts,embedding,0.7260062664908333,0.6,1.0,0.3,10,ds-0269 ds-0267 ds-0268 ds-0115 ds-0124 ds-0118 ds-0119 ds-0116 ds-0113 ds-0125
+q097,rare,dev,grass pollen counts,hybrid,0.7260062664908333,0.6,1.0,0.3,10,ds-0269 ds-0268 ds-0267 ds-0115 ds-0124 ds-0118 ds-0119 ds-0116 ds-0113 ds-0125
+q100,rare,dev,odour complaints,conventional,0.4692787260227565,0.2,1.0,0.3333333333333333,1,ds-0271
+q100,rare,dev,odour complaints,synonym,0.4692787260227565,0.2,1.0,0.3333333333333333,1,ds-0271
+q100,rare,dev,odour complaints,embedding,1.0,0.6,1.0,1.0,10,ds-0271 ds-0270 ds-0272 ds-0009 ds-0006 ds-0012 ds-0035 ds-0029 ds-0003 ds-0041
+q100,rare,dev,odour complaints,hybrid,1.0,0.6,1.0,1.0,10,ds-0271 ds-0270 ds-0272 ds-0009 ds-0006 ds-0012 ds-0035 ds-0029 ds-0003 ds-0041
+q103,rare,dev,microplastics in sediments,conventional,0.6268451902108538,0.4,1.0,0.2,2,ds-0273 ds-0274
+q103,rare,dev,microplastics in sediments,synonym,0.6268451902108538,0.4,1.0,0.2,2,ds-0273 ds-0274
+q103,rare,dev,microplastics in sediments,embedding,0.38434836867631483,0.2,1.0,0.1,10,ds-0273 ds-0203 ds-0206 ds-0207 ds-0209 ds-0205 ds-0201 ds-0198 ds-0200 ds-0202
+q103,rare,dev,microplastics in sediments,hybrid,0.6268451902108538,0.4,1.0,0.2,10,ds-0273 ds-0274 ds-0203 ds-0206 ds-0207 ds-0209 ds-0205 ds-0201 ds-0198 ds-0200
+q105,filtered,dev,river water levels,conventional,0.0,0.0,0.0,0.0,2,ds-0202 ds-0200
+q105,filtered,dev,river water levels,synonym,1.0,0.4,1.0,1.0,4,ds-0044 ds-0043 ds-0202 ds-0200
+q105,filtered,dev,river water levels,embedding,0.0,0.0,0.0,0.0,2,ds-0283 ds-0284
+q105,filtered,dev,river water levels,hybrid,0.0,0.0,0.0,0.0,4,ds-0202 ds-0283 ds-0200 ds-0284
+q106,filtered,dev,dirty air pollution in the city,conventional,0.0,0.0,0.0,0.0,0,
+q106,filtered,dev,dirty air pollution in the city,synonym,0.5637884576902256,0.8,1.0,0.4,4,ds-0002 ds-0014 ds-0011 ds-0005
+q106,filtered,dev,dirty air pollution in the city,embedding,0.30523488393970116,0.4,1.0,0.2,5,ds-0008 ds-0028 ds-0023 ds-0016 ds-0006
+q106,filtered,dev,dirty air pollution in the city,hybrid,0.30523488393970116,0.4,1.0,0.2,5,ds-0008 ds-0028 ds-0023 ds-0016 ds-0006
+q112,filtered,dev,hottest suburbs on summer days,conventional,0.0,0.0,0.0,0.0,0,
+q112,filtered,dev,hottest suburbs on summer days,synonym,0.0,0.0,0.0,0.0,0,
+q112,filtered,dev,hottest suburbs on summer days,embedding,0.43332320239731226,1.0,1.0,1.0,10,ds-0254 ds-0260 ds-0259 ds-0266 ds-0265 ds-0253 ds-0255 ds-0261 ds-0256 ds-0181
+q112,filtered,dev,hottest suburbs on summer days,hybrid,0.43332320239731226,1.0,1.0,1.0,10,ds-0254 ds-0260 ds-0259 ds-0266 ds-0265 ds-0253 ds-0255 ds-0261 ds-0256 ds-0181
+q118,identifier,dev,SEA-WAS-0083,conventional,1.0,0.2,1.0,1.0,1,ds-0083
+q118,identifier,dev,SEA-WAS-0083,synonym,1.0,0.2,1.0,1.0,1,ds-0083
+q118,identifier,dev,SEA-WAS-0083,embedding,0.0,0.0,0.0,0.0,0,
+q118,identifier,dev,SEA-WAS-0083,hybrid,1.0,0.2,1.0,1.0,1,ds-0083
+q122,identifier,dev,ESO-GHG-0092,conventional,1.0,0.2,1.0,1.0,1,ds-0092
+q122,identifier,dev,ESO-GHG-0092,synonym,1.0,0.2,1.0,1.0,1,ds-0092
+q122,identifier,dev,ESO-GHG-0092,embedding,0.0,0.0,0.0,0.0,0,
+q122,identifier,dev,ESO-GHG-0092,hybrid,1.0,0.2,1.0,1.0,1,ds-0092
+q124,identifier,dev,SEA-CON-0237,conventional,1.0,0.2,1.0,1.0,1,ds-0237
+q124,identifier,dev,SEA-CON-0237,synonym,1.0,0.2,1.0,1.0,1,ds-0237
+q124,identifier,dev,SEA-CON-0237,embedding,0.0,0.0,0.0,0.0,0,
+q124,identifier,dev,SEA-CON-0237,hybrid,1.0,0.2,1.0,1.0,1,ds-0237
+q125,no_answer,dev,mars rover images,conventional,0.0,0.0,0.0,0.0,0,
+q125,no_answer,dev,mars rover images,synonym,0.0,0.0,0.0,0.0,0,
+q125,no_answer,dev,mars rover images,embedding,0.0,0.0,0.0,0.0,10,ds-0172 ds-0182 ds-0173 ds-0174 ds-0178 ds-0170 ds-0180 ds-0181 ds-0169 ds-0179
+q125,no_answer,dev,mars rover images,hybrid,0.0,0.0,0.0,0.0,0,
+q128,no_answer,dev,medieval castle architecture,conventional,0.0,0.0,0.0,0.0,0,
+q128,no_answer,dev,medieval castle architecture,synonym,0.0,0.0,0.0,0.0,0,
+q128,no_answer,dev,medieval castle architecture,embedding,0.0,0.0,0.0,0.0,10,ds-0138 ds-0135 ds-0133 ds-0132 ds-0139 ds-0137 ds-0127 ds-0134 ds-0129 ds-0268
+q128,no_answer,dev,medieval castle architecture,hybrid,0.0,0.0,0.0,0.0,0,
+q132,no_answer,dev,train timetable changes,conventional,0.0,0.0,0.0,0.0,0,
+q132,no_answer,dev,train timetable changes,synonym,0.0,0.0,0.0,0.0,0,
+q132,no_answer,dev,train timetable changes,embedding,0.0,0.0,0.0,0.0,10,ds-0277 ds-0278 ds-0282 ds-0252 ds-0071 ds-0056 ds-0053 ds-0248 ds-0249 ds-0074
+q132,no_answer,dev,train timetable changes,hybrid,0.0,0.0,0.0,0.0,10,ds-0277 ds-0278 ds-0282 ds-0252 ds-0071 ds-0056 ds-0053 ds-0248 ds-0249 ds-0074

@@ -1,0 +1,47 @@
+{
+ "threshold_sensitivity_test": [
+  {
+   "threshold": 0.45,
+   "ndcg10": 0.7080571932459364,
+   "no_answer_with_results": 5,
+   "no_answer_queries": 7
+  },
+  {
+   "threshold": 0.5,
+   "ndcg10": 0.707813435436745,
+   "no_answer_with_results": 4,
+   "no_answer_queries": 7
+  },
+  {
+   "threshold": 0.55,
+   "ndcg10": 0.6995781300727942,
+   "no_answer_with_results": 4,
+   "no_answer_queries": 7
+  },
+  {
+   "threshold": 0.6,
+   "ndcg10": 0.6734985711031788,
+   "no_answer_with_results": 2,
+   "no_answer_queries": 7
+  },
+  {
+   "threshold": 0.65,
+   "ndcg10": 0.6529790572947395,
+   "no_answer_with_results": 0,
+   "no_answer_queries": 7
+  },
+  {
+   "threshold": 0.7,
+   "ndcg10": 0.6019815999612846,
+   "no_answer_with_results": 0,
+   "no_answer_queries": 7
+  }
+ ],
+ "dev_region_suffix_removed": {
+  "baseline_dev_ndcg10": 0.6092046176221766,
+  "baseline_dev_no_answer_fp": 1,
+  "variant_dev_ndcg10": 0.6030838358269408,
+  "variant_dev_no_answer_fp": 1,
+  "dev_no_answer_queries": 3
+ }
+}
