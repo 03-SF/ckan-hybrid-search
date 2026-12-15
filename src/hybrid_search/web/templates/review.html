@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h2>Review queue</h2>
+{% for it in items %}<div class="card">#{{ it.id }} {{ it.kind }} &middot; {{ it.package_id }} &middot; similarity {{ it.similarity }}
+<form method="post" action="/review/{{ it.id }}"><button name="decision" value="accepted">Accept</button>
+<button name="decision" value="corrected">Correct</button><button name="decision" value="rejected">Reject</button></form></div>
+{% else %}<p>No items pending review.</p>{% endfor %}{% endblock %}

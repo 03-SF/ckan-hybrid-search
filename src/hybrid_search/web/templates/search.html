@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<form class="search" action="/search" method="get">
+<label for="q" style="width:100%">Search datasets</label>
+<input id="q" type="text" name="q" value="{{ args.get('q','') }}" maxlength="500">
+<select name="mode" aria-label="mode"><option value="hybrid" {% if args.get('mode')!='conventional' %}selected{% endif %}>Hybrid (keyword + AI)</option>
+<option value="conventional" {% if args.get('mode')=='conventional' %}selected{% endif %}>Conventional keyword</option></select>
+<select name="organization" aria-label="organization"><option value="">Any organisation</option>
+{% for k in ['sea','wro','mwu','ccs','lbd','eso'] %}<option value="{{k}}" {% if args.get('filters',{}).get('organization')==k %}selected{% endif %}>{{k}}</option>{% endfor %}</select>
+<select name="format" aria-label="format"><option value="">Any format</option>
+{% for f in ['CSV','API','SHP','XLSX','GeoJSON','NetCDF','PDF'] %}<option value="{{f}}" {% if args.get('filters',{}).get('format')==f %}selected{% endif %}>{{f}}</option>{% endfor %}</select>
+<button type="submit">Search</button></form>
+{% if error %}<div class="error" role="alert">Please correct the search: {{ error }}</div>{% endif %}
+{% if resp %}
+<p class="meta">{{ resp.total }} datasets &middot; mode used: {{ resp.mode_used }}{% if resp.model_version %} &middot; AI model: {{ resp.model_version.split('|')[0] }}{% endif %}</p>
+{% if resp.notice %}<div class="notice" role="status">{{ resp.notice }}</div>{% endif %}
+{% for it in resp.results %}<div class="card"><span class="badge {{ it.origin }}">{{ it.label }}</span>
+<strong>{{ it.title }}</strong><div class="meta">{{ it.organization }} &middot; {{ it.package_id }}{% if it.similarity is not none %} &middot; AI similarity {{ '%.2f'|format(it.similarity) }} (not a probability){% endif %}</div>
+<form method="post" action="/feedback" style="margin-top:6px"><input type="hidden" name="request_id" value="{{ resp.request_id }}"><input type="hidden" name="package_id" value="{{ it.package_id }}">
+<button name="judgment" value="2">Relevant</button> <button name="judgment" value="1">Partly</button> <button name="judgment" value="0">Not relevant</button></form></div>{% endfor %}
+{% if resp.review_candidates %}<h3>Unverified AI suggestions (pending review, not ranked)</h3>
+{% for it in resp.review_candidates %}<div class="card"><span class="badge semantic">{{ it.label }}</span>{{ it.title }}</div>{% endfor %}{% endif %}
+{% endif %}{% endblock %}

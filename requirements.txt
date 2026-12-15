@@ -1,0 +1,7 @@
+# Runtime dependencies (exact versions used for all results in the report)
+numpy==2.5.3
+spacy==3.8.7
+Flask==3.1.3
+nltk==3.10.4
+# Pretrained model (300-d word vectors), installed from the official GitHub release:
+en_core_web_md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl
