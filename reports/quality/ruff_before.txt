@@ -1,0 +1,54 @@
+data/generate_corpus.py:46:111: E501 Line too long (115 > 110)
+data/generate_corpus.py:106:111: E501 Line too long (113 > 110)
+data/generate_corpus.py:165:111: E501 Line too long (117 > 110)
+data/generate_corpus.py:226:111: E501 Line too long (111 > 110)
+data/generate_corpus.py:253:111: E501 Line too long (113 > 110)
+data/generate_corpus.py:254:111: E501 Line too long (115 > 110)
+data/generate_corpus.py:257:111: E501 Line too long (113 > 110)
+data/generate_corpus.py:258:111: E501 Line too long (124 > 110)
+data/generate_corpus.py:261:111: E501 Line too long (113 > 110)
+data/generate_corpus.py:317:13: B007 Loop control variable `j` not used within loop body
+data/generate_corpus.py:341:111: E501 Line too long (118 > 110)
+data/generate_corpus.py:343:111: E501 Line too long (112 > 110)
+data/generate_corpus.py:345:111: E501 Line too long (116 > 110)
+data/generate_corpus.py:351:111: E501 Line too long (120 > 110)
+data/generate_corpus.py:353:111: E501 Line too long (112 > 110)
+data/generate_corpus.py:357:111: E501 Line too long (125 > 110)
+data/generate_corpus.py:359:111: E501 Line too long (126 > 110)
+data/generate_corpus.py:365:111: E501 Line too long (117 > 110)
+data/generate_corpus.py:369:111: E501 Line too long (118 > 110)
+data/generate_corpus.py:373:111: E501 Line too long (126 > 110)
+data/generate_corpus.py:375:111: E501 Line too long (116 > 110)
+data/generate_corpus.py:382:111: E501 Line too long (112 > 110)
+data/generate_corpus.py:386:111: E501 Line too long (111 > 110)
+data/generate_corpus.py:408:5: SIM103 Return the negated condition directly
+data/generate_corpus.py:429:5: C901 `make_queries` is too complex (13 > 10)
+data/generate_corpus.py:476:111: E501 Line too long (111 > 110)
+evaluation/run_evaluation.py:70:111: E501 Line too long (113 > 110)
+evaluation/run_evaluation.py:113:111: E501 Line too long (111 > 110)
+evaluation/run_evaluation.py:182:111: E501 Line too long (114 > 110)
+src/hybrid_search/ai/embedding.py:88:55: UP037 [*] Remove quotes from type annotation
+src/hybrid_search/ai/http_adapter.py:54:16: UP041 [*] Replace aliased errors with `TimeoutError`
+src/hybrid_search/config/settings.py:49:51: UP037 [*] Remove quotes from type annotation
+src/hybrid_search/data_access/feedback_store.py:26:25: UP017 [*] Use `datetime.UTC` alias
+src/hybrid_search/data_access/feedback_store.py:46:111: E501 Line too long (112 > 110)
+src/hybrid_search/data_access/feedback_store.py:67:111: E501 Line too long (113 > 110)
+src/hybrid_search/data_access/repository.py:15:45: UP037 [*] Remove quotes from type annotation
+src/hybrid_search/rules/candidate_gate.py:19:5: SIM103 Return the negated condition directly
+src/hybrid_search/rules/output_validator.py:10:7: N818 Exception name `AIOutputRejected` should be named with an Error suffix
+src/hybrid_search/services/coordinator.py:19:7: N818 Exception name `SearchUnavailable` should be named with an Error suffix
+src/hybrid_search/services/coordinator.py:63:9: C901 `search` is too complex (19 > 10)
+src/hybrid_search/services/coordinator.py:96:111: E501 Line too long (115 > 110)
+src/hybrid_search/services/coordinator.py:122:111: E501 Line too long (115 > 110)
+src/hybrid_search/web/app.py:17:5: C901 `create_app` is too complex (15 > 10)
+tests/failure/test_group_e_failure_injection.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+tests/failure/test_group_e_failure_injection.py:116:31: SIM115 Use a context manager for opening files
+tests/integration/test_group_c_adapter.py:3:1: I001 [*] Import block is un-sorted or un-formatted
+tests/integration/test_group_c_adapter.py:67:111: E501 Line too long (113 > 110)
+tests/integration/test_group_d_integration.py:26:11: SIM115 Use a context manager for opening files
+tests/integration/test_group_d_integration.py:42:111: E501 Line too long (111 > 110)
+tests/nonfunctional/test_group_g_nonfunctional.py:23:111: E501 Line too long (112 > 110)
+tests/nonfunctional/test_group_g_nonfunctional.py:40:111: E501 Line too long (114 > 110)
+tests/system/test_ui_system.py:53:111: E501 Line too long (114 > 110)
+Found 52 errors.
+[*] 7 fixable with the `--fix` option (3 hidden fixes can be enabled with the `--unsafe-fixes` option).

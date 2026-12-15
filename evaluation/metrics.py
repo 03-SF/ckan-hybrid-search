@@ -7,7 +7,7 @@ import math
 
 
 def dcg(labels: list[int]) -> float:
-    return sum((2 ** g - 1) / math.log2(i + 2) for i, g in enumerate(labels))
+    return sum((2**g - 1) / math.log2(i + 2) for i, g in enumerate(labels))
 
 
 def ndcg_at_k(ranked: list[str], qrels: dict[str, int], k: int = 10) -> float:

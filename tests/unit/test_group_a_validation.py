@@ -7,8 +7,14 @@ from hybrid_search.rules.query_validator import ValidationError, validate_reques
 
 
 def test_tc01_valid_input_accepted():
-    vq = validate_request({"q": "river water levels", "mode": "hybrid",
-                           "filters": {"organization": "mwu", "format": "csv"}, "page": "2"})
+    vq = validate_request(
+        {
+            "q": "river water levels",
+            "mode": "hybrid",
+            "filters": {"organization": "mwu", "format": "csv"},
+            "page": "2",
+        }
+    )
     assert vq.text == "river water levels" and vq.mode == "hybrid"
     assert vq.filters == {"organization": "mwu", "format": "CSV"} and vq.page == 2
 
@@ -22,8 +28,16 @@ def test_tc02_missing_required_field_rejected_and_ai_not_called(make_coord):
     assert mock.calls == []
 
 
-@pytest.mark.parametrize("bad", [{"q": 123}, {"q": "x", "page": "abc"}, {"q": "x", "page": 1.5},
-                                 {"q": "x", "filters": {"organization": 5}}, {"q": "x", "filters": "sea"}])
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"q": 123},
+        {"q": "x", "page": "abc"},
+        {"q": "x", "page": 1.5},
+        {"q": "x", "filters": {"organization": 5}},
+        {"q": "x", "filters": "sea"},
+    ],
+)
 def test_tc03_wrong_data_type_rejected(bad):
     with pytest.raises(ValidationError):
         validate_request(bad)
@@ -44,8 +58,9 @@ def test_tc04_query_length_boundary():
         validate_request({"q": "a" * 501})
 
 
-@pytest.mark.parametrize("q", ["<script>alert(1)</script>", "water javascript:alert(1)",
-                               '<img src=x onerror=alert(1)>'])
+@pytest.mark.parametrize(
+    "q", ["<script>alert(1)</script>", "water javascript:alert(1)", "<img src=x onerror=alert(1)>"]
+)
 def test_tc05_unsafe_input_rejected(q):
     with pytest.raises(ValidationError) as e:
         validate_request({"q": q})

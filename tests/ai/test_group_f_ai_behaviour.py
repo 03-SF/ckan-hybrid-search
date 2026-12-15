@@ -30,7 +30,7 @@ def test_tc26_consistency_across_repeated_runs(real_coord):
     for q in queries:
         runs = [tuple(_ids(real_coord.search({"q": q}))) for _ in range(10)]
         record[q] = {"runs": 10, "distinct_outputs": len(set(runs))}
-        assert len(set(runs)) == 1            # allowed variation: none
+        assert len(set(runs)) == 1  # allowed variation: none
     _save("tc26_consistency", record)
 
 
@@ -41,9 +41,13 @@ def _jaccard(a, b):
 
 def test_tc27_sensitivity_to_small_changes(real_coord):
     base = "germs in sea water"
-    variants = {"case": "GERMS in Sea Water", "spacing": "germs   in sea  water",
-                "order": "sea water germs in", "typo": "germz in sea water",
-                "plural": "germ in sea waters"}
+    variants = {
+        "case": "GERMS in Sea Water",
+        "spacing": "germs   in sea  water",
+        "order": "sea water germs in",
+        "typo": "germz in sea water",
+        "plural": "germ in sea waters",
+    }
     b = _ids(real_coord.search({"q": base}))
     record = {"base": base, "base_top10": b}
     for name, v in variants.items():
@@ -57,17 +61,25 @@ def test_tc27_sensitivity_to_small_changes(real_coord):
 
 
 def test_tc28_boundary_and_rare_inputs(real_coord):
-    cases = {"one_char": "a", "long_500": ("water quality monitoring " * 25)[:500],
-             "rare_concept": "hay fever season pollen levels", "unusual": "h2o nasties @ the seaside??",
-             "non_english": "qualite de l'eau de baignade"}
+    cases = {
+        "one_char": "a",
+        "long_500": ("water quality monitoring " * 25)[:500],
+        "rare_concept": "hay fever season pollen levels",
+        "unusual": "h2o nasties @ the seaside??",
+        "non_english": "qualite de l'eau de baignade",
+    }
     record = {}
     for name, q in cases.items():
         resp = real_coord.search({"q": q})
-        record[name] = {"mode_used": resp.mode_used, "fallback_reason": resp.fallback_reason,
-                        "n_results": len(resp.results), "n_review": len(resp.review_candidates),
-                        "confidence": resp.confidence}
+        record[name] = {
+            "mode_used": resp.mode_used,
+            "fallback_reason": resp.fallback_reason,
+            "n_results": len(resp.results),
+            "n_review": len(resp.review_candidates),
+            "confidence": resp.confidence,
+        }
     _save("tc28_boundary", record)
-    assert all(isinstance(v["n_results"], int) for v in record.values())   # no crash
+    assert all(isinstance(v["n_results"], int) for v in record.values())  # no crash
 
 
 def test_tc29_confidence_exactly_at_threshold(make_coord, settings):
@@ -76,11 +88,11 @@ def test_tc29_confidence_exactly_at_threshold(make_coord, settings):
     for _ in range(5):
         resp = make_coord(MockRetriever([("ds-c", th)])).search({"q": "enterococci"})
         outcomes.add(("ds-c" in _ids(resp), len(resp.review_candidates)))
-    assert outcomes == {(True, 0)}           # documented rule: similarity >= threshold is accepted
+    assert outcomes == {(True, 0)}  # documented rule: similarity >= threshold is accepted
 
 
 def test_tc30_not_enough_data(real_coord, make_coord, settings, store):
-    resp = real_coord.search({"q": "zzqx vvbn"})             # no in-vocabulary words
+    resp = real_coord.search({"q": "zzqx vvbn"})  # no in-vocabulary words
     assert resp.mode_used == "conventional" and resp.fallback_reason == "no_vector"
     assert resp.notice and "unavailable" not in resp.notice.lower()
     empty = CatalogueRepository([])

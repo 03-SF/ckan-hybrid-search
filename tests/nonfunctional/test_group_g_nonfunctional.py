@@ -20,7 +20,8 @@ OUT = ROOT / "reports" / "nf_tests"
 
 @pytest.mark.slow
 def test_tc31_response_time_target(real_coord):
-    qs = [q["text"] for q in json.loads((ROOT / "data/queries.json").read_text()) if q["group"] != "identifier"]
+    all_q = json.loads((ROOT / "data/queries.json").read_text())
+    qs = [q["text"] for q in all_q if q["group"] != "identifier"]
     real_coord.search({"q": "warm up"})
     times = []
     for i in range(100):
@@ -29,31 +30,52 @@ def test_tc31_response_time_target(real_coord):
         times.append((time.perf_counter() - t0) * 1000)
     p95 = sorted(times)[94]
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "tc31_latency.json").write_text(json.dumps(
-        {"n": 100, "p50_ms": statistics.median(times), "p95_ms": p95, "max_ms": max(times),
-         "target_p95_ms": 2000}, indent=1))
+    (OUT / "tc31_latency.json").write_text(
+        json.dumps(
+            {
+                "n": 100,
+                "p50_ms": statistics.median(times),
+                "p95_ms": p95,
+                "max_ms": max(times),
+                "target_p95_ms": 2000,
+            },
+            indent=1,
+        )
+    )
     assert p95 < 2000
 
 
 @pytest.mark.slow
 def test_tc32_concurrent_users(real_coord):
-    qs = ["salty soil on farms", "river water levels", "germs in sea water", "loud traffic sounds near homes"] * 5
+    qs = [
+        "salty soil on farms",
+        "river water levels",
+        "germs in sea water",
+        "loud traffic sounds near homes",
+    ] * 5
     seq = {q: [i.package_id for i in real_coord.search({"q": q}).results] for q in set(qs)}
     with ThreadPoolExecutor(max_workers=20) as ex:
         resps = list(ex.map(lambda q: (q, real_coord.search({"q": q})), qs))
     ids = [r.request_id for _, r in resps]
-    assert len(ids) == len(set(ids)) == 20                         # nothing lost or duplicated
+    assert len(ids) == len(set(ids)) == 20  # nothing lost or duplicated
     errors = sum(1 for _, r in resps if r.fallback)
     mismatches = sum(1 for q, r in resps if [i.package_id for i in r.results] != seq[q])
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "tc32_concurrency.json").write_text(json.dumps(
-        {"requests": 20, "workers": 20, "fallbacks": errors, "result_mismatches": mismatches}, indent=1))
+    (OUT / "tc32_concurrency.json").write_text(
+        json.dumps(
+            {"requests": 20, "workers": 20, "fallbacks": errors, "result_mismatches": mismatches}, indent=1
+        )
+    )
     assert errors <= 1 and mismatches <= errors
 
 
 def test_tc33_no_secrets_in_repository():
-    r = subprocess.run([sys.executable, str(ROOT / "scripts/secret_scan.py"), "--history"],
-                       cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/secret_scan.py"), "--history"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
     assert r.returncode == 0, r.stdout + r.stderr
 
 

@@ -12,7 +12,7 @@ class CatalogueRepository:
         self._by_id = {r["id"]: r for r in records}
 
     @classmethod
-    def from_json(cls, path: str | Path) -> "CatalogueRepository":
+    def from_json(cls, path: str | Path) -> CatalogueRepository:
         return cls(json.loads(Path(path).read_text(encoding="utf-8")))
 
     def get(self, package_id: str) -> dict | None:

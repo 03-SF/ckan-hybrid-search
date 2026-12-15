@@ -4,6 +4,7 @@ import threading
 from dataclasses import replace
 
 import pytest
+from scripts.fake_embedding_server import serve
 
 from hybrid_search.ai.embedding import VectorIndex
 from hybrid_search.ai.factory import build_retriever
@@ -11,7 +12,6 @@ from hybrid_search.ai.interface import SemanticCandidate, SemanticError, Semanti
 from hybrid_search.ai.local_adapter import LocalEmbeddingRetriever
 from hybrid_search.ai.mock_adapter import MockRetriever
 from hybrid_search.bootstrap import embedding_texts
-from scripts.fake_embedding_server import serve
 from tests.conftest import read_log
 
 
@@ -29,6 +29,7 @@ def fake_server(encoder):
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         servers.append(srv)
         return f"http://127.0.0.1:{srv.server_address[1]}"
+
     yield start
     for s in servers:
         s.shutdown()
@@ -63,8 +64,10 @@ def test_tc10_provider_swapped_by_configuration_only(encoder, small_index, setti
     assert set(versions) <= logged
 
 
-@pytest.mark.parametrize("bad", [0, "not a result", {"candidates": []},
-                                 SemanticResult((SemanticCandidate("ds-a", float("nan")),), 0.0, "mock-1", 1.0)])
+NAN_RESULT = SemanticResult((SemanticCandidate("ds-a", float("nan")),), 0.0, "mock-1", 1.0)
+
+
+@pytest.mark.parametrize("bad", [0, "not a result", {"candidates": []}, NAN_RESULT])
 def test_tc11_malformed_model_response_handled(make_coord, bad):
     coord = make_coord(MockRetriever(raw_override=bad))
     resp = coord.search({"q": "enterococci"})
@@ -84,7 +87,7 @@ def test_tc11_http_invalid_json_handled(small_index, settings, make_coord, fake_
 def test_tc12_high_confidence_semantic_only_accepted(make_coord, settings, store):
     th = settings.confidence_threshold
     coord = make_coord(MockRetriever([("ds-c", th + 0.05)]))
-    resp = coord.search({"q": "enterococci"})          # ds-c is not a keyword match
+    resp = coord.search({"q": "enterococci"})  # ds-c is not a keyword match
     assert "ds-c" in [i.package_id for i in resp.results]
     assert not resp.review_candidates and store.pending_reviews() == []
 
@@ -111,6 +114,7 @@ def test_tc14_timeout_triggers_fallback(make_coord, settings):
 def test_incompatible_index_detected(encoder, small_index):
     class OtherEncoder:
         model_id, dimension = "other-model", 300
+
     with pytest.raises(SemanticError) as e:
         LocalEmbeddingRetriever(OtherEncoder(), small_index)
     assert e.value.code == "incompatible_index"

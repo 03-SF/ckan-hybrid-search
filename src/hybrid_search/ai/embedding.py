@@ -25,8 +25,10 @@ class SpacyVectorEncoder:
     def __init__(self, model_name: str = "en_core_web_md"):
         import spacy  # imported lazily so tests with mocks do not need it
 
-        nlp = spacy.load(model_name, exclude=["tok2vec", "tagger", "parser", "attribute_ruler",
-                                              "lemmatizer", "ner", "senter"])
+        nlp = spacy.load(
+            model_name,
+            exclude=["tok2vec", "tagger", "parser", "attribute_ruler", "lemmatizer", "ner", "senter"],
+        )
         self._vocab = nlp.vocab
         self._stop = nlp.Defaults.stop_words
         meta = nlp.meta
@@ -85,12 +87,15 @@ class VectorIndex:
         self.manifest = manifest
 
     @classmethod
-    def build(cls, texts: dict[str, str], encoder) -> "VectorIndex":
+    def build(cls, texts: dict[str, str], encoder) -> VectorIndex:
         ids = sorted(texts)
         payload = json.dumps([[i, texts[i]] for i in ids]).encode("utf-8")
         corpus_hash = hashlib.sha256(payload).hexdigest()
-        matrix = np.vstack([encoder.encode(texts[i]) for i in ids]) if ids else \
-            np.zeros((0, encoder.dimension), dtype=np.float32)
+        matrix = (
+            np.vstack([encoder.encode(texts[i]) for i in ids])
+            if ids
+            else np.zeros((0, encoder.dimension), dtype=np.float32)
+        )
         manifest = IndexManifest(encoder.model_id, PREPROCESSING_VERSION, encoder.dimension, corpus_hash)
         return cls(ids, matrix.astype(np.float32), manifest)
 

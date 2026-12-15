@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS search_event (
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS search_feedback (
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 class FeedbackStore:
@@ -36,15 +36,18 @@ class FeedbackStore:
 
     def record_event(self, request_id, model_version, query_hmac, mode, fallback, duration_ms, error_code):
         with self._lock, self._conn:
-            self._conn.execute("INSERT INTO search_event VALUES (?,?,?,?,?,?,?,?)",
-                               (request_id, model_version, query_hmac, mode, int(fallback),
-                                duration_ms, error_code, _now()))
+            self._conn.execute(
+                "INSERT INTO search_event VALUES (?,?,?,?,?,?,?,?)",
+                (request_id, model_version, query_hmac, mode, int(fallback), duration_ms, error_code, _now()),
+            )
 
     def enqueue_review(self, request_id, package_id, kind, similarity, model_version) -> int:
         with self._lock, self._conn:
             cur = self._conn.execute(
-                "INSERT INTO review_queue (request_id, package_id, kind, similarity, model_version, created_at)"
-                " VALUES (?,?,?,?,?,?)", (request_id, package_id, kind, similarity, model_version, _now()))
+                "INSERT INTO review_queue (request_id, package_id, kind, similarity, model_version,"
+                " created_at) VALUES (?,?,?,?,?,?)",
+                (request_id, package_id, kind, similarity, model_version, _now()),
+            )
             return int(cur.lastrowid)
 
     def pending_reviews(self) -> list[dict]:
@@ -52,8 +55,14 @@ class FeedbackStore:
             rows = self._conn.execute("SELECT * FROM review_queue WHERE status='pending_review' ORDER BY id")
             return [dict(r) for r in rows]
 
-    def decide_review(self, review_id: int, decision: str, reviewer_id: str,
-                      judgment: int, corrected_value: str | None = None) -> None:
+    def decide_review(
+        self,
+        review_id: int,
+        decision: str,
+        reviewer_id: str,
+        judgment: int,
+        corrected_value: str | None = None,
+    ) -> None:
         if decision not in {"accepted", "corrected", "rejected"}:
             raise ValueError("decision must be accepted, corrected or rejected")
         with self._lock, self._conn:
@@ -64,13 +73,24 @@ class FeedbackStore:
             self._conn.execute(
                 "INSERT INTO search_feedback (request_id, package_id, judgment, decision, corrected_value,"
                 " reviewer_id, created_at) VALUES (?,?,?,?,?,?,?)",
-                (row["request_id"], row["package_id"], judgment, decision, corrected_value, reviewer_id, _now()))
+                (
+                    row["request_id"],
+                    row["package_id"],
+                    judgment,
+                    decision,
+                    corrected_value,
+                    reviewer_id,
+                    _now(),
+                ),
+            )
 
     def add_user_feedback(self, request_id, package_id, judgment: int) -> None:
         with self._lock, self._conn:
             self._conn.execute(
                 "INSERT INTO search_feedback (request_id, package_id, judgment, decision, created_at)"
-                " VALUES (?,?,?,?,?)", (request_id, package_id, int(judgment), "user_feedback", _now()))
+                " VALUES (?,?,?,?,?)",
+                (request_id, package_id, int(judgment), "user_feedback", _now()),
+            )
 
     def feedback(self) -> list[dict]:
         with self._lock:

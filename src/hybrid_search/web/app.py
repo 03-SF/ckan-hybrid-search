@@ -9,22 +9,24 @@ from __future__ import annotations
 from flask import Flask, abort, redirect, render_template, request, url_for
 
 from hybrid_search.rules.query_validator import ValidationError
-from hybrid_search.services.coordinator import SearchUnavailable
+from hybrid_search.services.coordinator import SearchUnavailableError
 
 REVIEW_ROLES = {"reviewer", "admin"}
 
 
 def create_app(coordinator):
     app = Flask(__name__)
+    _register_search_routes(app, coordinator)
+    _register_review_routes(app, coordinator)
+    return app
+
+
+def _role() -> str:
+    return request.headers.get("X-Demo-Role", "public")
+
+
+def _register_search_routes(app, coordinator) -> None:
     store = coordinator.store
-
-    def role() -> str:
-        return request.headers.get("X-Demo-Role", "public")
-
-    def require_reviewer():
-        if role() not in REVIEW_ROLES:
-            coordinator._log("access_denied", "-", path=request.path, role=role())
-            abort(403)
 
     @app.get("/")
     def index():
@@ -32,16 +34,22 @@ def create_app(coordinator):
 
     @app.get("/search")
     def search():
-        args = {"q": request.args.get("q", ""), "mode": request.args.get("mode", "hybrid"),
-                "filters": {"organization": request.args.get("organization", ""),
-                            "format": request.args.get("format", "")},
-                "page": request.args.get("page", "1")}
+        args = {
+            "q": request.args.get("q", ""),
+            "mode": request.args.get("mode", "hybrid"),
+            "filters": {
+                "organization": request.args.get("organization", ""),
+                "format": request.args.get("format", ""),
+            },
+            "page": request.args.get("page", "1"),
+        }
         try:
             resp = coordinator.search(args)
         except ValidationError as exc:
-            return render_template("search.html", resp=None, error=f"{exc.field}: {exc.message}",
-                                   args=args), 400
-        except SearchUnavailable:
+            return render_template(
+                "search.html", resp=None, error=f"{exc.field}: {exc.message}", args=args
+            ), 400
+        except SearchUnavailableError:
             return render_template("unavailable.html"), 503
         return render_template("search.html", resp=resp, error=None, args=args)
 
@@ -56,6 +64,15 @@ def create_app(coordinator):
         store.add_user_feedback(request.form.get("request_id"), request.form.get("package_id"), judgment)
         return render_template("thanks.html")
 
+
+def _register_review_routes(app, coordinator) -> None:
+    store = coordinator.store
+
+    def require_reviewer():
+        if _role() not in REVIEW_ROLES:
+            coordinator._log("access_denied", "-", path=request.path, role=_role())
+            abort(403)
+
     @app.get("/review")
     def review_queue():
         require_reviewer()
@@ -68,8 +85,13 @@ def create_app(coordinator):
         judgment = {"accepted": 2, "corrected": 1, "rejected": 0}.get(decision)
         if judgment is None:
             abort(400)
-        store.decide_review(review_id, decision, request.headers.get("X-Demo-User", "reviewer-1"),
-                            judgment, request.form.get("corrected_value"))
+        store.decide_review(
+            review_id,
+            decision,
+            request.headers.get("X-Demo-User", "reviewer-1"),
+            judgment,
+            request.form.get("corrected_value"),
+        )
         return redirect(url_for("review_queue"))
 
     @app.get("/admin/logs")
@@ -77,12 +99,11 @@ def create_app(coordinator):
         require_reviewer()
         return {"events": store.events()}
 
-    return app
-
 
 def main() -> None:  # pragma: no cover - manual run helper
     from hybrid_search.bootstrap import build_coordinator
     from hybrid_search.config.settings import Settings, load_dotenv
+
     load_dotenv()
     create_app(build_coordinator(Settings.from_env())).run(port=5000)
 

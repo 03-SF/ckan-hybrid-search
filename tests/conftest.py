@@ -21,12 +21,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def rec(pid, title, org="sea", fmt="CSV", state="active", private=False, notes="", tags=()):
-    return {"id": pid, "name": pid, "identifier": pid.upper(), "title": title, "notes": notes,
-            "tags": list(tags), "organization": org, "organization_title": f"Org {org}",
-            "resources": [{"format": fmt, "name": f"{pid} {fmt}", "description": ""}],
-            "spatial_coverage": "Gippsland", "temporal_coverage": {"start": 2000, "end": 2020},
-            "state": state, "private": private, "maintainer": "Alex Example",
-            "maintainer_email": "alex@example.org", "metadata_modified": "2025-01-01T00:00:00"}
+    return {
+        "id": pid,
+        "name": pid,
+        "identifier": pid.upper(),
+        "title": title,
+        "notes": notes,
+        "tags": list(tags),
+        "organization": org,
+        "organization_title": f"Org {org}",
+        "resources": [{"format": fmt, "name": f"{pid} {fmt}", "description": ""}],
+        "spatial_coverage": "Gippsland",
+        "temporal_coverage": {"start": 2000, "end": 2020},
+        "state": state,
+        "private": private,
+        "maintainer": "Alex Example",
+        "maintainer_email": "alex@example.org",
+        "metadata_modified": "2025-01-01T00:00:00",
+    }
 
 
 @pytest.fixture
@@ -48,8 +60,13 @@ def repo(records):
 
 @pytest.fixture
 def settings(tmp_path):
-    return Settings(log_path=str(tmp_path / "search.log"), feedback_db=":memory:",
-                    hmac_secret="test-secret", semantic_deadline_s=0.5, confidence_threshold=0.55)
+    return Settings(
+        log_path=str(tmp_path / "search.log"),
+        feedback_db=":memory:",
+        hmac_secret="test-secret",
+        semantic_deadline_s=0.5,
+        confidence_threshold=0.55,
+    )
 
 
 @pytest.fixture
@@ -65,6 +82,7 @@ def make_coord(repo, settings, store):
         name = f"test-{id(s)}-{id(retriever)}"
         logger = get_logger(s.log_path, name=name)
         return HybridSearchCoordinator(s, r, BM25Index(r.all()), retriever, store, logger)
+
     return _make
 
 
@@ -85,6 +103,7 @@ def read_log(path) -> list[dict]:
 @pytest.fixture(scope="session")
 def encoder():
     from hybrid_search.ai.embedding import SpacyVectorEncoder
+
     return SpacyVectorEncoder("en_core_web_md")
 
 
@@ -97,12 +116,14 @@ def full_repo():
 def full_index(encoder, full_repo):
     from hybrid_search.ai.embedding import VectorIndex
     from hybrid_search.bootstrap import embedding_texts
+
     return VectorIndex.build(embedding_texts(full_repo), encoder)
 
 
 @pytest.fixture
 def real_coord(encoder, full_index, full_repo, settings, store):
     from hybrid_search.ai.local_adapter import LocalEmbeddingRetriever
+
     retr = LocalEmbeddingRetriever(encoder, full_index)
     logger = get_logger(settings.log_path, name=f"real-{id(settings)}")
     return HybridSearchCoordinator(settings, full_repo, BM25Index(full_repo.all()), retr, store, logger)

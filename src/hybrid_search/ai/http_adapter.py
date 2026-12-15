@@ -41,9 +41,12 @@ class HttpEmbeddingRetriever:
 
     def _post(self, text: str) -> dict:
         body = json.dumps({"text": text}).encode("utf-8")
-        req = urllib.request.Request(self._url + "/embed", data=body, method="POST",
-                                     headers={"Content-Type": "application/json",
-                                              "Authorization": f"Bearer {self._key}"})
+        req = urllib.request.Request(
+            self._url + "/embed",
+            data=body,
+            method="POST",
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {self._key}"},
+        )
         try:
             with urllib.request.urlopen(req, timeout=self._timeout) as r:
                 raw = r.read()
@@ -51,7 +54,7 @@ class HttpEmbeddingRetriever:
             if exc.code in (401, 403):
                 raise SemanticError("auth_failed", f"provider returned {exc.code}") from None
             raise SemanticError("provider_error", f"provider returned {exc.code}") from None
-        except (socket.timeout, TimeoutError):
+        except TimeoutError:
             raise SemanticError("timeout", "provider timed out") from None
         except (urllib.error.URLError, OSError) as exc:
             if isinstance(getattr(exc, "reason", None), (socket.timeout, TimeoutError)):
@@ -79,5 +82,9 @@ class HttpEmbeddingRetriever:
             raise SemanticError("no_vector", "query has no in-vocabulary terms")
         hits = self._index.top_k(qv, depth)
         cands = tuple(SemanticCandidate(pid, sim) for pid, sim in hits)
-        return SemanticResult(cands, max((c.similarity for c in cands), default=0.0),
-                              self.model_version, (time.perf_counter() - start) * 1000)
+        return SemanticResult(
+            cands,
+            max((c.similarity for c in cands), default=0.0),
+            self.model_version,
+            (time.perf_counter() - start) * 1000,
+        )

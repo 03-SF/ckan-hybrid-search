@@ -16,9 +16,7 @@ def matches_filters(record: dict, filters: dict) -> bool:
     if org and record.get("organization") != org:
         return False
     fmt = filters.get("format")
-    if fmt and fmt not in {r.get("format") for r in record.get("resources", [])}:
-        return False
-    return True
+    return not fmt or fmt in {r.get("format") for r in record.get("resources", [])}
 
 
 def gate(ids, repository, filters: dict, user_orgs: frozenset = frozenset()) -> list[str]:

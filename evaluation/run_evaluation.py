@@ -67,7 +67,8 @@ class Harness:
     def run(self, method: str, q: dict, coord=None) -> list[str]:
         f = q["filters"]
         if method == "conventional":
-            return gate([p for p, _ in self.lexical.search(q["text"], self.s.candidate_depth)], self.repo, f)[:K]
+            hits = self.lexical.search(q["text"], self.s.candidate_depth)
+            return gate([p for p, _ in hits], self.repo, f)[:K]
         if method == "synonym":
             hits = self.lexical.search(q["text"], self.s.candidate_depth, self.synonyms)
             return gate([p for p, _ in hits], self.repo, f)[:K]
@@ -85,9 +86,13 @@ class Harness:
 
 def score(ranked: list[str], q: dict) -> dict:
     qr = q["qrels"]
-    return {"ndcg10": ndcg_at_k(ranked, qr, 10), "p5": precision_at_k(ranked, qr, 5),
-            "mrr10": mrr_at_k(ranked, qr, 10), "recall10": recall_at_k(ranked, qr, 10),
-            "n_returned": len(ranked)}
+    return {
+        "ndcg10": ndcg_at_k(ranked, qr, 10),
+        "p5": precision_at_k(ranked, qr, 5),
+        "mrr10": mrr_at_k(ranked, qr, 10),
+        "recall10": recall_at_k(ranked, qr, 10),
+        "n_returned": len(ranked),
+    }
 
 
 def mean(xs):
@@ -110,8 +115,17 @@ def evaluate(h: Harness, queries: list[dict], threshold: float, rrf_k: int, repe
                 ranked = h.run(m, q, coord)
                 timings[m].append((time.perf_counter() - t0) * 1000)
                 if rep == 0:
-                    rows.append({"qid": q["qid"], "group": q["group"], "split": q["split"], "query": q["text"],
-                                 "method": m, "ranked": ranked, **score(ranked, q)})
+                    rows.append(
+                        {
+                            "qid": q["qid"],
+                            "group": q["group"],
+                            "split": q["split"],
+                            "query": q["text"],
+                            "method": m,
+                            "ranked": ranked,
+                            **score(ranked, q),
+                        }
+                    )
     return rows, timings
 
 
@@ -121,16 +135,21 @@ def summarise(rows: list[dict]) -> dict:
         mr = [r for r in rows if r["method"] == m]
         ranked_q = [r for r in mr if r["group"] != "no_answer"]
         na = [r for r in mr if r["group"] == "no_answer"]
-        out[m] = {"n_queries": len(ranked_q),
-                  **{k: mean([r[k] for r in ranked_q]) for k in ("ndcg10", "p5", "mrr10", "recall10")},
-                  "no_answer_queries": len(na),
-                  "no_answer_with_results": sum(1 for r in na if r["n_returned"] > 0),
-                  "no_answer_mean_returned": mean([r["n_returned"] for r in na]) if na else None,
-                  "by_group": {}}
+        out[m] = {
+            "n_queries": len(ranked_q),
+            **{k: mean([r[k] for r in ranked_q]) for k in ("ndcg10", "p5", "mrr10", "recall10")},
+            "no_answer_queries": len(na),
+            "no_answer_with_results": sum(1 for r in na if r["n_returned"] > 0),
+            "no_answer_mean_returned": mean([r["n_returned"] for r in na]) if na else None,
+            "by_group": {},
+        }
         for g in sorted({r["group"] for r in ranked_q}):
             gr = [r for r in ranked_q if r["group"] == g]
-            out[m]["by_group"][g] = {"n": len(gr), "ndcg10": mean([r["ndcg10"] for r in gr]),
-                                     "p5": mean([r["p5"] for r in gr])}
+            out[m]["by_group"][g] = {
+                "n": len(gr),
+                "ndcg10": mean([r["ndcg10"] for r in gr]),
+                "p5": mean([r["p5"] for r in gr]),
+            }
     return out
 
 
@@ -176,36 +195,77 @@ def main() -> None:
         diffs = [by[(qid, "hybrid")]["ndcg10"] - by[(qid, base)]["ndcg10"] for qid in ranked_qids]
         lo, hi = bootstrap_ci(diffs, a.seed)
         stats[f"hybrid_minus_{base}"] = {
-            "mean_diff_ndcg10": mean(diffs), "ci95": [lo, hi],
-            "wins": sum(d > 1e-9 for d in diffs), "ties": sum(abs(d) <= 1e-9 for d in diffs),
+            "mean_diff_ndcg10": mean(diffs),
+            "ci95": [lo, hi],
+            "wins": sum(d > 1e-9 for d in diffs),
+            "ties": sum(abs(d) <= 1e-9 for d in diffs),
             "losses": sum(d < -1e-9 for d in diffs),
-            "relative_gain_pct": 100 * mean(diffs) / summary[base]["ndcg10"] if summary[base]["ndcg10"] else None}
+            "relative_gain_pct": (100 * mean(diffs) / summary[base]["ndcg10"])
+            if summary[base]["ndcg10"]
+            else None,
+        }
     exact = [qid for qid in ranked_qids if by[(qid, "hybrid")]["group"] == "exact"]
     stats["exact_subset_p5"] = {m: mean([by[(qid, m)]["p5"] for qid in exact]) for m in METHODS}
-    lat = {m: {"n": len(t), "mean_ms": statistics.mean(t), "p50_ms": statistics.median(t),
-               "p95_ms": sorted(t)[int(0.95 * len(t)) - 1], "max_ms": max(t)} for m, t in timings.items()}
-    env = {"python": platform.python_version(), "platform": platform.platform(), "cpu_count": os.cpu_count(),
-           "seed": a.seed, "split": a.split, "n_queries": len(qs), "n_records": len(h.repo),
-           "n_indexed": len(h.index.ids), "model": h.index.manifest.version,
-           "threshold": s.confidence_threshold, "rrf_k": s.rrf_k, "depth": s.candidate_depth,
-           "model_load_s": h.model_load_s, "index_build_s": h.index_build_s,
-           "index_build_peak_mb": h.index_peak_bytes / 1e6,
-           "index_matrix_mb": h.index.matrix.nbytes / 1e6,
-           "max_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
-           "api_cost_usd": 0.0}
-    (out / "summary.json").write_text(json.dumps({"env": env, "summary": summary, "stats": stats,
-                                                  "latency": lat}, indent=1))
+    lat = {
+        m: {
+            "n": len(t),
+            "mean_ms": statistics.mean(t),
+            "p50_ms": statistics.median(t),
+            "p95_ms": sorted(t)[int(0.95 * len(t)) - 1],
+            "max_ms": max(t),
+        }
+        for m, t in timings.items()
+    }
+    env = {
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "cpu_count": os.cpu_count(),
+        "seed": a.seed,
+        "split": a.split,
+        "n_queries": len(qs),
+        "n_records": len(h.repo),
+        "n_indexed": len(h.index.ids),
+        "model": h.index.manifest.version,
+        "threshold": s.confidence_threshold,
+        "rrf_k": s.rrf_k,
+        "depth": s.candidate_depth,
+        "model_load_s": h.model_load_s,
+        "index_build_s": h.index_build_s,
+        "index_build_peak_mb": h.index_peak_bytes / 1e6,
+        "index_matrix_mb": h.index.matrix.nbytes / 1e6,
+        "max_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
+        "api_cost_usd": 0.0,
+    }
+    (out / "summary.json").write_text(
+        json.dumps({"env": env, "summary": summary, "stats": stats, "latency": lat}, indent=1)
+    )
     with open(out / "per_query.csv", "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["qid", "group", "split", "query", "method", "ndcg10", "p5",
-                                           "mrr10", "recall10", "n_returned", "ranked"])
+        w = csv.DictWriter(
+            fh,
+            fieldnames=[
+                "qid",
+                "group",
+                "split",
+                "query",
+                "method",
+                "ndcg10",
+                "p5",
+                "mrr10",
+                "recall10",
+                "n_returned",
+                "ranked",
+            ],
+        )
         w.writeheader()
         for r in rows:
             w.writerow({**r, "ranked": " ".join(r["ranked"])})
     for m in METHODS:
         x = summary[m]
-        print(f"{m:13s} nDCG@10={x['ndcg10']:.3f} P@5={x['p5']:.3f} MRR={x['mrr10']:.3f} "
-              f"R@10={x['recall10']:.3f} no-answer-with-results={x['no_answer_with_results']}/"
-              f"{x['no_answer_queries']} p95={lat[m]['p95_ms']:.1f}ms")
+        print(
+            f"{m:13s} nDCG@10={x['ndcg10']:.3f} P@5={x['p5']:.3f} MRR={x['mrr10']:.3f} "
+            f"R@10={x['recall10']:.3f} no-answer-with-results={x['no_answer_with_results']}/"
+            f"{x['no_answer_queries']} p95={lat[m]['p95_ms']:.1f}ms"
+        )
     print(json.dumps(stats, indent=1))
 
 

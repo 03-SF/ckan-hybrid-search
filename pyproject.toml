@@ -28,5 +28,9 @@ src = ["src", "tests"]
 select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C90"]
 ignore = ["UP007"]
 
+[tool.ruff.lint.per-file-ignores]
+# data tables of the generator: long literal lines are clearer unwrapped
+"data/generate_corpus.py" = ["E501", "C901"]
+
 [tool.ruff.lint.mccabe]
 max-complexity = 10

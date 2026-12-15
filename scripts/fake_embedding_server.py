@@ -53,6 +53,7 @@ def serve(encoder, api_key: str, port: int = 0, delay_s: float = 0.0, mode: str 
 
 if __name__ == "__main__":
     import sys
+
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
     from hybrid_search.ai.embedding import SpacyVectorEncoder
 

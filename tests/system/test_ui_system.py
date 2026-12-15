@@ -12,6 +12,7 @@ def client_for(make_coord):
         app = create_app(make_coord(retriever))
         app.testing = True
         return app.test_client()
+
     return _c
 
 
@@ -27,8 +28,8 @@ def test_tc15_complete_operation_through_ui(client_for, store):
 def test_tc35_ai_and_rule_results_labelled(client_for):
     c = client_for(MockRetriever([("ds-c", 0.9)]))
     html = c.get("/search", query_string={"q": "enterococci"}).get_data(as_text=True)
-    assert "Keyword match (rule-based)" in html          # ds-a from keyword path
-    assert "AI semantic match (check relevance)" in html   # ds-c from AI only
+    assert "Keyword match (rule-based)" in html  # ds-a from keyword path
+    assert "AI semantic match (check relevance)" in html  # ds-c from AI only
     assert "not a probability" in html
 
 
@@ -46,12 +47,17 @@ def test_tc37_accept_edit_reject_regenerate(client_for, store):
     ids = [r["id"] for r in store.pending_reviews()]
     hdr = {"X-Demo-Role": "reviewer", "X-Demo-User": "rev-09"}
     for rid, decision in zip(ids, ["accepted", "corrected", "rejected"], strict=True):
-        assert c.post(f"/review/{rid}", data={"decision": decision, "corrected_value": "note"},
-                      headers=hdr).status_code == 302
+        assert (
+            c.post(
+                f"/review/{rid}", data={"decision": decision, "corrected_value": "note"}, headers=hdr
+            ).status_code
+            == 302
+        )
     fb = store.feedback()
     assert [f["decision"] for f in fb] == ["accepted", "corrected", "rejected"]
-    assert c.post("/feedback", data={"request_id": "r", "package_id": "ds-a", "judgment": "2"}).status_code == 200
-    again = c.get("/search", query_string={"q": "enterococci"}).get_data(as_text=True)   # regenerate
+    form = {"request_id": "r", "package_id": "ds-a", "judgment": "2"}
+    assert c.post("/feedback", data=form).status_code == 200
+    again = c.get("/search", query_string={"q": "enterococci"}).get_data(as_text=True)  # regenerate
     strip = lambda h: [line for line in h.splitlines() if "request_id" not in line]  # noqa: E731
     assert strip(first) == strip(again)
 
@@ -68,6 +74,7 @@ def test_total_outage_shows_unavailable(make_coord):
     class Broken:
         def search(self, *a, **k):
             raise ConnectionError("solr down")
+
     coord.lexical = Broken()
     app = create_app(coord)
     r = app.test_client().get("/search", query_string={"q": "enterococci"})

@@ -49,10 +49,24 @@ def min_should_match(n_clauses: int) -> int:
 def _fields(record: dict) -> dict[str, str]:
     res = " ".join(f"{r.get('name', '')} {r.get('description', '')}" for r in record.get("resources", []))
     tags = " ".join(record.get("tags", []))
-    text = " ".join([record.get("name", ""), record.get("title", ""), record.get("notes", ""), tags,
-                     record.get("organization_title", ""), res, record.get("maintainer", "")])
-    return {"name": record.get("name", ""), "title": record.get("title", ""), "tags": tags,
-            "groups": record.get("organization_title", ""), "text": text}
+    text = " ".join(
+        [
+            record.get("name", ""),
+            record.get("title", ""),
+            record.get("notes", ""),
+            tags,
+            record.get("organization_title", ""),
+            res,
+            record.get("maintainer", ""),
+        ]
+    )
+    return {
+        "name": record.get("name", ""),
+        "title": record.get("title", ""),
+        "tags": tags,
+        "groups": record.get("organization_title", ""),
+        "text": text,
+    }
 
 
 class _FieldStats:
@@ -83,7 +97,7 @@ class BM25Index:
         for t in tokens:
             f = st.tf[i].get(t)
             if not f:
-                return 0.0            # all sub-tokens of a clause must match
+                return 0.0  # all sub-tokens of a clause must match
             denom = f + self.k1 * (1 - self.b + self.b * st.len[i] / st.avgdl)
             s += st.idf[t] * f * (self.k1 + 1) / denom
         return s
@@ -95,8 +109,9 @@ class BM25Index:
                 best = max(best, boost * self._bm25(field, i, alt))
         return best
 
-    def search(self, query: str, depth: int = 50,
-               synonyms: dict[str, list[str]] | None = None) -> list[tuple[str, float]]:
+    def search(
+        self, query: str, depth: int = 50, synonyms: dict[str, list[str]] | None = None
+    ) -> list[tuple[str, float]]:
         clauses = []
         for term in query.split():
             base = analyze(term)

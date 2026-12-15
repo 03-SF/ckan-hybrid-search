@@ -41,6 +41,7 @@ def test_tc07_ai_output_breaking_business_rule_is_blocked(make_coord, settings, 
 
 def test_tc08_core_workflow_runs_with_ai_flag_off(make_coord, settings):
     from dataclasses import replace
+
     mock = MockRetriever([("ds-a", 0.9)])
     coord = make_coord(mock, replace(settings, ai_enabled=False))
     resp = coord.search({"q": "enterococci", "mode": "hybrid"})

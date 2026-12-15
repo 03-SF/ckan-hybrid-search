@@ -19,8 +19,11 @@ def query_hmac(secret: str, text: str) -> str:
 
 class JsonFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
-        payload = {"ts": self.formatTime(record, "%Y-%m-%dT%H:%M:%S"), "level": record.levelname,
-                   "event": record.getMessage()}
+        payload = {
+            "ts": self.formatTime(record, "%Y-%m-%dT%H:%M:%S"),
+            "level": record.levelname,
+            "event": record.getMessage(),
+        }
         payload.update(redact(getattr(record, "fields", {})))
         return json.dumps(payload, sort_keys=True)
 

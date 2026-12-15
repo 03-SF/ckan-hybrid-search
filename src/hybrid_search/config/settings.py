@@ -29,16 +29,16 @@ def load_dotenv(path: str | Path = ".env") -> None:
 @dataclass(frozen=True)
 class Settings:
     ai_enabled: bool = True
-    provider: str = "spacy_local"          # spacy_local | http | mock
+    provider: str = "spacy_local"  # spacy_local | http | mock
     model_name: str = "en_core_web_md"
     remote_url: str = ""
     remote_api_key: str = field(default="", repr=False)
-    semantic_deadline_s: float = 1.0       # R6
-    confidence_threshold: float = 0.55     # tuned on development queries only
+    semantic_deadline_s: float = 1.0  # R6
+    confidence_threshold: float = 0.55  # tuned on development queries only
     rrf_k: int = 60
     candidate_depth: int = 50
     page_size: int = 10
-    max_query_chars: int = 500             # R2
+    max_query_chars: int = 500  # R2
     corpus_path: str = "data/corpus.json"
     synonyms_path: str = "data/synonyms.json"
     feedback_db: str = "logs/feedback.sqlite3"
@@ -46,7 +46,7 @@ class Settings:
     hmac_secret: str = field(default="dev-only-not-secret", repr=False)
 
     @classmethod
-    def from_env(cls, env: dict | None = None) -> "Settings":
+    def from_env(cls, env: dict | None = None) -> Settings:
         e = os.environ if env is None else env
 
         def get(name, default):

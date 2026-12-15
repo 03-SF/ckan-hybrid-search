@@ -80,8 +80,11 @@ def _validate_filters(raw) -> dict:
         else:
             if value.upper() not in ALLOWED_FORMATS:
                 raise ValidationError(key, "unknown format")
-            out[key] = "GeoJSON" if value.upper() == "GEOJSON" else (
-                "NetCDF" if value.upper() == "NETCDF" else value.upper())
+            out[key] = (
+                "GeoJSON"
+                if value.upper() == "GEOJSON"
+                else ("NetCDF" if value.upper() == "NETCDF" else value.upper())
+            )
     return out
 
 
@@ -97,5 +100,9 @@ def validate_request(raw: dict, max_chars: int = 500) -> ValidatedQuery:
     text = _clean_text(raw.get("q"), max_chars)
     if mode == "hybrid" and not text:
         raise ValidationError("q", "hybrid search needs 1-500 non-blank characters")
-    return ValidatedQuery(text=text, mode=mode, filters=_validate_filters(raw.get("filters")),
-                          page=_validate_page(raw.get("page")))
+    return ValidatedQuery(
+        text=text,
+        mode=mode,
+        filters=_validate_filters(raw.get("filters")),
+        page=_validate_page(raw.get("page")),
+    )
