@@ -1,0 +1,19 @@
+V1 (raw cosine, th 0.55): dev_ndcg=0.609 dev_noanswer_fp=1/3
+V2 scale=2.0 th=0.40 dev_ndcg=0.615 dev_noanswer_fp=3/3
+V2 scale=2.0 th=0.45 dev_ndcg=0.613 dev_noanswer_fp=3/3
+V2 scale=2.0 th=0.50 dev_ndcg=0.607 dev_noanswer_fp=3/3
+V2 scale=2.0 th=0.55 dev_ndcg=0.607 dev_noanswer_fp=3/3
+V2 scale=2.0 th=0.60 dev_ndcg=0.606 dev_noanswer_fp=3/3
+V2 scale=2.0 th=0.65 dev_ndcg=0.601 dev_noanswer_fp=3/3
+V2 scale=2.0 th=0.70 dev_ndcg=0.597 dev_noanswer_fp=3/3
+V2 scale=2.0 th=0.75 dev_ndcg=0.592 dev_noanswer_fp=3/3
+V2 scale=2.0 th=0.80 dev_ndcg=0.584 dev_noanswer_fp=3/3
+V2 scale=4.0 th=0.40 dev_ndcg=0.597 dev_noanswer_fp=3/3
+V2 scale=4.0 th=0.45 dev_ndcg=0.592 dev_noanswer_fp=3/3
+V2 scale=4.0 th=0.50 dev_ndcg=0.584 dev_noanswer_fp=3/3
+V2 scale=4.0 th=0.55 dev_ndcg=0.562 dev_noanswer_fp=2/3
+V2 scale=4.0 th=0.60 dev_ndcg=0.506 dev_noanswer_fp=1/3
+V2 scale=4.0 th=0.65 dev_ndcg=0.470 dev_noanswer_fp=1/3
+V2 scale=4.0 th=0.70 dev_ndcg=0.463 dev_noanswer_fp=0/3
+V2 scale=4.0 th=0.75 dev_ndcg=0.448 dev_noanswer_fp=0/3
+V2 scale=4.0 th=0.80 dev_ndcg=0.448 dev_noanswer_fp=0/3

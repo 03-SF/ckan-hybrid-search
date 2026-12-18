@@ -104,7 +104,7 @@ class SifVectorEncoder:
         vecs = np.asarray([v for _, v in pairs], dtype=np.float32)
         return np.average(vecs, axis=0, weights=weights).astype(np.float32)
 
-    def fit(self, texts: list[str]) -> "SifVectorEncoder":
+    def fit(self, texts: list[str]) -> SifVectorEncoder:
         counts = Counter(t for text in texts for t in self.tokens(text))
         total = sum(counts.values()) or 1
         self._p = {t: c / total for t, c in counts.items()}

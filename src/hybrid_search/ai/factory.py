@@ -7,6 +7,10 @@ from hybrid_search.ai.interface import SemanticError
 
 def build_retriever(settings, index, encoder=None):
     if settings.provider == "spacy_local":
+        if getattr(settings, "calibration", "none") == "zscore":  # A4 V2 (E6)
+            from hybrid_search.ai.calibrated_adapter import CalibratedEmbeddingRetriever
+
+            return CalibratedEmbeddingRetriever(encoder, index, settings.calibration_scale)
         from hybrid_search.ai.local_adapter import LocalEmbeddingRetriever
 
         return LocalEmbeddingRetriever(encoder, index)

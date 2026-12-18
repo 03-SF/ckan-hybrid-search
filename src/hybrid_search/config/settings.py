@@ -32,10 +32,12 @@ class Settings:
     provider: str = "spacy_local"  # spacy_local | http | mock
     model_name: str = "en_core_web_md"
     encoder: str = "mean"  # mean (A3 and A4) | sif (A4 attempt 1, rejected)
+    calibration: str = "zscore"  # zscore (A4, V2) | none (A3, V1)
+    calibration_scale: float = 2.0  # A4 V2, tuned on A3 dev split
     remote_url: str = ""
     remote_api_key: str = field(default="", repr=False)
     semantic_deadline_s: float = 1.0  # R6
-    confidence_threshold: float = 0.55  # tuned on development queries only
+    confidence_threshold: float = 0.40  # A4 V2, tuned on A3 dev split (V1 used 0.55)
     rrf_k: int = 60
     candidate_depth: int = 50
     page_size: int = 10
@@ -58,10 +60,12 @@ class Settings:
             provider=get("PROVIDER", "spacy_local"),
             model_name=get("MODEL_NAME", "en_core_web_md"),
             encoder=get("ENCODER", "mean"),
+            calibration=get("CALIBRATION", "zscore"),
+            calibration_scale=float(get("CALIBRATION_SCALE", 2.0)),
             remote_url=get("REMOTE_URL", ""),
             remote_api_key=get("REMOTE_API_KEY", ""),
             semantic_deadline_s=float(get("SEMANTIC_DEADLINE_S", 1.0)),
-            confidence_threshold=float(get("CONFIDENCE_THRESHOLD", 0.55)),
+            confidence_threshold=float(get("CONFIDENCE_THRESHOLD", 0.40)),
             rrf_k=int(get("RRF_K", 60)),
             candidate_depth=int(get("CANDIDATE_DEPTH", 50)),
             page_size=int(get("PAGE_SIZE", 10)),

@@ -1,4 +1,5 @@
 """Figures for the report from reports/eval/*.json (static PNG)."""
+
 import json
 from pathlib import Path
 
@@ -11,11 +12,24 @@ R = Path(__file__).resolve().parents[1] / "reports"
 S = json.loads((R / "eval/summary.json").read_text())["summary"]
 SUP = json.loads((R / "eval/supplementary.json").read_text())
 C = {"conventional": "#257de0", "synonym": "#f47230", "embedding": "#00b894", "hybrid": "#f2a600"}
-NAMES = {"conventional": "Conventional (CKAN defaults)", "synonym": "Synonym baseline",
-         "embedding": "Embedding only", "hybrid": "Hybrid (AI-augmented)"}
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False,
-                     "axes.spines.right": False, "axes.edgecolor": "#888", "axes.labelcolor": "#333",
-                     "xtick.color": "#333", "ytick.color": "#333"})
+NAMES = {
+    "conventional": "Conventional (CKAN defaults)",
+    "synonym": "Synonym baseline",
+    "embedding": "Embedding only",
+    "hybrid": "Hybrid (AI-augmented)",
+}
+plt.rcParams.update(
+    {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.edgecolor": "#888",
+        "axes.labelcolor": "#333",
+        "xtick.color": "#333",
+        "ytick.color": "#333",
+    }
+)
 
 
 def grouped(ax, cats, series, ylabel):
@@ -24,8 +38,15 @@ def grouped(ax, cats, series, ylabel):
         xs = [j + (i - (len(series) - 1) / 2) * w for j in range(len(cats))]
         bars = ax.bar(xs, vals, w - 0.02, color=C[m], label=NAMES[m], edgecolor="white", linewidth=1)
         for b, v in zip(bars, vals, strict=True):
-            ax.text(b.get_x() + b.get_width() / 2, v + 0.01, f"{v:.2f}", ha="center", va="bottom", fontsize=7.5,
-                    color="#333")
+            ax.text(
+                b.get_x() + b.get_width() / 2,
+                v + 0.01,
+                f"{v:.2f}",
+                ha="center",
+                va="bottom",
+                fontsize=7.5,
+                color="#333",
+            )
     ax.set_xticks(range(len(cats)), cats)
     ax.set_ylabel(ylabel)
     ax.set_ylim(0, 1.08)
@@ -35,7 +56,12 @@ def grouped(ax, cats, series, ylabel):
 
 fig, ax = plt.subplots(figsize=(7.5, 3.6), dpi=200)
 metrics = [("ndcg10", "nDCG@10"), ("p5", "P@5"), ("mrr10", "MRR@10"), ("recall10", "Recall@10")]
-grouped(ax, [m[1] for m in metrics], {m: [S[m][k] for k, _ in metrics] for m in C}, "Score (test split, 87 ranked queries)")
+grouped(
+    ax,
+    [m[1] for m in metrics],
+    {m: [S[m][k] for k, _ in metrics] for m in C},
+    "Score (test split, 87 ranked queries)",
+)
 ax.legend(frameon=False, ncol=2, fontsize=8, loc="upper left")
 fig.tight_layout()
 fig.savefig(R / "figures/fig_overall_metrics.png")
