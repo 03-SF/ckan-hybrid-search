@@ -1,0 +1,9 @@
+dev ranked queries: 37 dev no-answer: 3
+a=0.001  pc_removed=True  best_th=0.2 dev_ndcg=0.580 dev_noanswer_fp=3/3
+a=0.001  pc_removed=False best_th=0.2 dev_ndcg=0.594 dev_noanswer_fp=3/3
+a=0.01   pc_removed=True  best_th=0.2 dev_ndcg=0.603 dev_noanswer_fp=3/3
+a=0.01   pc_removed=False best_th=0.2 dev_ndcg=0.609 dev_noanswer_fp=3/3
+a=0.03   pc_removed=True  best_th=0.2 dev_ndcg=0.604 dev_noanswer_fp=3/3
+a=0.03   pc_removed=False best_th=0.2 dev_ndcg=0.610 dev_noanswer_fp=3/3
+a=0.1    pc_removed=True  best_th=0.2 dev_ndcg=0.604 dev_noanswer_fp=3/3
+a=0.1    pc_removed=False best_th=0.2 dev_ndcg=0.613 dev_noanswer_fp=3/3

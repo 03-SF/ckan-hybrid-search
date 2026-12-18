@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from hybrid_search.ai.embedding import SpacyVectorEncoder, VectorIndex
+from hybrid_search.ai.embedding import SifVectorEncoder, SpacyVectorEncoder, VectorIndex
 from hybrid_search.ai.factory import build_retriever
 from hybrid_search.ai.interface import SemanticError
 from hybrid_search.data_access.feedback_store import FeedbackStore
@@ -22,6 +22,16 @@ def get_encoder(model_name: str) -> SpacyVectorEncoder:
     return _ENCODERS[model_name]
 
 
+def build_encoder(settings, texts: dict[str, str]):
+    """Return the configured encoder; the SIF encoder is fitted on the catalogue texts."""
+    base = get_encoder(settings.model_name)
+    if settings.encoder == "mean":
+        return base
+    if settings.encoder == "sif":
+        return SifVectorEncoder(base).fit([texts[k] for k in sorted(texts)])
+    raise ValueError(f"unknown encoder {settings.encoder!r}")
+
+
 def embedding_texts(repo: CatalogueRepository) -> dict[str, str]:
     """Only public, active records are embedded (A2 storage rule)."""
     return {r["id"]: build_embedding_text(r) for r in repo.all() if is_visible(r)}
@@ -34,10 +44,11 @@ def build_coordinator(settings, repo=None, retriever=None, store=None):
     store = store if store is not None else FeedbackStore(settings.feedback_db)
     if retriever is None and settings.ai_enabled:
         try:
-            encoder = get_encoder(settings.model_name) if settings.provider != "mock" else None
-            index = VectorIndex.build(embedding_texts(repo), encoder) if encoder else None
+            texts = embedding_texts(repo)
+            encoder = build_encoder(settings, texts) if settings.provider != "mock" else None
+            index = VectorIndex.build(texts, encoder) if encoder else None
             retriever = build_retriever(settings, index, encoder)
-        except (SemanticError, OSError, ImportError) as exc:
+        except (SemanticError, OSError, ImportError, ValueError) as exc:
             logger.info("ai_disabled_at_startup", extra={"fields": {"error": type(exc).__name__}})
             retriever = None
     return HybridSearchCoordinator(settings, repo, lexical, retriever, store, logger)

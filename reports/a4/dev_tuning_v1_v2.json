@@ -1,0 +1,126 @@
+{
+ "mean": [
+  {
+   "threshold": 0.3,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.6148578350371464,
+   "dev_no_answer_with_results": 3
+  },
+  {
+   "threshold": 0.35,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.6148578350371464,
+   "dev_no_answer_with_results": 3
+  },
+  {
+   "threshold": 0.4,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.6148578350371464,
+   "dev_no_answer_with_results": 3
+  },
+  {
+   "threshold": 0.45,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.6148578350371464,
+   "dev_no_answer_with_results": 3
+  },
+  {
+   "threshold": 0.5,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.6124384393354345,
+   "dev_no_answer_with_results": 2
+  },
+  {
+   "threshold": 0.55,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.6092046176221766,
+   "dev_no_answer_with_results": 1
+  },
+  {
+   "threshold": 0.6,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.6058119602903425,
+   "dev_no_answer_with_results": 1
+  },
+  {
+   "threshold": 0.65,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.5952709429223877,
+   "dev_no_answer_with_results": 1
+  },
+  {
+   "threshold": 0.7,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.5857261199196329,
+   "dev_no_answer_with_results": 1
+  },
+  {
+   "threshold": 0.75,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.5005990753617908,
+   "dev_no_answer_with_results": 1
+  }
+ ],
+ "sif": [
+  {
+   "threshold": 0.3,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.562529281516403,
+   "dev_no_answer_with_results": 2
+  },
+  {
+   "threshold": 0.35,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.5463446880182923,
+   "dev_no_answer_with_results": 2
+  },
+  {
+   "threshold": 0.4,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.5286724551907065,
+   "dev_no_answer_with_results": 2
+  },
+  {
+   "threshold": 0.45,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.5123810458917285,
+   "dev_no_answer_with_results": 1
+  },
+  {
+   "threshold": 0.5,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.49099585785755784,
+   "dev_no_answer_with_results": 1
+  },
+  {
+   "threshold": 0.55,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.47178902661462774,
+   "dev_no_answer_with_results": 1
+  },
+  {
+   "threshold": 0.6,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.4620875614748538,
+   "dev_no_answer_with_results": 0
+  },
+  {
+   "threshold": 0.65,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.45567438689250395,
+   "dev_no_answer_with_results": 0
+  },
+  {
+   "threshold": 0.7,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.45200721269274274,
+   "dev_no_answer_with_results": 0
+  },
+  {
+   "threshold": 0.75,
+   "rrf_k": 60,
+   "dev_ndcg10": 0.45200721269274274,
+   "dev_no_answer_with_results": 0
+  }
+ ]
+}

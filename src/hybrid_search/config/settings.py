@@ -31,6 +31,7 @@ class Settings:
     ai_enabled: bool = True
     provider: str = "spacy_local"  # spacy_local | http | mock
     model_name: str = "en_core_web_md"
+    encoder: str = "mean"  # mean (A3 and A4) | sif (A4 attempt 1, rejected)
     remote_url: str = ""
     remote_api_key: str = field(default="", repr=False)
     semantic_deadline_s: float = 1.0  # R6
@@ -56,6 +57,7 @@ class Settings:
             ai_enabled=str(get("AI_ENABLED", "true")).lower() in _TRUE,
             provider=get("PROVIDER", "spacy_local"),
             model_name=get("MODEL_NAME", "en_core_web_md"),
+            encoder=get("ENCODER", "mean"),
             remote_url=get("REMOTE_URL", ""),
             remote_api_key=get("REMOTE_API_KEY", ""),
             semantic_deadline_s=float(get("SEMANTIC_DEADLINE_S", 1.0)),

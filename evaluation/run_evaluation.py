@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT))
 from evaluation.metrics import mrr_at_k, ndcg_at_k, precision_at_k, recall_at_k  # noqa: E402
 from hybrid_search.ai.embedding import VectorIndex  # noqa: E402
 from hybrid_search.ai.local_adapter import LocalEmbeddingRetriever  # noqa: E402
-from hybrid_search.bootstrap import embedding_texts, get_encoder  # noqa: E402
+from hybrid_search.bootstrap import build_encoder, embedding_texts  # noqa: E402
 from hybrid_search.config.settings import Settings  # noqa: E402
 from hybrid_search.data_access.lexical_search import BM25Index, load_synonyms  # noqa: E402
 from hybrid_search.data_access.repository import CatalogueRepository  # noqa: E402
@@ -40,19 +40,21 @@ from hybrid_search.rules.candidate_gate import gate  # noqa: E402
 from hybrid_search.services.coordinator import HybridSearchCoordinator  # noqa: E402
 
 METHODS = ["conventional", "synonym", "embedding", "hybrid"]
+TUNE_THRESHOLDS = (0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75)
 K = 10
 
 
 class Harness:
     def __init__(self, settings: Settings):
         self.s = settings
-        t0 = time.perf_counter()
-        self.encoder = get_encoder(settings.model_name)
-        self.model_load_s = time.perf_counter() - t0
         self.repo = CatalogueRepository.from_json(ROOT / settings.corpus_path)
+        texts = embedding_texts(self.repo)
+        t0 = time.perf_counter()
+        self.encoder = build_encoder(settings, texts)
+        self.model_load_s = time.perf_counter() - t0
         tracemalloc.start()
         t0 = time.perf_counter()
-        self.index = VectorIndex.build(embedding_texts(self.repo), self.encoder)
+        self.index = VectorIndex.build(texts, self.encoder)
         self.index_build_s = time.perf_counter() - t0
         _, self.index_peak_bytes = tracemalloc.get_traced_memory()
         tracemalloc.stop()
@@ -156,7 +158,7 @@ def summarise(rows: list[dict]) -> dict:
 def tune(h: Harness, queries: list[dict]) -> list[dict]:
     dev = [q for q in queries if q["split"] == "dev" and q["group"] != "no_answer"]
     grid = []
-    for th in (0.50, 0.55, 0.60, 0.65, 0.70, 0.75):
+    for th in TUNE_THRESHOLDS:
         for k in (10, 30, 60):
             coord = h.coordinator(th, k)
             nd = mean([ndcg_at_k(h.run("hybrid", q, coord), q["qrels"]) for q in dev])
