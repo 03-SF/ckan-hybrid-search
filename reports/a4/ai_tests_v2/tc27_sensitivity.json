@@ -1,0 +1,95 @@
+{
+ "base": "germs in sea water",
+ "base_top10": [
+  "ds-0019",
+  "ds-0025",
+  "ds-0022",
+  "ds-0024",
+  "ds-0021",
+  "ds-0028",
+  "ds-0020",
+  "ds-0267",
+  "ds-0016",
+  "ds-0041"
+ ],
+ "case": {
+  "query": "GERMS in Sea Water",
+  "jaccard_top10": 1.0,
+  "top10": [
+   "ds-0019",
+   "ds-0025",
+   "ds-0022",
+   "ds-0024",
+   "ds-0021",
+   "ds-0028",
+   "ds-0020",
+   "ds-0267",
+   "ds-0016",
+   "ds-0041"
+  ]
+ },
+ "spacing": {
+  "query": "germs   in sea  water",
+  "jaccard_top10": 1.0,
+  "top10": [
+   "ds-0019",
+   "ds-0025",
+   "ds-0022",
+   "ds-0024",
+   "ds-0021",
+   "ds-0028",
+   "ds-0020",
+   "ds-0267",
+   "ds-0016",
+   "ds-0041"
+  ]
+ },
+ "order": {
+  "query": "sea water germs in",
+  "jaccard_top10": 1.0,
+  "top10": [
+   "ds-0019",
+   "ds-0025",
+   "ds-0022",
+   "ds-0024",
+   "ds-0021",
+   "ds-0028",
+   "ds-0020",
+   "ds-0267",
+   "ds-0016",
+   "ds-0041"
+  ]
+ },
+ "typo": {
+  "query": "germz in sea water",
+  "jaccard_top10": 0.538,
+  "top10": [
+   "ds-0018",
+   "ds-0019",
+   "ds-0024",
+   "ds-0022",
+   "ds-0020",
+   "ds-0025",
+   "ds-0016",
+   "ds-0026",
+   "ds-0015",
+   "ds-0021"
+  ]
+ },
+ "plural": {
+  "query": "germ in sea waters",
+  "jaccard_top10": 1.0,
+  "top10": [
+   "ds-0019",
+   "ds-0025",
+   "ds-0022",
+   "ds-0024",
+   "ds-0021",
+   "ds-0028",
+   "ds-0020",
+   "ds-0267",
+   "ds-0016",
+   "ds-0041"
+  ]
+ }
+}

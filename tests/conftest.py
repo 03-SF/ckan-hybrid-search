@@ -65,8 +65,7 @@ def settings(tmp_path):
         feedback_db=":memory:",
         hmac_secret="test-secret",
         semantic_deadline_s=0.5,
-        confidence_threshold=0.55,
-    )
+    )  # A4: threshold no longer pinned to 0.55; each version uses its own default
 
 
 @pytest.fixture
@@ -122,8 +121,8 @@ def full_index(encoder, full_repo):
 
 @pytest.fixture
 def real_coord(encoder, full_index, full_repo, settings, store):
-    from hybrid_search.ai.local_adapter import LocalEmbeddingRetriever
+    from hybrid_search.ai.factory import build_retriever
 
-    retr = LocalEmbeddingRetriever(encoder, full_index)
+    retr = build_retriever(settings, full_index, encoder)  # A4: the configured module (V2)
     logger = get_logger(settings.log_path, name=f"real-{id(settings)}")
     return HybridSearchCoordinator(settings, full_repo, BM25Index(full_repo.all()), retr, store, logger)

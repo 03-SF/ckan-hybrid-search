@@ -8,13 +8,14 @@ from tests.conftest import read_log
 
 
 def test_tc16_ai_result_stored_with_metadata(make_coord, store, settings):
-    coord = make_coord(MockRetriever([("ds-b", 0.9), ("ds-c", 0.50)], model_version="mock-7"))
+    low = round(settings.confidence_threshold - 0.05, 2)  # A4: relative to the threshold
+    coord = make_coord(MockRetriever([("ds-b", 0.9), ("ds-c", low)], model_version="mock-7"))
     resp = coord.search({"q": "enterococci"})
     ev = [e for e in store.events() if e["request_id"] == resp.request_id][0]
     assert ev["model_version"] == "mock-7" and ev["created_at"] and ev["query_hmac"]
     rq = store.pending_reviews()[0]
     assert rq["request_id"] == resp.request_id and rq["package_id"] == "ds-c"
-    assert rq["similarity"] == 0.50 and rq["model_version"] == "mock-7" and rq["created_at"]
+    assert rq["similarity"] == low and rq["model_version"] == "mock-7" and rq["created_at"]
     entry = [e for e in read_log(settings.log_path) if e.get("request_id") == resp.request_id][0]
     assert entry["output_ids"] == [i.package_id for i in resp.results] and entry["confidence"] == 0.9
 
@@ -33,8 +34,9 @@ def test_tc17_logging_complete_and_safe(make_coord, settings):
     assert "test-secret" not in raw
 
 
-def test_tc18_review_decisions_saved_as_feedback(make_coord, store):
-    coord = make_coord(MockRetriever([("ds-c", 0.40), ("ds-f", 0.41)]))
+def test_tc18_review_decisions_saved_as_feedback(make_coord, store, settings):
+    th = settings.confidence_threshold  # A4: relative to the threshold
+    coord = make_coord(MockRetriever([("ds-c", th - 0.15), ("ds-f", th - 0.14)]))
     coord.search({"q": "enterococci"})
     a, b = store.pending_reviews()[:2]
     store.decide_review(a["id"], "accepted", "rev-01", 2)

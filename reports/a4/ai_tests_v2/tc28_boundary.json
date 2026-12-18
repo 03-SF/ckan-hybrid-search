@@ -1,0 +1,37 @@
+{
+ "one_char": {
+  "mode_used": "conventional",
+  "fallback_reason": "no_vector",
+  "n_results": 10,
+  "n_review": 0,
+  "confidence": null
+ },
+ "long_500": {
+  "mode_used": "hybrid",
+  "fallback_reason": null,
+  "n_results": 10,
+  "n_review": 5,
+  "confidence": 0.8323925137519836
+ },
+ "rare_concept": {
+  "mode_used": "hybrid",
+  "fallback_reason": null,
+  "n_results": 10,
+  "n_review": 5,
+  "confidence": 0.8945785164833069
+ },
+ "unusual": {
+  "mode_used": "hybrid",
+  "fallback_reason": null,
+  "n_results": 10,
+  "n_review": 2,
+  "confidence": 0.852769136428833
+ },
+ "non_english": {
+  "mode_used": "hybrid",
+  "fallback_reason": null,
+  "n_results": 10,
+  "n_review": 5,
+  "confidence": 0.9174086451530457
+ }
+}

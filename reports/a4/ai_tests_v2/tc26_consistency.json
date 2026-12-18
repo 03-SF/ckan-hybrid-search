@@ -1,0 +1,14 @@
+{
+ "is it safe to swim at the beach": {
+  "runs": 10,
+  "distinct_outputs": 1
+ },
+ "salty soil on farms": {
+  "runs": 10,
+  "distinct_outputs": 1
+ },
+ "hottest suburbs on summer days": {
+  "runs": 10,
+  "distinct_outputs": 1
+ }
+}

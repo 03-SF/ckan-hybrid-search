@@ -1,0 +1,18 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tests/a4/test_tc40_calibrated_retriever.py::test_tc41_invalid_input
+  /usr/local/lib/python3.13/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+    from click.parser import split_arg_string
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc40_boundary_zero_spread_and_threshold
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc41_invalid_input
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc42_malformed_ai_output_stale_index_id
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc47_one_corrupted_vector_does_not_disable_all_queries
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc43_ai_timeout_uses_fallback
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc44_scores_in_range_and_ranking_same_as_v1
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc45_rollback_to_v1_by_configuration
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc46_empty_index_returns_empty_result
+8 passed, 1 warning in 2.12s

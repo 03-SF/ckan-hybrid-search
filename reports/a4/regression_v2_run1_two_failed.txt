@@ -1,0 +1,167 @@
+..............................F.F....................................... [ 86%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+___________________ test_tc16_ai_result_stored_with_metadata ___________________
+
+make_coord = <function make_coord.<locals>._make at 0x7f31847d44a0>
+store = <hybrid_search.data_access.feedback_store.FeedbackStore object at 0x7f31847ebe30>
+settings = Settings(ai_enabled=True, provider='spacy_local', model_name='en_core_web_md', encoder='mean', calibration='zscore', c...yms.json', feedback_db=':memory:', log_path='/tmp/pytest-of-root/pytest-21/test_tc16_ai_result_stored_wit0/search.log')
+
+    def test_tc16_ai_result_stored_with_metadata(make_coord, store, settings):
+        coord = make_coord(MockRetriever([("ds-b", 0.9), ("ds-c", 0.50)], model_version="mock-7"))
+        resp = coord.search({"q": "enterococci"})
+        ev = [e for e in store.events() if e["request_id"] == resp.request_id][0]
+        assert ev["model_version"] == "mock-7" and ev["created_at"] and ev["query_hmac"]
+>       rq = store.pending_reviews()[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/integration/test_group_d_integration.py:15: IndexError
+_________________ test_tc18_review_decisions_saved_as_feedback _________________
+
+make_coord = <function make_coord.<locals>._make at 0x7f31847d5f80>
+store = <hybrid_search.data_access.feedback_store.FeedbackStore object at 0x7f318452c5f0>
+
+    def test_tc18_review_decisions_saved_as_feedback(make_coord, store):
+        coord = make_coord(MockRetriever([("ds-c", 0.40), ("ds-f", 0.41)]))
+        coord.search({"q": "enterococci"})
+>       a, b = store.pending_reviews()[:2]
+        ^^^^
+E       ValueError: not enough values to unpack (expected 2, got 0)
+
+tests/integration/test_group_d_integration.py:39: ValueError
+=============================== warnings summary ===============================
+tests/ai/test_group_f_ai_behaviour.py::test_tc26_consistency_across_repeated_runs
+  /usr/local/lib/python3.13/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+    from click.parser import split_arg_string
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+__________________ test_tc26_consistency_across_repeated_runs __________________
+------------------------------ Captured log call -------------------------------
+____________________ test_tc27_sensitivity_to_small_changes ____________________
+------------------------------ Captured log call -------------------------------
+______________________ test_tc28_boundary_and_rare_inputs ______________________
+------------------------------ Captured log call -------------------------------
+__________________________ test_tc30_not_enough_data ___________________________
+------------------------------ Captured log call -------------------------------
+______________________ test_tc25_invalid_api_credentials _______________________
+----------------------------- Captured stderr call -----------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59926)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 451, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 439, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/claude/ckan-hybrid-search/scripts/fake_embedding_server.py", line 45, in do_POST
+    return self._send(200, json.dumps(body).encode())
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/ckan-hybrid-search/scripts/fake_embedding_server.py", line 27, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+________________________ test_tc31_response_time_target ________________________
+------------------------------ Captured log call -------------------------------
+__________________________ test_tc32_concurrent_users __________________________
+------------------------------ Captured log call -------------------------------
+=========================== short test summary info ============================
+PASSED tests/ai/test_group_f_ai_behaviour.py::test_tc26_consistency_across_repeated_runs
+PASSED tests/ai/test_group_f_ai_behaviour.py::test_tc27_sensitivity_to_small_changes
+PASSED tests/ai/test_group_f_ai_behaviour.py::test_tc28_boundary_and_rare_inputs
+PASSED tests/ai/test_group_f_ai_behaviour.py::test_tc29_confidence_exactly_at_threshold
+PASSED tests/ai/test_group_f_ai_behaviour.py::test_tc30_not_enough_data
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc20_model_api_unavailable
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc21_latency_exceeds_limit
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc22_partial_input_bypassing_form_rejected[partial0]
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc22_partial_input_bypassing_form_rejected[partial1]
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc22_partial_input_bypassing_form_rejected[partial2]
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc22_partial_input_bypassing_form_rejected[partial3]
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc23_output_violates_business_rule[cands0-rejected:similarity_out_of_range]
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc23_output_violates_business_rule[cands1-rejected:duplicate_dataset_id]
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc23_output_violates_business_rule[cands2-rejected:unknown_dataset_id]
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc23_wrong_model_version_blocked
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc24_sensitive_data_masked_before_ai_call
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc24_maintainer_contact_never_embedded
+PASSED tests/failure/test_group_e_failure_injection.py::test_tc25_invalid_api_credentials
+PASSED tests/integration/test_group_c_adapter.py::test_tc09_adapter_returns_standard_result
+PASSED tests/integration/test_group_c_adapter.py::test_tc10_provider_swapped_by_configuration_only
+PASSED tests/integration/test_group_c_adapter.py::test_tc11_malformed_model_response_handled[0]
+PASSED tests/integration/test_group_c_adapter.py::test_tc11_malformed_model_response_handled[not a result]
+PASSED tests/integration/test_group_c_adapter.py::test_tc11_malformed_model_response_handled[bad2]
+PASSED tests/integration/test_group_c_adapter.py::test_tc11_malformed_model_response_handled[bad3]
+PASSED tests/integration/test_group_c_adapter.py::test_tc11_http_invalid_json_handled[malformed]
+PASSED tests/integration/test_group_c_adapter.py::test_tc11_http_invalid_json_handled[json_list]
+PASSED tests/integration/test_group_c_adapter.py::test_tc12_high_confidence_semantic_only_accepted
+PASSED tests/integration/test_group_c_adapter.py::test_tc13_low_confidence_goes_to_review
+PASSED tests/integration/test_group_c_adapter.py::test_tc14_timeout_triggers_fallback
+PASSED tests/integration/test_group_c_adapter.py::test_incompatible_index_detected
+PASSED tests/integration/test_group_d_integration.py::test_tc17_logging_complete_and_safe
+PASSED tests/integration/test_group_d_integration.py::test_tc19_existing_records_unchanged
+PASSED tests/integration/test_group_i_evaluation.py::test_tc38_and_tc39_baseline_and_ai_same_test_set_reproducible
+PASSED tests/nonfunctional/test_group_g_nonfunctional.py::test_tc31_response_time_target
+PASSED tests/nonfunctional/test_group_g_nonfunctional.py::test_tc32_concurrent_users
+PASSED tests/nonfunctional/test_group_g_nonfunctional.py::test_tc33_no_secrets_in_repository
+PASSED tests/nonfunctional/test_group_g_nonfunctional.py::test_tc34_access_control
+PASSED tests/system/test_cli_system.py::test_cli_hybrid_end_to_end
+PASSED tests/system/test_cli_system.py::test_cli_ai_disabled_and_invalid_input
+PASSED tests/system/test_cli_system.py::test_cli_mock_provider_by_configuration
+PASSED tests/system/test_ui_system.py::test_tc15_complete_operation_through_ui
+PASSED tests/system/test_ui_system.py::test_tc35_ai_and_rule_results_labelled
+PASSED tests/system/test_ui_system.py::test_tc36_fallback_state_shown
+PASSED tests/system/test_ui_system.py::test_tc37_accept_edit_reject_regenerate
+PASSED tests/system/test_ui_system.py::test_invalid_input_shows_message
+PASSED tests/system/test_ui_system.py::test_total_outage_shows_unavailable
+PASSED tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[1-1]
+PASSED tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[2-2]
+PASSED tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[3-2]
+PASSED tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[5-4]
+PASSED tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[6-4]
+PASSED tests/unit/test_data_access_and_config.py::test_ckan_minimum_should_match[10-8]
+PASSED tests/unit/test_data_access_and_config.py::test_bm25_stemming_title_boost_and_mm
+PASSED tests/unit/test_data_access_and_config.py::test_synonym_expansion_matches_like_solr_synonym_filter
+PASSED tests/unit/test_data_access_and_config.py::test_identifier_query_matches_name_field
+PASSED tests/unit/test_data_access_and_config.py::test_settings_from_env_and_secret_not_in_repr
+PASSED tests/unit/test_data_access_and_config.py::test_repository_returns_copies
+PASSED tests/unit/test_group_a_validation.py::test_tc01_valid_input_accepted
+PASSED tests/unit/test_group_a_validation.py::test_tc02_missing_required_field_rejected_and_ai_not_called
+PASSED tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad0]
+PASSED tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad1]
+PASSED tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad2]
+PASSED tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad3]
+PASSED tests/unit/test_group_a_validation.py::test_tc03_wrong_data_type_rejected[bad4]
+PASSED tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[0-False]
+PASSED tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[1-True]
+PASSED tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[50-True]
+PASSED tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[51-False]
+PASSED tests/unit/test_group_a_validation.py::test_tc04_page_range_boundaries[-3-False]
+PASSED tests/unit/test_group_a_validation.py::test_tc04_query_length_boundary
+PASSED tests/unit/test_group_a_validation.py::test_tc05_unsafe_input_rejected[<script>alert(1)</script>]
+PASSED tests/unit/test_group_a_validation.py::test_tc05_unsafe_input_rejected[water javascript:alert(1)]
+PASSED tests/unit/test_group_a_validation.py::test_tc05_unsafe_input_rejected[<img src=x onerror=alert(1)>]
+PASSED tests/unit/test_group_a_validation.py::test_tc05_markup_and_control_chars_cleaned
+PASSED tests/unit/test_group_a_validation.py::test_blank_hybrid_query_rejected_but_conventional_browse_allowed
+PASSED tests/unit/test_group_a_validation.py::test_unknown_mode_and_filter_rejected
+PASSED tests/unit/test_group_b_rules.py::test_tc06_rules_same_output_for_same_input
+PASSED tests/unit/test_group_b_rules.py::test_rrf_tie_break_by_id
+PASSED tests/unit/test_group_b_rules.py::test_gate_drops_private_deleted_missing_and_filtered
+PASSED tests/unit/test_group_b_rules.py::test_tc07_ai_output_breaking_business_rule_is_blocked
+PASSED tests/unit/test_group_b_rules.py::test_tc08_core_workflow_runs_with_ai_flag_off
+FAILED tests/integration/test_group_d_integration.py::test_tc16_ai_result_stored_with_metadata
+FAILED tests/integration/test_group_d_integration.py::test_tc18_review_decisions_saved_as_feedback
+2 failed, 81 passed, 1 warning in 20.63s

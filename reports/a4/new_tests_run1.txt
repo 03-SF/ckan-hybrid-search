@@ -1,0 +1,34 @@
+...F....                                                                 [100%]
+=================================== FAILURES ===================================
+_________ test_tc47_one_corrupted_vector_does_not_disable_all_queries __________
+
+    def test_tc47_one_corrupted_vector_does_not_disable_all_queries():
+        # A4 defect D-05: one NaN row made mean/std NaN, so EVERY score became NaN
+        idx = stub_index(
+            [[1, 0, 0], [np.nan, 0, 0], [0, 1, 0], [0.7, 0.7, 0]],
+            ids=["ds-0001", "ds-0002", "ds-0003", "ds-0004"],
+        )
+        res = CalibratedEmbeddingRetriever(FixedEncoder([1, 0, 0]), idx).retrieve("water", 10)
+>       assert res.candidates and all(np.isfinite(c.similarity) for c in res.candidates)
+E       AssertionError: assert ((SemanticCandidate(package_id='ds-0001', similarity=nan), SemanticCandidate(package_id='ds-0002', similarity=nan), SemanticCandidate(package_id='ds-0003', similarity=nan), SemanticCandidate(package_id='ds-0004', similarity=nan)) and False)
+E        +  where (SemanticCandidate(package_id='ds-0001', similarity=nan), SemanticCandidate(package_id='ds-0002', similarity=nan), SemanticCandidate(package_id='ds-0003', similarity=nan), SemanticCandidate(package_id='ds-0004', similarity=nan)) = SemanticResult(candidates=(SemanticCandidate(package_id='ds-0001', similarity=nan), SemanticCandidate(package_id='ds-0...88079071}, 'z': {'ds-0001': nan, 'ds-0002': nan, 'ds-0003': nan, 'ds-0004': nan}, 'query_mean': nan, 'query_std': nan}).candidates
+E        +  and   False = all(<generator object test_tc47_one_corrupted_vector_does_not_disable_all_queries.<locals>.<genexpr> at 0x7f6d6b0206c0>)
+
+tests/a4/test_tc40_calibrated_retriever.py:80: AssertionError
+=============================== warnings summary ===============================
+tests/a4/test_tc40_calibrated_retriever.py::test_tc41_invalid_input
+  /usr/local/lib/python3.13/site-packages/spacy/cli/_util.py:23: DeprecationWarning: Importing 'parser.split_arg_string' is deprecated, it will only be available in 'shell_completion' in Click 9.0.
+    from click.parser import split_arg_string
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc40_boundary_zero_spread_and_threshold
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc41_invalid_input
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc42_malformed_ai_output_stale_index_id
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc43_ai_timeout_uses_fallback
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc44_scores_in_range_and_ranking_same_as_v1
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc45_rollback_to_v1_by_configuration
+PASSED tests/a4/test_tc40_calibrated_retriever.py::test_tc46_empty_index_returns_empty_result
+FAILED tests/a4/test_tc40_calibrated_retriever.py::test_tc47_one_corrupted_vector_does_not_disable_all_queries
+1 failed, 7 passed, 1 warning in 2.13s
