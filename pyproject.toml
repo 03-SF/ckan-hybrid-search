@@ -31,6 +31,7 @@ ignore = ["UP007"]
 [tool.ruff.lint.per-file-ignores]
 # data tables of the generator: long literal lines are clearer unwrapped
 "data/generate_corpus.py" = ["E501", "C901"]
+"data/a4_make_test_set.py" = ["E501"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
