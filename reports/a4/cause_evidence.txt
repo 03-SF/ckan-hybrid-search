@@ -1,0 +1,54 @@
+
+A4-R04 'smell complaints'  query mean cos=0.347 std=0.079  keyword hits=0
+   tokens with vectors: ['smell', 'complaint']
+   ds-0271 odour          raw_cos=0.537 z=2.41 V2score=0.835 label=2 | Odour complaint records by premises - Port Phillip Bay 2018-
+   ds-0294 distractor     raw_cos=0.497 z=1.90 V2score=0.740 label=0 | Parking infringement notices - Westernport
+   ds-0100 bushfire       raw_cos=0.495 z=1.88 V2score=0.736 label=0 | Planned burn and wildfire extent records - Loddon 1995-2020
+   ds-0112 bushfire       raw_cos=0.486 z=1.77 V2score=0.709 label=0 | Planned burn and wildfire extent records - Mallee 1997-2015
+   first label-2 record at semantic rank 1: raw_cos=0.537 V2score=0.835
+
+A4-D02 'green energy'  query mean cos=0.460 std=0.096  keyword hits=0
+   tokens with vectors: ['green', 'energy']
+   ds-0242 energy         raw_cos=0.734 z=2.86 V2score=0.892 label=2 | Electricity consumption by sector - Loddon 2004-2020
+   ds-0245 energy         raw_cos=0.726 z=2.78 V2score=0.883 label=2 | Electricity consumption by sector - Greater Melbourne 2016-2
+   ds-0239 energy         raw_cos=0.706 z=2.56 V2score=0.857 label=2 | Electricity consumption by sector - Mallee 2004-2006
+   ds-0240 energy         raw_cos=0.706 z=2.56 V2score=0.857 label=2 | Building energy use intensity - Goulburn 1995-1999
+   first label-2 record at semantic rank 1: raw_cos=0.734 V2score=0.892
+
+A4-D03 'house prices in melbourne'  query mean cos=0.462 std=0.091  keyword hits=0
+   tokens with vectors: ['house', 'price', 'melbourne']
+   ds-0299 distractor     raw_cos=0.710 z=2.73 V2score=0.877 label=0 | Business register counts - Port Phillip Bay
+   ds-0300 distractor     raw_cos=0.686 z=2.46 V2score=0.842 label=0 | Business register counts - Greater Melbourne
+   ds-0031 groundwater    raw_cos=0.677 z=2.36 V2score=0.828 label=0 | State observation bore network hydrographs - Port Phillip Ba
+   ds-0291 distractor     raw_cos=0.661 z=2.19 V2score=0.798 label=0 | Sporting facility bookings - Wimmera
+
+A4-D05 'fish stock surveys'  query mean cos=0.501 std=0.073  keyword hits=0
+   tokens with vectors: ['fish', 'stock', 'survey']
+   ds-0211 wetlands       raw_cos=0.674 z=2.37 V2score=0.829 label=0 | Wetland inventory and Ramsar site boundaries - Mallee 2000-2
+   ds-0220 wetlands       raw_cos=0.667 z=2.27 V2score=0.813 label=0 | Wetland inventory and Ramsar site boundaries - Gippsland 200
+   ds-0214 wetlands       raw_cos=0.657 z=2.14 V2score=0.789 label=0 | Wetland inventory and Ramsar site boundaries - Port Phillip 
+   ds-0217 wetlands       raw_cos=0.649 z=2.02 V2score=0.766 label=0 | Wetland inventory and Ramsar site boundaries - Wimmera 2004-
+
+A4-C03 'beach bacteria tests'  query mean cos=0.465 std=0.064  keyword hits=0
+   tokens with vectors: ['beach', 'bacteria', 'test']
+   ds-0267 pollen         raw_cos=0.658 z=3.00 V2score=0.905 label=0 | Airborne pollen and spore counts - Port Phillip Bay 2011-201
+   ds-0269 pollen         raw_cos=0.641 z=2.73 V2score=0.878 label=0 | Airborne pollen and spore counts - Greater Melbourne 2014-20
+   ds-0031 groundwater    raw_cos=0.600 z=2.10 V2score=0.781 label=0 | State observation bore network hydrographs - Port Phillip Ba
+   ds-0280 distractor     raw_cos=0.585 z=1.87 V2score=0.733 label=0 | School enrolment figures - Port Phillip Bay
+   first label-2 record at semantic rank 8: raw_cos=0.573 V2score=0.683
+
+A4-D01 'port phillip bay swimming'  query mean cos=0.305 std=0.087  keyword hits=33
+   tokens with vectors: ['port', 'phillip', 'bay', 'swimming']
+   ds-0031 groundwater    raw_cos=0.683 z=4.36 V2score=0.975 label=0 | State observation bore network hydrographs - Port Phillip Ba
+   ds-0291 distractor     raw_cos=0.650 z=3.98 V2score=0.963 label=0 | Sporting facility bookings - Wimmera
+   ds-0292 distractor     raw_cos=0.650 z=3.98 V2score=0.963 label=0 | Sporting facility bookings - Loddon
+   ds-0129 species        raw_cos=0.630 z=3.75 V2score=0.954 label=0 | Listed threatened taxa sightings - Port Phillip Bay 2001-200
+   first label-2 record at semantic rank 17: raw_cos=0.451 V2score=0.687
+
+A4-C12 'salt in farm soil'  query mean cos=0.448 std=0.094  keyword hits=0
+   tokens with vectors: ['salt', 'farm', 'soil']
+   ds-0115 vegetation     raw_cos=0.696 z=2.65 V2score=0.868 label=0 | Vegetation condition and extent modelling - Greater Melbourn
+   ds-0118 vegetation     raw_cos=0.690 z=2.59 V2score=0.861 label=0 | Vegetation condition and extent modelling - Barwon 2003-2013
+   ds-0122 vegetation     raw_cos=0.689 z=2.58 V2score=0.859 label=0 | Native vegetation extent and Ecological Vegetation Classes -
+   ds-0116 vegetation     raw_cos=0.686 z=2.55 V2score=0.855 label=0 | Native vegetation extent and Ecological Vegetation Classes -
+   first label-2 record at semantic rank 11: raw_cos=0.659 V2score=0.810

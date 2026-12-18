@@ -1,4 +1,4 @@
-# CKAN hybrid dataset search: Assignment 3 prototype
+# CKAN hybrid dataset search: Assignments 3 and 4 prototype
 
 CSE325 Software Construction and Development, Assignment 3.
 Group: Sumrun Fatima (FA23-BSE-091) and Sidra Zubair (FA23-BSE-102), BSE-7B.
@@ -102,3 +102,22 @@ submission. The brief requires both members to appear in the commit history.
 spaCy and en_core_web_md (MIT), NLTK Snowball stemmer (Apache 2.0), NumPy (BSD), Flask
 (BSD), pytest, pytest-cov, ruff, radon. The CKAN search defaults were taken from CKAN 2.12.1
 `ckan/lib/search/query.py` and `ckan/config/solr/schema.xml` (AGPL; read for reference only, not copied).
+
+## Assignment 4: V0 / V1 / V2 comparison
+
+Tags: `a3-final` (V1, the Assignment 3 submission) and `a4-final` (V2).
+V2 changes the semantic module: `ai/calibrated_adapter.py` scores each record by how far it
+stands out from the query's own similarity distribution (tanh(z/2), threshold 0.40).
+Switch back to V1 behaviour with `HYBRID_CALIBRATION=none HYBRID_CONFIDENCE_THRESHOLD=0.55`.
+
+```bash
+python data/a4_make_test_set.py                     # 30 new cases -> data/a4_test_set.json
+git worktree add ../a3-final a3-final               # V0 and V1 code exactly as submitted
+python evaluation/a4_compare.py --a3 ../a3-final --runs 3
+#   -> reports/a4/results.csv (case, version, run, output, pass, P@5, fallback, response time)
+#   -> reports/a4/summary.json
+pytest -v                                           # 91 tests: A3 suite + TC-40..TC-47 (tests/a4)
+```
+
+Pass rule and acceptance criteria (written before the runs): `docs/a4/evaluation_plan.md`.
+Prompts and unedited tool outputs: `docs/a4/prompt.md`, `raw_output.py`, `prompt2.md`, `raw_output2.py`.

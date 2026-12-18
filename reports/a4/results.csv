@@ -1,0 +1,211 @@
+case_id,category,query,version,run,output,n_results_top5,pass,p_at_5,fallback,fallback_reason,mode_used,response_ms
+A4-C01,common,smoke pollution readings,V0,1,ds-0002,1,1,0.2,0,,conventional,1.907
+A4-C02,common,particle levels in the air,V0,1,,0,0,0.0,0,,conventional,2.162
+A4-C03,common,beach bacteria tests,V0,1,,0,0,0.0,0,,conventional,1.564
+A4-C04,common,bore hole water depth,V0,1,ds-0029 ds-0035 ds-0038 ds-0041 ds-0032,5,1,1.0,0,,conventional,2.123
+A4-C05,common,river discharge measurements,V0,1,ds-0052 ds-0151 ds-0148 ds-0142 ds-0154,5,1,0.2,0,,conventional,1.835
+A4-C06,common,traffic noise decibels,V0,1,ds-0061 ds-0064 ds-0070 ds-0067 ds-0058,5,1,1.0,0,,conventional,1.607
+A4-C07,common,council rubbish collection tonnes,V0,1,ds-0074,1,1,0.2,0,,conventional,1.882
+A4-C08,common,carbon dioxide emissions by industry,V0,1,ds-0095 ds-0098 ds-0097 ds-0090 ds-0093,5,1,1.0,0,,conventional,2.129
+A4-C09,common,wildfire burnt areas,V0,1,ds-0099 ds-0111 ds-0102 ds-0105 ds-0108,5,1,1.0,0,,conventional,1.912
+A4-C10,common,native plants map,V0,1,ds-0114 ds-0123 ds-0120 ds-0126,4,1,0.8,0,,conventional,1.733
+A4-C11,common,endangered species records,V0,1,ds-0137 ds-0131 ds-0127 ds-0130 ds-0134,5,1,1.0,0,,conventional,1.905
+A4-C12,common,salt in farm soil,V0,1,,0,0,0.0,0,,conventional,1.873
+A4-C13,common,daily rain totals,V0,1,ds-0156 ds-0159 ds-0168 ds-0166 ds-0157,5,1,1.0,0,,conventional,1.8
+A4-C14,common,street tree shade cover,V0,1,ds-0259 ds-0256 ds-0265 ds-0253 ds-0254,5,1,1.0,0,,conventional,2.139
+A4-C15,common,electricity use statistics,V0,1,ds-0244 ds-0247 ds-0240 ds-0249 ds-0252,5,1,1.0,0,,conventional,1.936
+A4-R01,rare,airborne grass pollen,V0,1,ds-0268 ds-0269 ds-0267,3,1,0.6,0,,conventional,1.638
+A4-R02,rare,allergy season counts,V0,1,ds-0269 ds-0267 ds-0268 ds-0020 ds-0019,5,1,0.6,0,,conventional,1.714
+A4-R03,rare,foul odours from industrial premises,V0,1,,0,0,0.0,0,,conventional,2.117
+A4-R04,rare,smell complaints,V0,1,,0,0,0.0,0,,conventional,1.81
+A4-R05,rare,plastic particles in estuary mud,V0,1,,0,0,0.0,0,,conventional,2.221
+A4-R06,rare,litter caught in stormwater traps,V0,1,,0,0,0.0,0,,conventional,2.061
+A4-R07,rare,ramsar listed wetlands,V0,1,ds-0220 ds-0214 ds-0211 ds-0217 ds-0213,5,1,1.0,0,,conventional,1.859
+A4-R08,rare,pfas contaminated sites,V0,1,ds-0227 ds-0236 ds-0230 ds-0233 ds-0229,5,1,1.0,0,,conventional,1.831
+A4-R09,rare,toxic algae in drinking water reservoirs,V0,1,ds-0202 ds-0205 ds-0200,3,1,0.6,0,,conventional,2.597
+A4-R10,rare,shoreline retreat measurements,V0,1,,0,0,0.0,0,,conventional,2.041
+A4-D01,difficult,port phillip bay swimming,V0,1,ds-0295 ds-0280 ds-0297 ds-0299 ds-0216,5,0,0.0,0,,conventional,2.523
+A4-D02,difficult,green energy,V0,1,,0,0,0.0,0,,conventional,1.315
+A4-D03,difficult,house prices in melbourne,V0,1,,0,1,0.0,0,,conventional,1.792
+A4-D04,difficult,volcanic ash fallout,V0,1,,0,1,0.0,0,,conventional,1.508
+A4-D05,difficult,fish stock surveys,V0,1,,0,1,0.0,0,,conventional,1.532
+A4-C01,common,smoke pollution readings,V1,1,ds-0002 ds-0271 ds-0270 ds-0272 ds-0078,5,1,0.2,0,,hybrid,2.875
+A4-C02,common,particle levels in the air,V1,1,ds-0062 ds-0065 ds-0058 ds-0059 ds-0014,5,1,0.2,0,,hybrid,3.365
+A4-C03,common,beach bacteria tests,V1,1,ds-0267 ds-0269 ds-0031 ds-0280 ds-0032,5,0,0.0,0,,hybrid,4.425
+A4-C04,common,bore hole water depth,V1,1,ds-0032 ds-0041 ds-0029 ds-0035 ds-0038,5,1,1.0,0,,hybrid,4.723
+A4-C05,common,river discharge measurements,V1,1,ds-0048 ds-0052 ds-0053 ds-0151 ds-0050,5,1,0.8,0,,hybrid,2.698
+A4-C06,common,traffic noise decibels,V1,1,ds-0061 ds-0064 ds-0070 ds-0058 ds-0067,5,1,1.0,0,,hybrid,4.285
+A4-C07,common,council rubbish collection tonnes,V1,1,ds-0074 ds-0139 ds-0271 ds-0133 ds-0100,5,1,0.2,0,,hybrid,5.012
+A4-C08,common,carbon dioxide emissions by industry,V1,1,ds-0090 ds-0097 ds-0095 ds-0093 ds-0098,5,1,1.0,0,,hybrid,3.449
+A4-C09,common,wildfire burnt areas,V1,1,ds-0102 ds-0112 ds-0111 ds-0104 ds-0100,5,1,1.0,0,,hybrid,2.769
+A4-C10,common,native plants map,V1,1,ds-0120 ds-0114 ds-0123 ds-0126 ds-0122,5,1,1.0,0,,hybrid,4.69
+A4-C11,common,endangered species records,V1,1,ds-0137 ds-0131 ds-0127 ds-0134 ds-0133,5,1,1.0,0,,hybrid,4.665
+A4-C12,common,salt in farm soil,V1,1,ds-0115 ds-0118 ds-0122 ds-0116 ds-0119,5,0,0.0,0,,hybrid,4.759
+A4-C13,common,daily rain totals,V1,1,ds-0156 ds-0155 ds-0159 ds-0166 ds-0161,5,1,1.0,0,,hybrid,2.739
+A4-C14,common,street tree shade cover,V1,1,ds-0259 ds-0256 ds-0266 ds-0265 ds-0253,5,1,1.0,0,,hybrid,5.032
+A4-C15,common,electricity use statistics,V1,1,ds-0249 ds-0244 ds-0252 ds-0247 ds-0240,5,1,1.0,0,,hybrid,2.864
+A4-R01,rare,airborne grass pollen,V1,1,ds-0268 ds-0267 ds-0269 ds-0115 ds-0148,5,1,0.6,0,,hybrid,4.276
+A4-R02,rare,allergy season counts,V1,1,ds-0269 ds-0107 ds-0104 ds-0267 ds-0112,5,1,0.4,0,,hybrid,4.611
+A4-R03,rare,foul odours from industrial premises,V1,1,ds-0271 ds-0011 ds-0006 ds-0003 ds-0012,5,1,0.2,0,,hybrid,3.152
+A4-R04,rare,smell complaints,V1,1,,0,0,0.0,0,,hybrid,3.903
+A4-R05,rare,plastic particles in estuary mud,V1,1,ds-0274 ds-0273 ds-0189 ds-0183 ds-0148,5,1,0.4,0,,hybrid,3.308
+A4-R06,rare,litter caught in stormwater traps,V1,1,ds-0295 ds-0296 ds-0109 ds-0099 ds-0100,5,0,0.0,0,,hybrid,5.173
+A4-R07,rare,ramsar listed wetlands,V1,1,ds-0222 ds-0213 ds-0219 ds-0220 ds-0214,5,1,1.0,0,,hybrid,4.693
+A4-R08,rare,pfas contaminated sites,V1,1,ds-0233 ds-0230 ds-0227 ds-0236 ds-0238,5,1,1.0,0,,hybrid,4.581
+A4-R09,rare,toxic algae in drinking water reservoirs,V1,1,ds-0202 ds-0200 ds-0205 ds-0274 ds-0273,5,1,0.6,0,,hybrid,3.382
+A4-R10,rare,shoreline retreat measurements,V1,1,ds-0213 ds-0220 ds-0219 ds-0224 ds-0214,5,0,1.0,0,,hybrid,2.626
+A4-D01,difficult,port phillip bay swimming,V1,1,ds-0129 ds-0031 ds-0295 ds-0280 ds-0105,5,0,0.0,0,,hybrid,4.989
+A4-D02,difficult,green energy,V1,1,ds-0242 ds-0245 ds-0239 ds-0240 ds-0246,5,1,1.0,0,,hybrid,4.131
+A4-D03,difficult,house prices in melbourne,V1,1,ds-0299 ds-0300 ds-0031 ds-0291 ds-0292,5,0,0.0,0,,hybrid,4.64
+A4-D04,difficult,volcanic ash fallout,V1,1,ds-0009 ds-0029 ds-0035 ds-0039 ds-0041,5,0,0.0,0,,hybrid,4.428
+A4-D05,difficult,fish stock surveys,V1,1,ds-0211 ds-0220 ds-0214 ds-0217 ds-0219,5,0,0.0,0,,hybrid,2.565
+A4-C01,common,smoke pollution readings,V1,2,ds-0002 ds-0271 ds-0270 ds-0272 ds-0078,5,1,0.2,0,,hybrid,2.527
+A4-C02,common,particle levels in the air,V1,2,ds-0062 ds-0065 ds-0058 ds-0059 ds-0014,5,1,0.2,0,,hybrid,3.035
+A4-C03,common,beach bacteria tests,V1,2,ds-0267 ds-0269 ds-0031 ds-0280 ds-0032,5,0,0.0,0,,hybrid,4.288
+A4-C04,common,bore hole water depth,V1,2,ds-0032 ds-0041 ds-0029 ds-0035 ds-0038,5,1,1.0,0,,hybrid,5.052
+A4-C05,common,river discharge measurements,V1,2,ds-0048 ds-0052 ds-0053 ds-0151 ds-0050,5,1,0.8,0,,hybrid,2.71
+A4-C06,common,traffic noise decibels,V1,2,ds-0061 ds-0064 ds-0070 ds-0058 ds-0067,5,1,1.0,0,,hybrid,4.378
+A4-C07,common,council rubbish collection tonnes,V1,2,ds-0074 ds-0139 ds-0271 ds-0133 ds-0100,5,1,0.2,0,,hybrid,4.616
+A4-C08,common,carbon dioxide emissions by industry,V1,2,ds-0090 ds-0097 ds-0095 ds-0093 ds-0098,5,1,1.0,0,,hybrid,3.197
+A4-C09,common,wildfire burnt areas,V1,2,ds-0102 ds-0112 ds-0111 ds-0104 ds-0100,5,1,1.0,0,,hybrid,2.705
+A4-C10,common,native plants map,V1,2,ds-0120 ds-0114 ds-0123 ds-0126 ds-0122,5,1,1.0,0,,hybrid,4.338
+A4-C11,common,endangered species records,V1,2,ds-0137 ds-0131 ds-0127 ds-0134 ds-0133,5,1,1.0,0,,hybrid,4.659
+A4-C12,common,salt in farm soil,V1,2,ds-0115 ds-0118 ds-0122 ds-0116 ds-0119,5,0,0.0,0,,hybrid,4.575
+A4-C13,common,daily rain totals,V1,2,ds-0156 ds-0155 ds-0159 ds-0166 ds-0161,5,1,1.0,0,,hybrid,2.755
+A4-C14,common,street tree shade cover,V1,2,ds-0259 ds-0256 ds-0266 ds-0265 ds-0253,5,1,1.0,0,,hybrid,4.68
+A4-C15,common,electricity use statistics,V1,2,ds-0249 ds-0244 ds-0252 ds-0247 ds-0240,5,1,1.0,0,,hybrid,2.753
+A4-R01,rare,airborne grass pollen,V1,2,ds-0268 ds-0267 ds-0269 ds-0115 ds-0148,5,1,0.6,0,,hybrid,4.171
+A4-R02,rare,allergy season counts,V1,2,ds-0269 ds-0107 ds-0104 ds-0267 ds-0112,5,1,0.4,0,,hybrid,4.42
+A4-R03,rare,foul odours from industrial premises,V1,2,ds-0271 ds-0011 ds-0006 ds-0003 ds-0012,5,1,0.2,0,,hybrid,3.024
+A4-R04,rare,smell complaints,V1,2,,0,0,0.0,0,,hybrid,3.867
+A4-R05,rare,plastic particles in estuary mud,V1,2,ds-0274 ds-0273 ds-0189 ds-0183 ds-0148,5,1,0.4,0,,hybrid,3.056
+A4-R06,rare,litter caught in stormwater traps,V1,2,ds-0295 ds-0296 ds-0109 ds-0099 ds-0100,5,0,0.0,0,,hybrid,8.175
+A4-R07,rare,ramsar listed wetlands,V1,2,ds-0222 ds-0213 ds-0219 ds-0220 ds-0214,5,1,1.0,0,,hybrid,6.196
+A4-R08,rare,pfas contaminated sites,V1,2,ds-0233 ds-0230 ds-0227 ds-0236 ds-0238,5,1,1.0,0,,hybrid,6.593
+A4-R09,rare,toxic algae in drinking water reservoirs,V1,2,ds-0202 ds-0200 ds-0205 ds-0274 ds-0273,5,1,0.6,0,,hybrid,4.193
+A4-R10,rare,shoreline retreat measurements,V1,2,ds-0213 ds-0220 ds-0219 ds-0224 ds-0214,5,0,1.0,0,,hybrid,3.068
+A4-D01,difficult,port phillip bay swimming,V1,2,ds-0129 ds-0031 ds-0295 ds-0280 ds-0105,5,0,0.0,0,,hybrid,5.597
+A4-D02,difficult,green energy,V1,2,ds-0242 ds-0245 ds-0239 ds-0240 ds-0246,5,1,1.0,0,,hybrid,4.723
+A4-D03,difficult,house prices in melbourne,V1,2,ds-0299 ds-0300 ds-0031 ds-0291 ds-0292,5,0,0.0,0,,hybrid,5.239
+A4-D04,difficult,volcanic ash fallout,V1,2,ds-0009 ds-0029 ds-0035 ds-0039 ds-0041,5,0,0.0,0,,hybrid,5.435
+A4-D05,difficult,fish stock surveys,V1,2,ds-0211 ds-0220 ds-0214 ds-0217 ds-0219,5,0,0.0,0,,hybrid,3.159
+A4-C01,common,smoke pollution readings,V1,3,ds-0002 ds-0271 ds-0270 ds-0272 ds-0078,5,1,0.2,0,,hybrid,3.22
+A4-C02,common,particle levels in the air,V1,3,ds-0062 ds-0065 ds-0058 ds-0059 ds-0014,5,1,0.2,0,,hybrid,3.553
+A4-C03,common,beach bacteria tests,V1,3,ds-0267 ds-0269 ds-0031 ds-0280 ds-0032,5,0,0.0,0,,hybrid,4.977
+A4-C04,common,bore hole water depth,V1,3,ds-0032 ds-0041 ds-0029 ds-0035 ds-0038,5,1,1.0,0,,hybrid,5.674
+A4-C05,common,river discharge measurements,V1,3,ds-0048 ds-0052 ds-0053 ds-0151 ds-0050,5,1,0.8,0,,hybrid,3.314
+A4-C06,common,traffic noise decibels,V1,3,ds-0061 ds-0064 ds-0070 ds-0058 ds-0067,5,1,1.0,0,,hybrid,4.476
+A4-C07,common,council rubbish collection tonnes,V1,3,ds-0074 ds-0139 ds-0271 ds-0133 ds-0100,5,1,0.2,0,,hybrid,5.641
+A4-C08,common,carbon dioxide emissions by industry,V1,3,ds-0090 ds-0097 ds-0095 ds-0093 ds-0098,5,1,1.0,0,,hybrid,3.797
+A4-C09,common,wildfire burnt areas,V1,3,ds-0102 ds-0112 ds-0111 ds-0104 ds-0100,5,1,1.0,0,,hybrid,3.036
+A4-C10,common,native plants map,V1,3,ds-0120 ds-0114 ds-0123 ds-0126 ds-0122,5,1,1.0,0,,hybrid,4.851
+A4-C11,common,endangered species records,V1,3,ds-0137 ds-0131 ds-0127 ds-0134 ds-0133,5,1,1.0,0,,hybrid,5.115
+A4-C12,common,salt in farm soil,V1,3,ds-0115 ds-0118 ds-0122 ds-0116 ds-0119,5,0,0.0,0,,hybrid,5.326
+A4-C13,common,daily rain totals,V1,3,ds-0156 ds-0155 ds-0159 ds-0166 ds-0161,5,1,1.0,0,,hybrid,3.21
+A4-C14,common,street tree shade cover,V1,3,ds-0259 ds-0256 ds-0266 ds-0265 ds-0253,5,1,1.0,0,,hybrid,5.161
+A4-C15,common,electricity use statistics,V1,3,ds-0249 ds-0244 ds-0252 ds-0247 ds-0240,5,1,1.0,0,,hybrid,3.157
+A4-R01,rare,airborne grass pollen,V1,3,ds-0268 ds-0267 ds-0269 ds-0115 ds-0148,5,1,0.6,0,,hybrid,4.467
+A4-R02,rare,allergy season counts,V1,3,ds-0269 ds-0107 ds-0104 ds-0267 ds-0112,5,1,0.4,0,,hybrid,4.845
+A4-R03,rare,foul odours from industrial premises,V1,3,ds-0271 ds-0011 ds-0006 ds-0003 ds-0012,5,1,0.2,0,,hybrid,3.712
+A4-R04,rare,smell complaints,V1,3,,0,0,0.0,0,,hybrid,4.236
+A4-R05,rare,plastic particles in estuary mud,V1,3,ds-0274 ds-0273 ds-0189 ds-0183 ds-0148,5,1,0.4,0,,hybrid,3.716
+A4-R06,rare,litter caught in stormwater traps,V1,3,ds-0295 ds-0296 ds-0109 ds-0099 ds-0100,5,0,0.0,0,,hybrid,5.776
+A4-R07,rare,ramsar listed wetlands,V1,3,ds-0222 ds-0213 ds-0219 ds-0220 ds-0214,5,1,1.0,0,,hybrid,5.17
+A4-R08,rare,pfas contaminated sites,V1,3,ds-0233 ds-0230 ds-0227 ds-0236 ds-0238,5,1,1.0,0,,hybrid,5.366
+A4-R09,rare,toxic algae in drinking water reservoirs,V1,3,ds-0202 ds-0200 ds-0205 ds-0274 ds-0273,5,1,0.6,0,,hybrid,4.378
+A4-R10,rare,shoreline retreat measurements,V1,3,ds-0213 ds-0220 ds-0219 ds-0224 ds-0214,5,0,1.0,0,,hybrid,3.565
+A4-D01,difficult,port phillip bay swimming,V1,3,ds-0129 ds-0031 ds-0295 ds-0280 ds-0105,5,0,0.0,0,,hybrid,5.813
+A4-D02,difficult,green energy,V1,3,ds-0242 ds-0245 ds-0239 ds-0240 ds-0246,5,1,1.0,0,,hybrid,5.003
+A4-D03,difficult,house prices in melbourne,V1,3,ds-0299 ds-0300 ds-0031 ds-0291 ds-0292,5,0,0.0,0,,hybrid,5.026
+A4-D04,difficult,volcanic ash fallout,V1,3,ds-0009 ds-0029 ds-0035 ds-0039 ds-0041,5,0,0.0,0,,hybrid,5.141
+A4-D05,difficult,fish stock surveys,V1,3,ds-0211 ds-0220 ds-0214 ds-0217 ds-0219,5,0,0.0,0,,hybrid,2.972
+A4-C01,common,smoke pollution readings,V2,1,ds-0002 ds-0271 ds-0270 ds-0272 ds-0078,5,1,0.2,0,,hybrid,4.906
+A4-C02,common,particle levels in the air,V2,1,ds-0062 ds-0065 ds-0058 ds-0059 ds-0014,5,1,0.2,0,,hybrid,5.99
+A4-C03,common,beach bacteria tests,V2,1,ds-0267 ds-0269 ds-0031 ds-0280 ds-0032,5,0,0.0,0,,hybrid,3.595
+A4-C04,common,bore hole water depth,V2,1,ds-0032 ds-0041 ds-0029 ds-0035 ds-0038,5,1,1.0,0,,hybrid,4.032
+A4-C05,common,river discharge measurements,V2,1,ds-0048 ds-0052 ds-0053 ds-0151 ds-0050,5,1,0.8,0,,hybrid,4.353
+A4-C06,common,traffic noise decibels,V2,1,ds-0061 ds-0064 ds-0070 ds-0058 ds-0067,5,1,1.0,0,,hybrid,5.107
+A4-C07,common,council rubbish collection tonnes,V2,1,ds-0074 ds-0139 ds-0271 ds-0133 ds-0100,5,1,0.2,0,,hybrid,3.695
+A4-C08,common,carbon dioxide emissions by industry,V2,1,ds-0090 ds-0097 ds-0095 ds-0093 ds-0098,5,1,1.0,0,,hybrid,5.935
+A4-C09,common,wildfire burnt areas,V2,1,ds-0102 ds-0112 ds-0111 ds-0104 ds-0100,5,1,1.0,0,,hybrid,5.748
+A4-C10,common,native plants map,V2,1,ds-0120 ds-0114 ds-0123 ds-0126 ds-0122,5,1,1.0,0,,hybrid,8.051
+A4-C11,common,endangered species records,V2,1,ds-0137 ds-0131 ds-0127 ds-0134 ds-0133,5,1,1.0,0,,hybrid,5.89
+A4-C12,common,salt in farm soil,V2,1,ds-0115 ds-0118 ds-0122 ds-0116 ds-0119,5,0,0.0,0,,hybrid,5.75
+A4-C13,common,daily rain totals,V2,1,ds-0156 ds-0155 ds-0159 ds-0166 ds-0161,5,1,1.0,0,,hybrid,5.252
+A4-C14,common,street tree shade cover,V2,1,ds-0259 ds-0256 ds-0266 ds-0265 ds-0253,5,1,1.0,0,,hybrid,5.695
+A4-C15,common,electricity use statistics,V2,1,ds-0249 ds-0244 ds-0252 ds-0247 ds-0240,5,1,1.0,0,,hybrid,4.717
+A4-R01,rare,airborne grass pollen,V2,1,ds-0268 ds-0267 ds-0269 ds-0115 ds-0148,5,1,0.6,0,,hybrid,6.306
+A4-R02,rare,allergy season counts,V2,1,ds-0269 ds-0107 ds-0104 ds-0267 ds-0112,5,1,0.4,0,,hybrid,3.319
+A4-R03,rare,foul odours from industrial premises,V2,1,ds-0271 ds-0011 ds-0006 ds-0003 ds-0012,5,1,0.2,0,,hybrid,3.659
+A4-R04,rare,smell complaints,V2,1,ds-0271 ds-0294 ds-0100 ds-0112 ds-0293,5,1,0.2,0,,hybrid,2.767
+A4-R05,rare,plastic particles in estuary mud,V2,1,ds-0274 ds-0273 ds-0189 ds-0183 ds-0148,5,1,0.4,0,,hybrid,3.639
+A4-R06,rare,litter caught in stormwater traps,V2,1,ds-0295 ds-0296 ds-0109 ds-0099 ds-0100,5,0,0.0,0,,hybrid,3.926
+A4-R07,rare,ramsar listed wetlands,V2,1,ds-0222 ds-0213 ds-0219 ds-0220 ds-0214,5,1,1.0,0,,hybrid,5.547
+A4-R08,rare,pfas contaminated sites,V2,1,ds-0233 ds-0230 ds-0227 ds-0236 ds-0238,5,1,1.0,0,,hybrid,3.455
+A4-R09,rare,toxic algae in drinking water reservoirs,V2,1,ds-0202 ds-0200 ds-0205 ds-0274 ds-0273,5,1,0.6,0,,hybrid,4.207
+A4-R10,rare,shoreline retreat measurements,V2,1,ds-0213 ds-0220 ds-0219 ds-0224 ds-0214,5,0,1.0,0,,hybrid,3.983
+A4-D01,difficult,port phillip bay swimming,V2,1,ds-0129 ds-0031 ds-0295 ds-0105 ds-0255,5,0,0.0,0,,hybrid,6.353
+A4-D02,difficult,green energy,V2,1,ds-0242 ds-0245 ds-0239 ds-0240 ds-0246,5,1,1.0,0,,hybrid,4.829
+A4-D03,difficult,house prices in melbourne,V2,1,ds-0299 ds-0300 ds-0031 ds-0291 ds-0292,5,0,0.0,0,,hybrid,6.091
+A4-D04,difficult,volcanic ash fallout,V2,1,ds-0009 ds-0029 ds-0035 ds-0039 ds-0041,5,0,0.0,0,,hybrid,5.331
+A4-D05,difficult,fish stock surveys,V2,1,ds-0211 ds-0220 ds-0214 ds-0217 ds-0219,5,0,0.0,0,,hybrid,3.274
+A4-C01,common,smoke pollution readings,V2,2,ds-0002 ds-0271 ds-0270 ds-0272 ds-0078,5,1,0.2,0,,hybrid,4.657
+A4-C02,common,particle levels in the air,V2,2,ds-0062 ds-0065 ds-0058 ds-0059 ds-0014,5,1,0.2,0,,hybrid,6.036
+A4-C03,common,beach bacteria tests,V2,2,ds-0267 ds-0269 ds-0031 ds-0280 ds-0032,5,0,0.0,0,,hybrid,4.099
+A4-C04,common,bore hole water depth,V2,2,ds-0032 ds-0041 ds-0029 ds-0035 ds-0038,5,1,1.0,0,,hybrid,4.348
+A4-C05,common,river discharge measurements,V2,2,ds-0048 ds-0052 ds-0053 ds-0151 ds-0050,5,1,0.8,0,,hybrid,4.853
+A4-C06,common,traffic noise decibels,V2,2,ds-0061 ds-0064 ds-0070 ds-0058 ds-0067,5,1,1.0,0,,hybrid,5.09
+A4-C07,common,council rubbish collection tonnes,V2,2,ds-0074 ds-0139 ds-0271 ds-0133 ds-0100,5,1,0.2,0,,hybrid,3.388
+A4-C08,common,carbon dioxide emissions by industry,V2,2,ds-0090 ds-0097 ds-0095 ds-0093 ds-0098,5,1,1.0,0,,hybrid,5.785
+A4-C09,common,wildfire burnt areas,V2,2,ds-0102 ds-0112 ds-0111 ds-0104 ds-0100,5,1,1.0,0,,hybrid,5.242
+A4-C10,common,native plants map,V2,2,ds-0120 ds-0114 ds-0123 ds-0126 ds-0122,5,1,1.0,0,,hybrid,5.294
+A4-C11,common,endangered species records,V2,2,ds-0137 ds-0131 ds-0127 ds-0134 ds-0133,5,1,1.0,0,,hybrid,5.042
+A4-C12,common,salt in farm soil,V2,2,ds-0115 ds-0118 ds-0122 ds-0116 ds-0119,5,0,0.0,0,,hybrid,5.417
+A4-C13,common,daily rain totals,V2,2,ds-0156 ds-0155 ds-0159 ds-0166 ds-0161,5,1,1.0,0,,hybrid,5.261
+A4-C14,common,street tree shade cover,V2,2,ds-0259 ds-0256 ds-0266 ds-0265 ds-0253,5,1,1.0,0,,hybrid,5.749
+A4-C15,common,electricity use statistics,V2,2,ds-0249 ds-0244 ds-0252 ds-0247 ds-0240,5,1,1.0,0,,hybrid,4.67
+A4-R01,rare,airborne grass pollen,V2,2,ds-0268 ds-0267 ds-0269 ds-0115 ds-0148,5,1,0.6,0,,hybrid,5.007
+A4-R02,rare,allergy season counts,V2,2,ds-0269 ds-0107 ds-0104 ds-0267 ds-0112,5,1,0.4,0,,hybrid,3.189
+A4-R03,rare,foul odours from industrial premises,V2,2,ds-0271 ds-0011 ds-0006 ds-0003 ds-0012,5,1,0.2,0,,hybrid,3.716
+A4-R04,rare,smell complaints,V2,2,ds-0271 ds-0294 ds-0100 ds-0112 ds-0293,5,1,0.2,0,,hybrid,2.592
+A4-R05,rare,plastic particles in estuary mud,V2,2,ds-0274 ds-0273 ds-0189 ds-0183 ds-0148,5,1,0.4,0,,hybrid,3.482
+A4-R06,rare,litter caught in stormwater traps,V2,2,ds-0295 ds-0296 ds-0109 ds-0099 ds-0100,5,0,0.0,0,,hybrid,3.527
+A4-R07,rare,ramsar listed wetlands,V2,2,ds-0222 ds-0213 ds-0219 ds-0220 ds-0214,5,1,1.0,0,,hybrid,5.328
+A4-R08,rare,pfas contaminated sites,V2,2,ds-0233 ds-0230 ds-0227 ds-0236 ds-0238,5,1,1.0,0,,hybrid,3.732
+A4-R09,rare,toxic algae in drinking water reservoirs,V2,2,ds-0202 ds-0200 ds-0205 ds-0274 ds-0273,5,1,0.6,0,,hybrid,4.065
+A4-R10,rare,shoreline retreat measurements,V2,2,ds-0213 ds-0220 ds-0219 ds-0224 ds-0214,5,0,1.0,0,,hybrid,3.911
+A4-D01,difficult,port phillip bay swimming,V2,2,ds-0129 ds-0031 ds-0295 ds-0105 ds-0255,5,0,0.0,0,,hybrid,5.92
+A4-D02,difficult,green energy,V2,2,ds-0242 ds-0245 ds-0239 ds-0240 ds-0246,5,1,1.0,0,,hybrid,4.772
+A4-D03,difficult,house prices in melbourne,V2,2,ds-0299 ds-0300 ds-0031 ds-0291 ds-0292,5,0,0.0,0,,hybrid,5.454
+A4-D04,difficult,volcanic ash fallout,V2,2,ds-0009 ds-0029 ds-0035 ds-0039 ds-0041,5,0,0.0,0,,hybrid,5.13
+A4-D05,difficult,fish stock surveys,V2,2,ds-0211 ds-0220 ds-0214 ds-0217 ds-0219,5,0,0.0,0,,hybrid,3.263
+A4-C01,common,smoke pollution readings,V2,3,ds-0002 ds-0271 ds-0270 ds-0272 ds-0078,5,1,0.2,0,,hybrid,4.327
+A4-C02,common,particle levels in the air,V2,3,ds-0062 ds-0065 ds-0058 ds-0059 ds-0014,5,1,0.2,0,,hybrid,6.663
+A4-C03,common,beach bacteria tests,V2,3,ds-0267 ds-0269 ds-0031 ds-0280 ds-0032,5,0,0.0,0,,hybrid,3.755
+A4-C04,common,bore hole water depth,V2,3,ds-0032 ds-0041 ds-0029 ds-0035 ds-0038,5,1,1.0,0,,hybrid,4.179
+A4-C05,common,river discharge measurements,V2,3,ds-0048 ds-0052 ds-0053 ds-0151 ds-0050,5,1,0.8,0,,hybrid,4.939
+A4-C06,common,traffic noise decibels,V2,3,ds-0061 ds-0064 ds-0070 ds-0058 ds-0067,5,1,1.0,0,,hybrid,5.695
+A4-C07,common,council rubbish collection tonnes,V2,3,ds-0074 ds-0139 ds-0271 ds-0133 ds-0100,5,1,0.2,0,,hybrid,3.474
+A4-C08,common,carbon dioxide emissions by industry,V2,3,ds-0090 ds-0097 ds-0095 ds-0093 ds-0098,5,1,1.0,0,,hybrid,5.9
+A4-C09,common,wildfire burnt areas,V2,3,ds-0102 ds-0112 ds-0111 ds-0104 ds-0100,5,1,1.0,0,,hybrid,6.015
+A4-C10,common,native plants map,V2,3,ds-0120 ds-0114 ds-0123 ds-0126 ds-0122,5,1,1.0,0,,hybrid,5.744
+A4-C11,common,endangered species records,V2,3,ds-0137 ds-0131 ds-0127 ds-0134 ds-0133,5,1,1.0,0,,hybrid,6.332
+A4-C12,common,salt in farm soil,V2,3,ds-0115 ds-0118 ds-0122 ds-0116 ds-0119,5,0,0.0,0,,hybrid,5.682
+A4-C13,common,daily rain totals,V2,3,ds-0156 ds-0155 ds-0159 ds-0166 ds-0161,5,1,1.0,0,,hybrid,6.385
+A4-C14,common,street tree shade cover,V2,3,ds-0259 ds-0256 ds-0266 ds-0265 ds-0253,5,1,1.0,0,,hybrid,5.847
+A4-C15,common,electricity use statistics,V2,3,ds-0249 ds-0244 ds-0252 ds-0247 ds-0240,5,1,1.0,0,,hybrid,4.31
+A4-R01,rare,airborne grass pollen,V2,3,ds-0268 ds-0267 ds-0269 ds-0115 ds-0148,5,1,0.6,0,,hybrid,5.44
+A4-R02,rare,allergy season counts,V2,3,ds-0269 ds-0107 ds-0104 ds-0267 ds-0112,5,1,0.4,0,,hybrid,3.215
+A4-R03,rare,foul odours from industrial premises,V2,3,ds-0271 ds-0011 ds-0006 ds-0003 ds-0012,5,1,0.2,0,,hybrid,3.599
+A4-R04,rare,smell complaints,V2,3,ds-0271 ds-0294 ds-0100 ds-0112 ds-0293,5,1,0.2,0,,hybrid,2.849
+A4-R05,rare,plastic particles in estuary mud,V2,3,ds-0274 ds-0273 ds-0189 ds-0183 ds-0148,5,1,0.4,0,,hybrid,3.669
+A4-R06,rare,litter caught in stormwater traps,V2,3,ds-0295 ds-0296 ds-0109 ds-0099 ds-0100,5,0,0.0,0,,hybrid,3.482
+A4-R07,rare,ramsar listed wetlands,V2,3,ds-0222 ds-0213 ds-0219 ds-0220 ds-0214,5,1,1.0,0,,hybrid,5.412
+A4-R08,rare,pfas contaminated sites,V2,3,ds-0233 ds-0230 ds-0227 ds-0236 ds-0238,5,1,1.0,0,,hybrid,3.304
+A4-R09,rare,toxic algae in drinking water reservoirs,V2,3,ds-0202 ds-0200 ds-0205 ds-0274 ds-0273,5,1,0.6,0,,hybrid,3.947
+A4-R10,rare,shoreline retreat measurements,V2,3,ds-0213 ds-0220 ds-0219 ds-0224 ds-0214,5,0,1.0,0,,hybrid,4.038
+A4-D01,difficult,port phillip bay swimming,V2,3,ds-0129 ds-0031 ds-0295 ds-0105 ds-0255,5,0,0.0,0,,hybrid,6.199
+A4-D02,difficult,green energy,V2,3,ds-0242 ds-0245 ds-0239 ds-0240 ds-0246,5,1,1.0,0,,hybrid,4.885
+A4-D03,difficult,house prices in melbourne,V2,3,ds-0299 ds-0300 ds-0031 ds-0291 ds-0292,5,0,0.0,0,,hybrid,5.499
+A4-D04,difficult,volcanic ash fallout,V2,3,ds-0009 ds-0029 ds-0035 ds-0039 ds-0041,5,0,0.0,0,,hybrid,5.443
+A4-D05,difficult,fish stock surveys,V2,3,ds-0211 ds-0220 ds-0214 ds-0217 ds-0219,5,0,0.0,0,,hybrid,3.672
