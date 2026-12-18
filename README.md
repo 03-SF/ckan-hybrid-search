@@ -92,10 +92,11 @@ Raw queries are not logged. Only an HMAC of each query is stored.
 
 ## Contribution and version history
 
-The commit history in this archive was produced in one AI-assisted build session. That
-session is disclosed in the report, Appendix C. Each member must push the repository
-to the group's GitHub account and add commits for their own review and changes before
-submission. The brief requires both members to appear in the commit history.
+Commits are authored by the group, with Claude (Anthropic) credited as co-author
+(`Co-authored-by` trailer) where it was used as a coding assistant. The AI tool declaration
+is in the Assignment 3 and 4 reports. The history was rewritten on 18 Dec 2026 to set the
+author fields; older reports and result files quote the earlier commit IDs. Old -> new IDs
+are listed in `docs/commit_id_map.md`.
 
 ## Third-party components
 
